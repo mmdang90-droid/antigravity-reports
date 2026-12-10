@@ -3,17 +3,27 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
 <title>Antigravity Interactive Reports</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1120;color:#f1f5f9;line-height:1.5}
-.wrap{max-width:860px;margin:0 auto;padding:36px 20px}
-h1{margin:0 0 6px;font-size:1.8rem}
-.sub{color:#94a3b8;font-size:.95rem;margin-bottom:24px}
-.card{display:block;background:#111827;border:1px solid #334155;border-radius:14px;padding:18px 20px;text-decoration:none;color:inherit;transition:.15s border-color,.15s transform}
-.card:hover{border-color:#60a5fa;transform:translateY(-2px)}
-.tag{display:inline-block;background:#1e293b;color:#34d399;border:1px solid #334155;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700;margin-bottom:8px}
-.title{font-size:1.15rem;font-weight:800;margin:0 0 4px}
-.desc{color:#94a3b8;font-size:.88rem;margin:0}
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#090d16);--surface:light-dark(#ffffff,#111827);--tx:light-dark(#0f172a,#f1f5f9);--muted:light-dark(#475569,#94a3b8);--bdr:light-dark(#e2e8f0,#263248);--ok:light-dark(#059669,#34d399);--ok-soft:light-dark(#ecfdf5,#064e3b)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 360px at 20% 0%,light-dark(rgba(225,29,72,.08),rgba(251,113,133,.12)),transparent 60%),var(--bg);color:var(--tx);line-height:1.5}
+.wrap{max-width:940px;margin:0 auto;padding:42px 20px}
+h1{margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.025em}
+.sub{color:var(--muted);font-size:.95rem;margin-bottom:26px}
+.card{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--bdr);border-radius:20px;padding:18px;text-decoration:none;color:inherit;box-shadow:light-dark(0 6px 24px rgba(15,23,42,.07),0 10px 30px rgba(0,0,0,.4));transition:.18s transform,.18s border-color}
+@media(max-width:640px){.card{grid-template-columns:1fr}}
+.card:hover{border-color:#e11d48;transform:translateY(-2px)}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:8px}
+.mosaic img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:6px}
+.tag{display:inline-block;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:800;margin-bottom:8px;letter-spacing:.02em}
+.title{font-size:1.25rem;font-weight:800;margin:0 0 6px;letter-spacing:-.015em}
+.desc{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+.cta{font-size:.86rem;font-weight:800;color:#e11d48}
 </style>
 </head>
 <body>
@@ -21,9 +31,18 @@ h1{margin:0 0 6px;font-size:1.8rem}
   <h1>Antigravity Interactive Reports</h1>
   <div class="sub">Zero-prompt GitHub Pages publishing hub for verified research &amp; deal dashboards.</div>
   <a class="card" href="./lego-doorbuster-deals/">
-    <span class="tag">Dec 9, 2026 • Link Checker Verified</span>
-    <div class="title">LEGO Doorbuster Deals Dashboard →</div>
-    <p class="desc">21 verified 1P retail, Reddit/community, and PayPal G&amp;S P2P deals with interactive filters, SAVEMORE26 + 40904 GWP stack calculator, promo matrix, and OfferUp anti-scam playbook.</p>
+    <div class="mosaic">
+      <img src="./lego-doorbuster-deals/images/40806.webp" alt="LEGO 40806" width="320" height="240" fetchpriority="high">
+      <img src="./lego-doorbuster-deals/images/75643.webp" alt="LEGO 75643" width="320" height="240">
+      <img src="./lego-doorbuster-deals/images/10340.webp" alt="LEGO 10340" width="320" height="240">
+      <img src="./lego-doorbuster-deals/images/72150.webp" alt="LEGO 72150" width="320" height="240">
+    </div>
+    <div>
+      <span class="tag">Dec 9, 2026 • 5-Agent &amp; Link Checker Verified</span>
+      <div class="title">LEGO Doorbuster Deals Dashboard</div>
+      <p class="desc">Photo-first interactive storefront covering 21 verified 1P retail, Reddit/community, and PayPal G&amp;S P2P deals with quick-view modals, watchlist saving, live SAVEMORE26 + 40904 GWP calculator, and anti-scam playbook.</p>
+      <span class="cta">Explore Dashboard →</span>
+    </div>
   </a>
 </div>
 </body>

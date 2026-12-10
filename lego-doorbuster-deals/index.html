@@ -3,141 +3,315 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>try{document.querySelector('meta[name="color-scheme"]').content=localStorage.getItem("color-scheme")??"light dark";}catch(e){}</script>
 <title>LEGO Doorbuster Deals — Dec 9, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f6fb;--card:#ffffff;--card2:#f8fafc;--tx:#0f172a;--muted:#475569;--bdr:#e2e8f0;--acc:#e11d48;--acc2:#2563eb;--ok:#059669;--warn:#d97706;--chip:#eef2ff;--sh:0 2px 10px rgba(15,23,42,.06)}
-.dark{--bg:#0b1120;--card:#111827;--card2:#1e293b;--tx:#f1f5f9;--muted:#94a3b8;--bdr:#334155;--acc:#fb7185;--acc2:#60a5fa;--ok:#34d399;--warn:#fbbf24;--chip:#1e293b;--sh:0 2px 12px rgba(0,0,0,.35)}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f5f9,#090d16);
+  --surface:light-dark(#ffffff,#111827);
+  --surface2:light-dark(#f8fafc,#1a2234);
+  --glass:light-dark(rgba(255,255,255,.84),rgba(17,24,39,.84));
+  --tx:light-dark(#0f172a,#f1f5f9);
+  --muted:light-dark(#475569,#94a3b8);
+  --bdr:light-dark(#e2e8f0,#263248);
+  --acc:light-dark(#e11d48,#fb7185);
+  --acc-soft:light-dark(#fff1f2,#3b0a18);
+  --blue:light-dark(#2563eb,#60a5fa);
+  --blue-soft:light-dark(#eff6ff,#172554);
+  --ok:light-dark(#059669,#34d399);
+  --ok-soft:light-dark(#ecfdf5,#064e3b);
+  --warn:light-dark(#d97706,#fbbf24);
+  --warn-soft:light-dark(#fffbeb,#451a03);
+  --shadow:light-dark(0 4px 20px rgba(15,23,42,.06),0 8px 28px rgba(0,0,0,.45));
+  --shadow-lg:light-dark(0 14px 34px rgba(15,23,42,.11),0 18px 42px rgba(0,0,0,.58));
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;transition:.2s background,.2s color}
-.wrap{max-width:1240px;margin:0 auto;padding:16px}
-.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
-.hdr h1{margin:0;font-size:clamp(1.25rem,2.4vw,1.8rem);letter-spacing:-.02em}
-.sub{font-size:.86rem;color:var(--muted);margin-top:2px}
-.btn{cursor:pointer;border:1px solid var(--bdr);background:var(--card);color:var(--tx);padding:7px 12px;border-radius:8px;font-size:.84rem;font-weight:600;transition:.15s}
-.btn:hover{border-color:var(--acc2);color:var(--acc2)}
-.btn.on{background:var(--acc2);color:#fff;border-color:var(--acc2)}
-.btn-go{display:inline-flex;align-items:center;gap:5px;background:var(--acc);color:#fff;border:none;padding:7px 11px;border-radius:8px;text-decoration:none;font-size:.82rem;font-weight:700}
-.btn-go:hover{opacity:.9}
-.btn-alt{display:inline-flex;align-items:center;gap:4px;background:var(--card2);color:var(--acc2);border:1px solid var(--bdr);padding:6px 10px;border-radius:8px;text-decoration:none;font-size:.8rem;font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-bottom:14px}
-.kpi{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;box-shadow:var(--sh)}
-.kpi .lbl{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:700}
-.kpi .val{font-size:1.22rem;font-weight:800;margin-top:3px}
-.kpi .hint{font-size:.78rem;color:var(--ok);margin-top:2px;font-weight:600}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--bdr);padding-bottom:10px}
-.tab{cursor:pointer;border:1px solid var(--bdr);background:var(--card);color:var(--muted);padding:8px 14px;border-radius:9px;font-weight:700;font-size:.86rem}
-.tab.active{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+body{
+  margin:0;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:radial-gradient(1100px 420px at 12% -6%,light-dark(rgba(225,29,72,.08),rgba(251,113,133,.11)),transparent 60%),
+             radial-gradient(900px 380px at 90% 0%,light-dark(rgba(37,99,235,.08),rgba(96,165,250,.11)),transparent 55%),
+             var(--bg);
+  color:var(--tx);
+  line-height:1.48;
+  -webkit-font-smoothing:antialiased;
+}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
+.wrap{max-width:1320px;margin:0 auto;padding:18px 18px 42px}
+
+/* Header & Hero */
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#e11d48,#f59e0b);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.1rem;box-shadow:0 6px 16px rgba(225,29,72,.28);flex:0 0 auto}
+.brand h1{margin:0;font-size:clamp(1.3rem,2.5vw,1.85rem);letter-spacing:-.025em;font-weight:800}
+.sub{font-size:.86rem;color:var(--muted)}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.icon-btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bdr);background:var(--surface);color:var(--tx);padding:8px 13px;border-radius:10px;font-size:.84rem;font-weight:700;transition:.15s border-color,.15s transform}
+.icon-btn:hover{border-color:var(--blue);transform:translateY(-1px)}
+.theme-opt{display:none}
+@media(prefers-color-scheme:light){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-dark{display:inline}}
+@media(prefers-color-scheme:dark){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-light{display:inline}}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-to-dark{display:inline}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light{display:inline}
+
+/* Spotlight Strip */
+.spotlight{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;margin-bottom:16px}
+.spot{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:12px;display:flex;gap:12px;align-items:center;box-shadow:var(--shadow);transition:.18s transform,.18s box-shadow}
+.spot:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
+.spot-img{width:108px;height:81px;border-radius:11px;background:#fff;border:1px solid light-dark(#e2e8f0,#334155);padding:4px;object-fit:contain;flex:0 0 auto}
+.spot-meta{min-width:0;flex:1}
+.spot-tag{display:inline-block;font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);background:var(--acc-soft);padding:2px 7px;border-radius:999px;margin-bottom:4px}
+.spot-title{font-weight:800;font-size:.94rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spot-price{display:flex;align-items:baseline;gap:7px;margin-top:3px}
+.spot-price b{font-size:1.12rem;color:var(--ok)}
+.spot-price s{font-size:.78rem;color:var(--muted)}
+.spot-link{font-size:.78rem;font-weight:700;color:var(--blue);text-decoration:none;display:inline-block;margin-top:4px}
+.spot-link:hover{text-decoration:underline}
+
+/* KPI Row */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;margin-bottom:18px}
+.kpi{background:var(--surface);border:1px solid var(--bdr);border-radius:14px;padding:13px 15px;box-shadow:var(--shadow)}
+.kpi .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:800}
+.kpi .val{font-size:1.28rem;font-weight:800;margin-top:3px;letter-spacing:-.02em}
+.kpi .hint{font-size:.77rem;color:var(--ok);margin-top:2px;font-weight:600}
+
+/* Segmented Tabs */
+.tabs-wrap{position:sticky;top:8px;z-index:20;margin-bottom:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bdr);padding:6px;border-radius:14px;box-shadow:var(--shadow)}
+.tab{cursor:pointer;border:none;background:transparent;color:var(--muted);padding:9px 14px;border-radius:10px;font-weight:700;font-size:.85rem;transition:.15s background,.15s color}
+.tab:hover{color:var(--tx);background:var(--surface2)}
+.tab.active{background:var(--tx);color:var(--bg)}
 .panel{display:none}.panel.active{display:block}
-.controls{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:12px;margin-bottom:14px;box-shadow:var(--sh);display:grid;gap:10px}
+
+/* Filter Controls */
+.controls{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:14px;margin-bottom:14px;box-shadow:var(--shadow);display:grid;gap:11px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-input[type=text],input[type=number],select{background:var(--card2);color:var(--tx);border:1px solid var(--bdr);border-radius:8px;padding:8px 10px;font-size:.86rem}
-input[type=text]{flex:1;min-width:200px}
+.search-box{position:relative;flex:1;min-width:220px;display:flex;align-items:center}
+.search-box input{width:100%;padding:9px 32px 9px 12px;border-radius:10px;border:1px solid var(--bdr);background:var(--surface2);color:var(--tx);font-size:.88rem;font-family:inherit}
+.search-clr{position:absolute;right:8px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:1rem;font-weight:700;display:none}
+.search-clr.show{display:block}
+select,input[type=number]{background:var(--surface2);color:var(--tx);border:1px solid var(--bdr);border-radius:10px;padding:9px 11px;font-size:.84rem;font-family:inherit;font-weight:600}
+.tgl{display:inline-flex;align-items:center;gap:7px;font-size:.83rem;font-weight:700;cursor:pointer;background:var(--blue-soft);color:var(--blue);padding:8px 12px;border-radius:10px;border:1px solid var(--bdr);user-select:none}
+.tgl input{accent-color:var(--blue);width:15px;height:15px}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--bdr);border-radius:10px;padding:3px}
+.seg button{cursor:pointer;border:none;background:transparent;color:var(--muted);padding:6px 11px;border-radius:7px;font-size:.8rem;font-weight:700}
+.seg button.on{background:var(--surface);color:var(--tx);box-shadow:0 1px 4px rgba(0,0,0,.1)}
 .pills{display:flex;flex-wrap:wrap;gap:6px}
-.pill{cursor:pointer;border:1px solid var(--bdr);background:var(--card2);color:var(--muted);padding:5px 10px;border-radius:999px;font-size:.78rem;font-weight:600}
+.pill{cursor:pointer;border:1px solid var(--bdr);background:var(--surface2);color:var(--muted);padding:6px 12px;border-radius:999px;font-size:.79rem;font-weight:700;transition:.15s}
+.pill:hover{border-color:var(--acc);color:var(--tx)}
 .pill.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.tgl{display:inline-flex;align-items:center;gap:6px;font-size:.83rem;font-weight:600;cursor:pointer;background:var(--chip);padding:6px 10px;border-radius:8px;border:1px solid var(--bdr)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:8px}
+
+/* Photo-First Deal Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--bdr);border-radius:18px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;transition:.2s transform,.2s box-shadow}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+.stage{position:relative;aspect-ratio:4/3;background:#ffffff;border:1px solid light-dark(#e2e8f0,#2c384e);border-radius:13px;overflow:hidden;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:10px}
+.stage img{width:100%;height:100%;object-fit:contain;transition:.28s transform ease}
+.card:hover .stage img{transform:scale(1.045)}
+.mosaic-4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px;width:100%;height:100%;padding:4px}
+.mosaic-2{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:100%;height:100%;padding:4px}
+.mosaic-4 img,.mosaic-2 img{width:100%;height:100%;object-fit:contain;background:#fff;border-radius:6px}
+.pct-badge{position:absolute;top:9px;left:9px;background:#e11d48;color:#fff;font-size:.76rem;font-weight:800;padding:4px 9px;border-radius:999px;box-shadow:0 4px 10px rgba(225,29,72,.35)}
+.set-chip{position:absolute;bottom:9px;left:9px;background:rgba(15,23,42,.82);color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:7px;backdrop-filter:blur(6px)}
+.gwp-chip{position:absolute;bottom:9px;right:9px;background:#059669;color:#fff;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:7px}
+.fav-btn{position:absolute;top:9px;right:9px;width:32px;height:32px;border-radius:999px;border:1px solid #e2e8f0;background:rgba(255,255,255,.94);color:#64748b;cursor:pointer;display:grid;place-items:center;font-size:1rem;transition:.15s transform,.15s color}
+.fav-btn:hover{transform:scale(1.1);color:#e11d48}
+.fav-btn.saved{color:#e11d48;border-color:#fda4af;background:#fff1f2}
+
 .badges{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-.b{font-size:.71rem;font-weight:700;padding:2px 7px;border-radius:6px;text-transform:uppercase}
-.b-t1{background:#ffe4e6;color:#be123c}.b-t2{background:#dbeafe;color:#1d4ed8}
-.dark .b-t1{background:#4c0519;color:#fda4af}.dark .b-t2{background:#172554;color:#93c5fd}
-.b-ch{background:var(--chip);color:var(--acc2);border:1px solid var(--bdr)}
-.b-ret{background:#fef3c7;color:#b45309}.dark .b-ret{background:#451a03;color:#fcd34d}
-.title{font-weight:800;font-size:1rem;margin:0}
+.b{font-size:.69rem;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.03em}
+.b-t1{background:var(--acc-soft);color:var(--acc)}
+.b-t2{background:var(--blue-soft);color:var(--blue)}
+.b-ch{background:var(--surface2);color:var(--tx);border:1px solid var(--bdr)}
+.b-ret{background:var(--warn-soft);color:var(--warn)}
+.title{font-weight:800;font-size:1.02rem;margin:0;letter-spacing:-.015em;line-height:1.3}
 .price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px}
-.now{font-size:1.35rem;font-weight:900;color:var(--ok)}
-.msrp{font-size:.84rem;color:var(--muted);text-decoration:line-through}
-.pct{font-size:.82rem;font-weight:800;color:var(--acc)}
-.meta{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:.8rem;color:var(--muted);background:var(--card2);padding:8px;border-radius:8px}
-.meta b{color:var(--tx)}
-details{font-size:.82rem;border-top:1px dashed var(--bdr);padding-top:6px}
-summary{cursor:pointer;font-weight:700;color:var(--acc2)}
-.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--bdr);border-radius:12px;box-shadow:var(--sh)}
-table{width:100%;border-collapse:collapse;font-size:.82rem}
-th,td{padding:9px 10px;border-bottom:1px solid var(--bdr);text-align:left;vertical-align:top}
-th{background:var(--card2);font-weight:700;white-space:nowrap}
-.box{background:var(--card);border:1px solid var(--bdr);border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:var(--sh)}
-.calc-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
-@media(max-width:780px){.calc-grid{grid-template-columns:1fr}}
-.chk-item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--bdr);border-radius:8px;margin-bottom:6px;background:var(--card2);font-size:.84rem;cursor:pointer}
-.stat-box{background:var(--card2);border:1px solid var(--bdr);border-radius:10px;padding:12px;display:grid;gap:6px;font-size:.86rem}
+.now{font-size:1.45rem;font-weight:800;color:var(--ok);letter-spacing:-.02em}
+.msrp{font-size:.86rem;color:var(--muted);text-decoration:line-through}
+.cpp-pill{margin-left:auto;font-size:.75rem;font-weight:700;background:var(--ok-soft);color:var(--ok);padding:3px 8px;border-radius:7px}
+.meta-line{font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--surface2);padding:7px 10px;border-radius:9px}
+.actions{display:flex;gap:7px;margin-top:auto}
+.btn-go{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;background:linear-gradient(135deg,#e11d48,#be123c);color:#fff;border:none;padding:9px 12px;border-radius:10px;text-decoration:none;font-size:.83rem;font-weight:800;transition:.15s opacity}
+.btn-go:hover{opacity:.92}
+.btn-alt{display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--surface2);color:var(--tx);border:1px solid var(--bdr);padding:8px 11px;border-radius:10px;text-decoration:none;font-size:.81rem;font-weight:700;cursor:pointer}
+.btn-alt:hover{border-color:var(--blue);color:var(--blue)}
+
+/* Table View */
+.tbl-wrap{overflow-x:auto;background:var(--surface);border:1px solid var(--bdr);border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;font-size:.83rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--bdr);text-align:left;vertical-align:middle}
+th{background:var(--surface2);font-weight:800;font-size:.76rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+.t-thumb{width:56px;height:42px;object-fit:contain;background:#fff;border:1px solid var(--bdr);border-radius:7px;padding:2px}
+
+/* Boxes, Calculator & Progress Bar */
+.box{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.calc-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
+@media(max-width:820px){.calc-grid{grid-template-columns:1fr}}
+.chk-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--bdr);border-radius:12px;margin-bottom:8px;background:var(--surface2);font-size:.85rem;cursor:pointer;transition:.15s border-color}
+.chk-item:hover{border-color:var(--blue)}
+.chk-left{display:flex;align-items:center;gap:10px}
+.stat-box{background:var(--surface2);border:1px solid var(--bdr);border-radius:14px;padding:15px;display:grid;gap:8px;font-size:.87rem;align-content:start}
+.prog-wrap{background:var(--surface);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;margin-bottom:4px}
+.prog-track{height:10px;border-radius:999px;background:var(--bdr);overflow:hidden;margin:8px 0 6px}
+.prog-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#059669,#2563eb);transition:.25s width}
+.prog-marks{display:flex;justify-content:space-between;font-size:.72rem;font-weight:700;color:var(--muted)}
 .stat-line{display:flex;justify-content:space-between;gap:8px}
-.stat-big{font-size:1.05rem;font-weight:800;color:var(--ok);border-top:1px solid var(--bdr);padding-top:6px;margin-top:4px}
-.alert{border-left:4px solid var(--warn);background:var(--card2);padding:10px 12px;border-radius:8px;font-size:.84rem;margin-bottom:12px}
-.safe-item{display:flex;gap:8px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--bdr);font-size:.85rem}
-.footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:16px;padding-top:10px;border-top:1px solid var(--bdr)}
+.stat-big{font-size:1.06rem;font-weight:800;color:var(--ok);border-top:1px solid var(--bdr);padding-top:8px;margin-top:4px}
+.alert{border-left:4px solid var(--warn);background:var(--warn-soft);padding:12px 14px;border-radius:12px;font-size:.85rem;margin-bottom:14px}
+.safe-item{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--bdr);font-size:.85rem;cursor:pointer}
+
+/* Native Quick-View Modal */
+dialog{border:1px solid var(--bdr);border-radius:20px;background:var(--surface);color:var(--tx);max-width:680px;width:calc(100% - 28px);padding:0;box-shadow:var(--shadow-lg)}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:hidden;overscroll-behavior:contain}
+.dlg-body{padding:18px;display:grid;gap:12px}
+.dlg-hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.dlg-close{cursor:pointer;border:1px solid var(--bdr);background:var(--surface2);color:var(--tx);width:34px;height:34px;border-radius:10px;font-size:1.1rem;font-weight:800}
+.dlg-stage{background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:12px;display:flex;justify-content:center;align-items:center;max-height:280px}
+.dlg-stage img{max-height:250px;max-width:100%;object-fit:contain}
+.dlg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;background:var(--surface2);padding:10px 12px;border-radius:12px;font-size:.82rem}
+.footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:22px;padding-top:14px;border-top:1px solid var(--bdr)}
+
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+  .card:hover,.spot:hover{transform:none}
+  .card:hover .stage img{transform:none}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="hdr">
-    <div>
-      <h1>LEGO Doorbuster Deals — December 9, 2026</h1>
-      <div class="sub">5-Agent Verified Report • Official LEGO/Brickset MSRPs • 1P Retail, Reddit/Trackers &amp; PayPal G&amp;S P2P</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">🧱</div>
+      <div>
+        <h1>LEGO Doorbuster Deals</h1>
+        <div class="sub">December 9, 2026 • 5-Agent &amp; Link-Checker Verified • Official LEGO/Brickset MSRPs</div>
+      </div>
     </div>
-    <button class="btn" id="themeBtn" type="button">Dark Mode</button>
-  </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="savedNavBtn" type="button">♥ Saved (<span id="savedCnt">0</span>)</button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color scheme">
+        <span class="theme-opt theme-to-dark">🌙 Dark Mode</span>
+        <span class="theme-opt theme-to-light">☀️ Light Mode</span>
+      </button>
+    </div>
+  </header>
 
-  <div class="kpis">
-    <div class="kpi"><div class="lbl">Verified Doorbusters</div><div class="val">21 Active Deals</div><div class="hint">Zero 10–20% filler • 4-Gate audited</div></div>
-    <div class="kpi"><div class="lbl">Peak Effective Discount</div><div class="val">Up to 69.5% Off</div><div class="hint">40–47.6% cash / 69.5% Walmart Cash</div></div>
+  <section aria-label="Top instant-buy spotlight" class="spotlight">
+    <article class="spot">
+      <img class="spot-img" src="./images/40806.webp" alt="LEGO 40806 Gingerbread AT-AT Walker" width="640" height="480" fetchpriority="high" decoding="async">
+      <div class="spot-meta">
+        <span class="spot-tag">#1 Target Flash + Amazon</span>
+        <div class="spot-title">Gingerbread AT-AT (40806)</div>
+        <div class="spot-price"><b>$35.99</b> <span class="sub">($34.19 Circle)</span> <s>$59.99</s></div>
+        <a class="spot-link" href="https://www.target.com/p/lego-star-wars-gingerbread-at-at-walker-40806/-/A-1006979448" target="_blank" rel="noopener noreferrer">40–43% Off • Shop Target ↗</a>
+      </div>
+    </article>
+    <article class="spot">
+      <img class="spot-img" src="./images/75643.webp" alt="LEGO 75643 One Piece Tony Tony Chopper" width="640" height="480" fetchpriority="high" decoding="async">
+      <div class="spot-meta">
+        <span class="spot-tag">In Stock • 45.7% Off</span>
+        <div class="spot-title">One Piece Chopper (75643)</div>
+        <div class="spot-price"><b>$39.99</b> <span class="sub">($37.99 Circle)</span> <s>$69.99</s></div>
+        <a class="spot-link" href="https://www.target.com/p/-/A-1006979544" target="_blank" rel="noopener noreferrer">Online In-Stock • Shop Target ↗</a>
+      </div>
+    </article>
+    <article class="spot">
+      <img class="spot-img" src="./images/10340.webp" alt="LEGO 10340 Icons Wreath" width="640" height="480" decoding="async">
+      <div class="spot-meta">
+        <span class="spot-tag">1,194 Pcs • 5.0¢/pc</span>
+        <div class="spot-title">LEGO Icons Wreath (10340)</div>
+        <div class="spot-price"><b>$59.99</b> <span class="sub">($56.99 Circle)</span> <s>$99.99</s></div>
+        <a class="spot-link" href="https://www.target.com/p/lego-icons-wreath-making-kit-and-holiday-garland-10340-christmas/-/A-90573721" target="_blank" rel="noopener noreferrer">40–43% Off • Shop Target ↗</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="kpis" aria-label="Deal summary metrics">
+    <div class="kpi"><div class="lbl">Verified Doorbusters</div><div class="val">21 Active Deals</div><div class="hint">4-Gate audited • 0 weak filler</div></div>
+    <div class="kpi"><div class="lbl">Peak Effective Discount</div><div class="val">Up to 69.5% Off</div><div class="hint">40–47.6% cash • 69.5% Walmart Cash</div></div>
     <div class="kpi"><div class="lbl">Target Deal of the Day</div><div class="val">40% Off (+5% Circle)</div><div class="hint">Ends Dec 9, 2026 at 11:59 PM PT</div></div>
-    <div class="kpi"><div class="lbl">LEGO.com Power Promo</div><div class="val">SAVEMORE26 + 40904</div><div class="hint">$30/$200 or $50/$300 • Dec 9–16</div></div>
-  </div>
+    <div class="kpi"><div class="lbl">LEGO.com Power Stack</div><div class="val">SAVEMORE26 + 40904</div><div class="hint">$30/$200 or $50/$300 • Dec 9–16</div></div>
+  </section>
 
-  <div class="tabs" role="tablist">
-    <button class="tab active" data-tab="deals">Deals Explorer (21)</button>
-    <button class="tab" data-tab="calc">SAVEMORE26 Stack Calculator</button>
-    <button class="tab" data-tab="promos">Promo Matrix &amp; Trackers</button>
-    <button class="tab" data-tab="p2p">OfferUp &amp; Anti-Scam Playbook</button>
-    <button class="tab" data-tab="rejected">Rejected Traps Log (9)</button>
-  </div>
+  <nav class="tabs-wrap" aria-label="Dashboard sections">
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-tab="deals" role="tab" aria-selected="true">Deals Explorer (21)</button>
+      <button class="tab" data-tab="calc" role="tab" aria-selected="false">SAVEMORE26 Stacker</button>
+      <button class="tab" data-tab="promos" role="tab" aria-selected="false">Promo Matrix &amp; Trackers</button>
+      <button class="tab" data-tab="p2p" role="tab" aria-selected="false">OfferUp &amp; Anti-Scam</button>
+      <button class="tab" data-tab="rejected" role="tab" aria-selected="false">Audit Log (9)</button>
+    </div>
+  </nav>
 
   <section class="panel active" id="tab-deals">
     <div class="controls">
       <div class="row">
-        <input type="text" id="q" placeholder="Search set #, title, theme, or retailer (e.g. 40806, Star Wars, Pokemon, Costco)...">
-        <select id="tierF">
-          <option value="all">All Qualifying Tiers</option>
-          <option value="1">Tier 1: True Doorbuster (&gt;=35% or Stack)</option>
-          <option value="2">Tier 2: Strong Must-Buy (25–34.9%)</option>
+        <div class="search-box">
+          <input type="text" id="q" placeholder="Search set #, name, theme, or store (e.g. 40806, Pokemon, Star Wars, Costco)..." aria-label="Search deals">
+          <button type="button" class="search-clr" id="qClr" aria-label="Clear search">×</button>
+        </div>
+        <select id="tierF" aria-label="Filter by deal tier">
+          <option value="all">All Tiers</option>
+          <option value="1">Tier 1: Doorbuster (&gt;=35% or Stack)</option>
+          <option value="2">Tier 2: Must-Buy (25–34.9%)</option>
         </select>
-        <select id="sortF">
+        <select id="sortF" aria-label="Sort deals">
           <option value="pct">Sort: % Off (High → Low)</option>
           <option value="price">Sort: Price (Low → High)</option>
           <option value="cpp">Sort: ¢/Piece (Low → High)</option>
           <option value="msrp">Sort: MSRP (High → Low)</option>
         </select>
-        <label class="tgl"><input type="checkbox" id="stackChk" checked> Show Stacked Prices</label>
-        <button class="btn on" id="viewCard" type="button">Cards</button>
-        <button class="btn" id="viewTbl" type="button">Table</button>
+        <label class="tgl"><input type="checkbox" id="stackChk" checked> Stacked Prices</label>
+        <div class="seg" role="group" aria-label="View mode">
+          <button class="on" id="viewCard" type="button">Cards</button>
+          <button id="viewTbl" type="button">Table</button>
+        </div>
       </div>
       <div class="pills" id="chPills"></div>
     </div>
-    <div id="countBar" class="sub" style="margin-bottom:8px;font-weight:600"></div>
+    <div id="countBar" class="sub" style="margin-bottom:10px;font-weight:700"></div>
     <div id="dealsOut"></div>
   </section>
 
   <section class="panel" id="tab-calc">
     <div class="box">
-      <h2 style="margin:0 0 6px;font-size:1.08rem">Interactive LEGO.com <code>SAVEMORE26</code> + <code>40904</code> GWP Stack Calculator (Dec 9–16, 2026)</h2>
-      <div class="sub" style="margin-bottom:12px">Toggle verified in-stock, non-excluded LEGO.com sale sets (or add your own eligible subtotal) to compute exact checkout cash, Insiders points, and GWP-inclusive effective savings without double-counting.</div>
+      <h2 style="margin:0 0 4px;font-size:1.12rem">LEGO.com <code>SAVEMORE26</code> + <code>40904</code> GWP Stack Calculator (Dec 9–16)</h2>
+      <div class="sub" style="margin-bottom:14px">Select verified in-stock, non-excluded LEGO.com sale sets to model checkout cash, 5% Insiders points, and GWP-inclusive total savings (zero double-counting).</div>
       <div class="calc-grid">
         <div>
-          <div style="font-weight:700;font-size:.86rem;margin-bottom:6px">Verified In-Stock Eligible Sale Sets</div>
-          <label class="chk-item"><span><input type="checkbox" class="cset" data-msrp="109.99" data-price="76.99" data-pcs="1161" checked> <b>10345</b> Botanicals Flower Arrangement (30% off)</span><b>$76.99 <span class="sub">($109.99)</span></b></label>
-          <label class="chk-item"><span><input type="checkbox" class="cset" data-msrp="79.99" data-price="55.99" data-pcs="879" checked> <b>21355</b> Evolution of STEM [Retiring Dec 31] (30% off)</span><b>$55.99 <span class="sub">($79.99)</span></b></label>
-          <label class="chk-item"><span><input type="checkbox" class="cset" data-msrp="79.99" data-price="47.99" data-pcs="799" checked> <b>10353</b> Williams Racing FW14B (40% off)</span><b>$47.99 <span class="sub">($79.99)</span></b></label>
-          <label class="chk-item"><span><input type="checkbox" class="cset" data-msrp="64.99" data-price="45.49" data-pcs="546" checked> <b>77076</b> Fortnite Durrr Burger Restaurant (30% off)</span><b>$45.49 <span class="sub">($64.99)</span></b></label>
-          <div class="row" style="margin-top:8px">
-            <label style="font-size:.82rem">Add Custom Eligible Sale Price ($): <input type="number" id="cPrice" value="0" min="0" step="0.01" style="width:90px"></label>
-            <label style="font-size:.82rem">Custom MSRP ($): <input type="number" id="cMsrp" value="0" min="0" step="0.01" style="width:90px"></label>
-            <label style="font-size:.82rem">Pieces: <input type="number" id="cPcs" value="0" min="0" step="1" style="width:75px"></label>
+          <label class="chk-item">
+            <span class="chk-left"><input type="checkbox" class="cset" data-msrp="109.99" data-price="76.99" data-pcs="1161" checked><img class="t-thumb" src="./images/10345.webp" alt="10345" loading="lazy"><span><b>10345</b> Botanicals Flower Arrangement (30% off)</span></span>
+            <b>$76.99 <span class="sub">($109.99)</span></b>
+          </label>
+          <label class="chk-item">
+            <span class="chk-left"><input type="checkbox" class="cset" data-msrp="79.99" data-price="55.99" data-pcs="879" checked><img class="t-thumb" src="./images/21355.webp" alt="21355" loading="lazy"><span><b>21355</b> Evolution of STEM [Retiring Dec 31] (30% off)</span></span>
+            <b>$55.99 <span class="sub">($79.99)</span></b>
+          </label>
+          <label class="chk-item">
+            <span class="chk-left"><input type="checkbox" class="cset" data-msrp="79.99" data-price="47.99" data-pcs="799" checked><img class="t-thumb" src="./images/10353.webp" alt="10353" loading="lazy"><span><b>10353</b> Williams Racing FW14B (40% off)</span></span>
+            <b>$47.99 <span class="sub">($79.99)</span></b>
+          </label>
+          <label class="chk-item">
+            <span class="chk-left"><input type="checkbox" class="cset" data-msrp="64.99" data-price="45.49" data-pcs="546" checked><img class="t-thumb" src="./images/77076.webp" alt="77076" loading="lazy"><span><b>77076</b> Fortnite Durrr Burger Restaurant (30% off)</span></span>
+            <b>$45.49 <span class="sub">($64.99)</span></b>
+          </label>
+          <div class="row" style="margin-top:10px">
+            <label style="font-size:.82rem;font-weight:600">Custom Eligible Price ($): <input type="number" id="cPrice" value="0" min="0" step="0.01" style="width:92px"></label>
+            <label style="font-size:.82rem;font-weight:600">MSRP ($): <input type="number" id="cMsrp" value="0" min="0" step="0.01" style="width:92px"></label>
+            <label style="font-size:.82rem;font-weight:600">Pieces: <input type="number" id="cPcs" value="0" min="0" step="1" style="width:76px"></label>
           </div>
-          <details style="margin-top:10px">
-            <summary>View 7 SAVEMORE26 Excluded Sets (Do Not Count Toward $200/$300)</summary>
-            <p style="margin:6px 0 0;color:var(--muted)"><code>11388</code> Venetian Neighbourhood, <code>11390</code> Dragon Ball: Shenron &amp; Goku, <code>21065</code> Sagrada Família, <code>21375</code> Godzilla, <code>21373</code> Downton Abbey, <code>31221</code> Gustav Klimt – The Kiss, <code>21067</code> Tower Bridge (plus pre-orders, Insiders-priced sets, gift cards, GWPs). Also note <code>10335</code>, <code>10326</code>, and <code>10337</code> are sold out on LEGO.com US.</p>
+          <details style="margin-top:12px;font-size:.83rem">
+            <summary style="cursor:pointer;font-weight:700;color:var(--blue)">View 7 SAVEMORE26 Excluded Sets (Do Not Count Toward $200/$300)</summary>
+            <p style="margin:6px 0 0;color:var(--muted)"><code>11388</code> Venetian Neighbourhood, <code>11390</code> Dragon Ball: Shenron &amp; Goku, <code>21065</code> Sagrada Família, <code>21375</code> Godzilla, <code>21373</code> Downton Abbey, <code>31221</code> Gustav Klimt – The Kiss, <code>21067</code> Tower Bridge (plus pre-orders, Insiders-priced sets, gift cards, GWPs). Sets <code>10335</code>, <code>10326</code>, and <code>10337</code> are sold out on LEGO.com US.</p>
           </details>
         </div>
         <div class="stat-box" id="calcOut"></div>
@@ -147,15 +321,15 @@ th{background:var(--card2);font-weight:700;white-space:nowrap}
 
   <section class="panel" id="tab-promos">
     <div class="box">
-      <h2 style="margin:0 0 10px;font-size:1.05rem">Active Retail Promo Matrix (December 9–16, 2026)</h2>
+      <h2 style="margin:0 0 10px;font-size:1.08rem">Active Retail Promo Matrix (December 9–16, 2026)</h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>Retailer</th><th>Active Promo</th><th>Window</th><th>Stacking &amp; Key Exclusions</th></tr></thead>
           <tbody>
             <tr><td><b>LEGO.com (Official)</b></td><td><code>SAVEMORE26</code>: $30 off $200+ / $50 off $300+ + <code>40904</code> GWP ($80+, $17.99 ARV)</td><td>Dec 9–16, 2026</td><td>Stacks with sale sets (<code>10345</code>, <code>21355</code>, <code>10353</code>, <code>77076</code>) + ~5% Insiders. Excludes 7 SKUs incl. <code>21067</code>.</td></tr>
-            <tr><td><b>Target (1P)</b></td><td>Deal of the Day: 40% off select LEGO + Holiday Price Match</td><td>Dec 9 only (11:59 PM PT); Price match thru Dec 24</td><td>Stacks with 5% Circle Card (43.0%–45.7% total off). Target ended competitor matching; matches Target ecosystem only.</td></tr>
-            <tr><td><b>Walmart (1P)</b></td><td>Holiday Rollbacks + Walmart Cash ($4.50–$21.00)</td><td>Active Dec 9</td><td>Must check Walmart Cash box above "Add to Cart" while logged in. Ignore inflated strike-through anchors.</td></tr>
-            <tr><td><b>Amazon.com (1P)</b></td><td>Dynamic Price Matches &amp; Limited-Time Deals</td><td>Active Dec 9</td><td>Matches Target 40% flash on <code>40806</code> &amp; <code>40820</code>. Verify <code>Sold by Amazon.com</code> to avoid hijacked 3P sellers.</td></tr>
+            <tr><td><b>Target (1P)</b></td><td>Deal of the Day: 40% off select LEGO + Holiday Price Match</td><td>Dec 9 only (11:59 PM PT); Price match thru Dec 24</td><td>Stacks with 5% Circle Card (43.0%–45.7% total off). Matches Target ecosystem only.</td></tr>
+            <tr><td><b>Walmart (1P)</b></td><td>Holiday Rollbacks + Walmart Cash ($4.50–$21.00)</td><td>Active Dec 9</td><td>Check Walmart Cash box above "Add to Cart" while logged in. Ignore inflated strike-through anchors.</td></tr>
+            <tr><td><b>Amazon.com (1P)</b></td><td>Dynamic Price Matches &amp; Limited-Time Deals</td><td>Active Dec 9</td><td>Matches Target 40% flash on <code>40806</code> &amp; <code>40820</code>. Verify <code>Sold by Amazon.com</code>.</td></tr>
             <tr><td><b>Macy's (1P)</b></td><td>Holiday Toy Markdowns (up to 40% off)</td><td>Active Dec 9</td><td>Matches <code>10353</code> at $47.99. Free shipping at $25+ Star Rewards / $49 standard.</td></tr>
             <tr><td><b>Costco (1P)</b></td><td><code>.97</code> Manager Markdowns &amp; <code>*</code> Discontinued Bundles</td><td>Warehouse &amp; Online</td><td>Item #2005289 One Piece bundle at $159.97 (36% off). Non-restocked once depleted.</td></tr>
             <tr><td><b>Kohl's / Meijer / Scheels / B&amp;N</b></td><td>Kohl's Cash (Dec 12–13), Meijer Santa Bucks ($15/$75), Scheels 1P Match, B&amp;N Retired</td><td>Mid-Dec 2026</td><td>Kohl's Cash spends on LEGO; Meijer excludes clearance; Scheels matches in-stock 1P rivals.</td></tr>
@@ -164,16 +338,16 @@ th{background:var(--card2);font-weight:700;white-space:nowrap}
       </div>
     </div>
     <div class="box">
-      <h2 style="margin:0 0 10px;font-size:1.05rem">Live Community &amp; Editorial Trackers (Verified Dec 9, 2026)</h2>
+      <h2 style="margin:0 0 10px;font-size:1.08rem">Live Community &amp; Editorial Trackers (Link-Checker Verified)</h2>
       <div class="row">
-        <a class="btn-alt" href="https://jaysbrickblog.com/news/lego-gingerbread-lantern-gwp-and-new-spend-and-save-promo-code-offers-now-live/" target="_blank" rel="noopener noreferrer">Jay's Brick Blog (40904 &amp; SAVEMORE26)</a>
-        <a class="btn-alt" href="https://www.thebrickfan.com/lego-creator-festive-gingerbread-lantern-40904-gwp-now-live-on-lego-shop/" target="_blank" rel="noopener noreferrer">The Brick Fan (GWP &amp; Exclusions)</a>
-        <a class="btn-alt" href="https://9to5toys.com/2026/12/09/lego-purchases-gwp-sets-botanicals-icons-ideas-pokemon-lord-of-the-rings-more/" target="_blank" rel="noopener noreferrer">9to5Toys (Dec 9 Guide)</a>
-        <a class="btn-alt" href="https://slickdeals.net/f/20503581-lego-30-off-orders-200-50-off-orders-300-free-shipping-on-35" target="_blank" rel="noopener noreferrer">Slickdeals SAVEMORE26</a>
-        <a class="btn-alt" href="https://www.reddit.com/r/legodeal/comments/1ygucy9/target_lego_ideas_the_evolution_of_stem_21355/" target="_blank" rel="noopener noreferrer">r/legodeal (21355 STEM)</a>
-        <a class="btn-alt" href="https://brickfact.com/lego-deals" target="_blank" rel="noopener noreferrer">Brickfact US Deals</a>
-        <a class="btn-alt" href="https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/" target="_blank" rel="noopener noreferrer">r/Legomarket (1xybriz Sealed)</a>
-        <a class="btn-alt" href="https://allthingstarget.com/target-lego-clearance-2026/" target="_blank" rel="noopener noreferrer">AllThingsTarget Clearance</a>
+        <a class="btn-alt" href="https://jaysbrickblog.com/news/lego-gingerbread-lantern-gwp-and-new-spend-and-save-promo-code-offers-now-live/" target="_blank" rel="noopener noreferrer">Jay's Brick Blog (40904 &amp; SAVEMORE26) ↗</a>
+        <a class="btn-alt" href="https://www.thebrickfan.com/lego-creator-festive-gingerbread-lantern-40904-gwp-now-live-on-lego-shop/" target="_blank" rel="noopener noreferrer">The Brick Fan (GWP &amp; Exclusions) ↗</a>
+        <a class="btn-alt" href="https://9to5toys.com/2026/12/09/lego-purchases-gwp-sets-botanicals-icons-ideas-pokemon-lord-of-the-rings-more/" target="_blank" rel="noopener noreferrer">9to5Toys (Dec 9 Guide) ↗</a>
+        <a class="btn-alt" href="https://slickdeals.net/f/20503581-lego-30-off-orders-200-50-off-orders-300-free-shipping-on-35" target="_blank" rel="noopener noreferrer">Slickdeals SAVEMORE26 ↗</a>
+        <a class="btn-alt" href="https://www.reddit.com/r/legodeal/comments/1ygucy9/target_lego_ideas_the_evolution_of_stem_21355/" target="_blank" rel="noopener noreferrer">r/legodeal (21355 STEM) ↗</a>
+        <a class="btn-alt" href="https://brickfact.com/lego-deals" target="_blank" rel="noopener noreferrer">Brickfact US Deals ↗</a>
+        <a class="btn-alt" href="https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/" target="_blank" rel="noopener noreferrer">r/Legomarket (1xybriz Sealed) ↗</a>
+        <a class="btn-alt" href="https://allthingstarget.com/target-lego-clearance-2026/" target="_blank" rel="noopener noreferrer">AllThingsTarget Clearance ↗</a>
       </div>
     </div>
   </section>
@@ -181,29 +355,29 @@ th{background:var(--card2);font-weight:700;white-space:nowrap}
   <section class="panel" id="tab-p2p">
     <div class="alert"><b>OfferUp Critical Notice:</b> OfferUp discontinued nationwide shipping on Sept 23 / Oct 21, 2025—it is <b>100% local pickup only</b>. Any OfferUp seller offering shipping or asking for Zelle/Venmo/CashApp is running a scam. Because no ZIP code was provided, use the verified metro pickup links below (target <b>&lt;=65% of MSRP</b>) or the nationwide <code>r/Legomarket</code> PayPal G&amp;S deals in the Deals tab.</div>
     <div class="box">
-      <h3 style="margin:0 0 8px;font-size:1rem">Verified OfferUp Local-Pickup Search Links (New + Pickup Only)</h3>
+      <h3 style="margin:0 0 10px;font-size:1.02rem">Verified OfferUp Local-Pickup Search Links (New + Pickup Only)</h3>
       <div class="row">
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=47.6062%2C-122.3321%2CSeattle%2C+WA" target="_blank" rel="noopener noreferrer">Seattle, WA</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=34.0522%2C-118.2437%2CLos+Angeles%2C+CA" target="_blank" rel="noopener noreferrer">Los Angeles, CA</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=41.8781%2C-87.6298%2CChicago%2C+IL" target="_blank" rel="noopener noreferrer">Chicago, IL</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=32.7767%2C-96.7970%2CDallas%2C+TX" target="_blank" rel="noopener noreferrer">Dallas, TX</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=33.4484%2C-112.0740%2CPhoenix%2C+AZ" target="_blank" rel="noopener noreferrer">Phoenix, AZ</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=40.7128%2C-74.0060%2CNew+York%2C+NY" target="_blank" rel="noopener noreferrer">New York, NY</a>
-        <a class="btn-alt" href="https://offerup.com/search?q=LEGO+sealed&condition=new&delivery_param=p" target="_blank" rel="noopener noreferrer">General Sealed Pickup</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=47.6062%2C-122.3321%2CSeattle%2C+WA" target="_blank" rel="noopener noreferrer">Seattle, WA ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=34.0522%2C-118.2437%2CLos+Angeles%2C+CA" target="_blank" rel="noopener noreferrer">Los Angeles, CA ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=41.8781%2C-87.6298%2CChicago%2C+IL" target="_blank" rel="noopener noreferrer">Chicago, IL ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=32.7767%2C-96.7970%2CDallas%2C+TX" target="_blank" rel="noopener noreferrer">Dallas, TX ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=33.4484%2C-112.0740%2CPhoenix%2C+AZ" target="_blank" rel="noopener noreferrer">Phoenix, AZ ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO&condition=new&delivery_param=p&pos=40.7128%2C-74.0060%2CNew+York%2C+NY" target="_blank" rel="noopener noreferrer">New York, NY ↗</a>
+        <a class="btn-alt" href="https://offerup.com/search?q=LEGO+sealed&condition=new&delivery_param=p" target="_blank" rel="noopener noreferrer">General Sealed Pickup ↗</a>
       </div>
-      <div class="sub" style="margin-top:8px"><b>Target Doorbuster Ceilings (&lt;=65% MSRP):</b> $499.99 Flagships (<code>76269</code>, <code>10316</code>) → <b>&lt;=$325</b> | $269–$299 Icons (<code>10335</code>, <code>10326</code>) → <b>&lt;=$175–$195</b> | $169–$219 Sets (<code>75257</code>, <code>21360</code>) → <b>&lt;=$110–$140</b>.</div>
+      <div class="sub" style="margin-top:10px"><b>Target Doorbuster Ceilings (&lt;=65% MSRP):</b> $499.99 Flagships (<code>76269</code>, <code>10316</code>) → <b>&lt;=$325</b> | $269–$299 Icons (<code>10335</code>, <code>10326</code>) → <b>&lt;=$175–$195</b> | $169–$219 Sets (<code>75257</code>, <code>21360</code>) → <b>&lt;=$110–$140</b>.</div>
     </div>
     <div class="calc-grid">
       <div class="box">
-        <h3 style="margin:0 0 8px;font-size:1rem">Native App Clearance Playbook (Replaces BrickSeek)</h3>
-        <ol style="margin:0;padding-left:18px;font-size:.85rem;display:grid;gap:6px">
-          <li>Look up the set's <b>12-digit UPC</b> (Walmart) or <b>9-digit DPCI</b> (Target) on <a href="https://brickset.com/" target="_blank" rel="noopener noreferrer">Brickset</a>.</li>
+        <h3 style="margin:0 0 8px;font-size:1.02rem">Native App Clearance Playbook (Replaces BrickSeek)</h3>
+        <ol style="margin:0;padding-left:18px;font-size:.86rem;display:grid;gap:7px">
+          <li>Look up the set's <b>12-digit UPC</b> (Walmart) or <b>9-digit DPCI</b> (Target) on <a href="https://brickset.com/" target="_blank" rel="noopener noreferrer">Brickset ↗</a>.</li>
           <li>Open the official <b>Target or Walmart mobile app</b>, set your preferred store, and search the identifier (or scan in-store).</li>
           <li><b>Require an exact Aisle Number</b> (e.g., <code>Aisle E14</code>). "1 left" with no aisle tag is almost always ghost/stolen stock.</li>
         </ol>
       </div>
       <div class="box">
-        <h3 style="margin:0 0 8px;font-size:1rem">Interactive Anti-Scam Forensics Checklist</h3>
+        <h3 style="margin:0 0 8px;font-size:1.02rem">Interactive Anti-Scam Forensics Checklist</h3>
         <label class="safe-item"><input type="checkbox"> <span><b>Zero OfferUp Shipping:</b> Walk away from any shipping/Zelle/Venmo/CashApp/external pay link request.</span></label>
         <label class="safe-item"><input type="checkbox"> <span><b>Zero SMS 2FA Phishing:</b> Never share phone numbers prematurely or send back 6-digit codes.</span></label>
         <label class="safe-item"><input type="checkbox"> <span><b>Safe Trade Zone:</b> Meet daylight-only at a Police Station Safe Trade Zone; pay cash after inspection.</span></label>
@@ -216,7 +390,7 @@ th{background:var(--card2);font-weight:700;white-space:nowrap}
 
   <section class="panel" id="tab-rejected">
     <div class="box">
-      <h2 style="margin:0 0 10px;font-size:1.05rem">Rejected &amp; Excluded Traps Log (Gate 1–4 Audit)</h2>
+      <h2 style="margin:0 0 10px;font-size:1.08rem">Rejected &amp; Excluded Traps Log (Gate 1–4 Audit)</h2>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th>Candidate / Trap</th><th>Observed Price</th><th>True MSRP</th><th>Why Rejected</th></tr></thead>
@@ -236,35 +410,41 @@ th{background:var(--card2);font-weight:700;white-space:nowrap}
     </div>
   </section>
 
-  <div class="footer">Verified December 9, 2026 by 5-Agent Team (Researcher, Planner, Hunter, Critic, Detail Inspector). Want hyper-local OfferUp or Target/Walmart aisle stock? Share your 5-digit ZIP code.</div>
+  <footer class="footer">Verified December 9, 2026 by 5-Agent Team + Post-Website Link Checker. Want local OfferUp or Target/Walmart aisle stock? Share your 5-digit ZIP code.</footer>
 </div>
+
+<dialog id="dealDlg" closedby="any" aria-labelledby="dlgTitle">
+  <div class="dlg-body" id="dlgBody"></div>
+</dialog>
 
 <script>
 const DEALS=[
-{id:1,tier:1,ch:"Target",cat:"Target Deal of the Day / Amazon 1P",name:"Star Wars Gingerbread AT-AT Walker",num:"40806",msrp:59.99,price:35.99,sPrice:34.19,pct:40.0,sPct:43.0,pcs:697,cpp:5.2,sCpp:4.9,seller:"Target (1P) / Amazon.com (1P)",stock:"Target fluctuates / Amazon In-Stock",ret:false,url:"https://www.target.com/p/lego-star-wars-gingerbread-at-at-walker-40806/-/A-1006979448",url2:"https://www.amazon.com/dp/B0G2STSGW3",lbl2:"Amazon 1P",why:"Seasonal Star Wars novelty AT-AT at verified 40–43% off all-time low (5.2¢/pc).",risk:"Target expires Dec 9 11:59 PM PT; Amazon match reverts fast."},
-{id:2,tier:1,ch:"Target",cat:"Target Deal of the Day / Amazon 1P",name:"Up-Scaled Santa Minifigure",num:"40820",msrp:59.99,price:35.99,sPrice:34.19,pct:40.0,sPct:43.0,pcs:761,cpp:4.7,sCpp:4.5,seller:"Target (1P) / Amazon.com (1P $36)",stock:"Target pickup YMMV / Amazon In-Stock",ret:false,url:"https://www.target.com/p/lego-up-scaled-santa-minifigure-40820/-/A-95046298",url2:"https://www.amazon.com/dp/B0G2T5PP7W",lbl2:"Amazon $36",why:"10.5-inch posable holiday build at 4.7¢/pc; corroborated by 9to5Toys & Slickdeals.",risk:"Target ends Dec 9 11:59 PM PT; verify Sold by Amazon.com."},
-{id:3,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Icons Wreath-Making Kit & Garland",num:"10340",msrp:99.99,price:59.99,sPrice:56.99,pct:40.0,sPct:43.0,pcs:1194,cpp:5.0,sCpp:4.8,seller:"Target (1P)",stock:"Flash stock / Local Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-icons-wreath-making-kit-and-holiday-garland-10340-christmas/-/A-90573721",why:"Flagship 1,194-pc 18+ Botanical centerpiece at historic low 5.0¢/pc.",risk:"Expires Dec 9 11:59 PM PT; toggle store pickup if shipping sells out."},
-{id:4,tier:1,ch:"Target",cat:"Target Live Markdown",name:"One Piece: Tony Tony Chopper",num:"75643",msrp:69.99,price:39.99,sPrice:37.99,pct:42.9,sPct:45.7,pcs:577,cpp:6.9,sCpp:6.6,seller:"Target (1P)",stock:"Online In-Stock ($35+ free ship)",ret:false,url:"https://www.target.com/p/-/A-1006979544",why:"Beats Walmart's $45 cash price with pure upfront 42.9%–45.7% savings.",risk:"Price can revert without warning."},
-{id:5,tier:1,ch:"Target",cat:"Target Live Markdown",name:"Star Wars: Wicket the Ewok",num:"75430",msrp:129.99,price:77.99,sPrice:74.09,pct:40.0,sPct:43.0,pcs:1010,cpp:7.7,sCpp:7.3,seller:"Target (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.target.com/p/-/A-94152805",why:"1,010-pc buildable Star Wars character far below typical 20% theme ceiling.",risk:"Subject to Target promo cutoff & fast depletion."},
-{id:6,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Pokémon Munchlax (18+)",num:"72150",msrp:69.99,price:41.99,sPrice:39.89,pct:40.0,sPct:43.0,pcs:757,cpp:5.5,sCpp:5.3,seller:"Target (1P)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-pokemon-munchlax-adult-building-set-72150/-/A-95046277",why:"2026 Pokémon 18+ release dropping to 5.3¢–5.5¢/pc (half licensed ceiling).",risk:"Expires Dec 9 11:59 PM PT or on sellout."},
-{id:7,tier:1,ch:"Target",cat:"Target Exclusive Bundle",name:"Harry Potter Hogwarts Crest & Dobby",num:"66820",msrp:79.98,price:41.99,sPrice:39.89,pct:47.5,sPct:50.1,pcs:924,cpp:4.5,sCpp:4.3,seller:"Target (1P Exclusive)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-harry-potter-hogwarts-crest-and-dobby-collector-s-set-66820/-/A-95175551",why:"Target-exclusive 2-in-1 collector bundle at 4.3¢–4.5¢/pc (47.5%–50.1% off).",risk:"Expires Dec 9 11:59 PM PT; exclusives rarely restock after clearance."},
-{id:8,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Christmas Stocking Decoration",num:"40958",msrp:34.99,price:20.99,sPrice:19.94,pct:40.0,sPct:43.0,pcs:342,cpp:6.1,sCpp:5.8,seller:"Target (1P)",stock:"Flash stock (bundle for $35 ship)",ret:false,url:"https://www.target.com/p/lego-christmas-stocking-hanging-decoration-40958/-/A-95046299",why:"Easy 40–43% off holiday gift/cart filler at 5.8¢–6.1¢/pc.",risk:"Expires Dec 9 11:59 PM PT."},
-{id:9,tier:1,ch:"LEGO.com",cat:"LEGO.com / Macy's 40% Sale",name:"Icons Williams Racing FW14B",num:"10353",msrp:79.99,price:47.99,sPrice:47.99,pct:40.0,sPct:40.0,pcs:799,cpp:6.0,sCpp:6.0,seller:"LEGO.com (Official) & Macy's (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.lego.com/en-us/product/williams-racing-fw14b-nigel-mansell-10353",url2:"https://www.macys.com/shop/product/lego-icons-williams-racing-fw14b-nigel-mansell-model-car-set-10353-799-pieces?ID=23269032",lbl2:"Macy's 1P",why:"40% off Icons F1 model w/ Nigel Mansell fig; eligible for SAVEMORE26!",risk:"Add $32.01+ on LEGO.com to unlock 40904 GWP ($80+)."},
-{id:10,tier:1,ch:"LEGO.com",cat:"LEGO.com SAVEMORE26 + 40904 Stack",name:"4-Set Stack: 10345 + 21355 + 10353 + 77076",num:"STACK",msrp:334.96,price:196.46,sPrice:186.64,pct:41.3,sPct:47.1,pcs:3385,cpp:5.8,sCpp:5.3,seller:"LEGO.com (Official)",stock:"All 4 Sets Online In-Stock",ret:true,url:"https://www.lego.com/en-us/product/the-evolution-of-stem-21355",url2:"https://www.lego.com/en-us/product/flower-arrangement-10345",lbl2:"10345 Link",why:"SAVEMORE26 (-$30) stacks on 30–40% sale sets incl. Retiring Dec 31 21355 + free 40904 GWP ($17.99 ARV, 126 pcs) + $9.82 Insiders = 47.1% total value discount (5.3¢/pc).",risk:"SAVEMORE26 ends Dec 16; 40904 GWP while supplies last."},
-{id:11,tier:1,ch:"Costco",cat:"Costco .97 Clearance Bundle",name:"One Piece: Garp's Ship (75646) + Chopper (75643)",num:"2005289",msrp:249.98,price:159.97,sPrice:159.97,pct:36.0,sPct:36.0,pcs:2282,cpp:7.0,sCpp:7.0,seller:"Costco (1P)",stock:"Online & Warehouse YMMV",ret:false,url:"https://www.costco.com/p/-/lego-garps-marine-battle-ship-and-tony-tony-chopper-bundle/4201029986",why:".97 manager clearance on 2,282-pc collector bundle w/ 8 minifigs in 75646.",risk:"Requires Costco membership; .97 stock is non-restocked."},
-{id:12,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Fortnite Tomatohead",num:"77079",msrp:17.99,price:9.99,sPrice:5.49,pct:44.5,sPct:69.5,pcs:210,cpp:4.8,sCpp:2.6,seller:"Walmart.com (1P)",stock:"Online In-Stock ($35+ free ship)",ret:false,url:"https://www.walmart.com/ip/LEGO-Fortnite-Tomatohead-Building-Toy-for-Boys-Girls-Ages-10-Fortnite-Toy-for-Kids-Gift-for-Fans-Gamers-Detailed-Model-77079/18711664871",why:"44.5% upfront cash doorbuster; $4.50 Walmart Cash drops net cost to $5.49 (2.6¢/pc).",risk:"Must check Walmart Cash box while logged in before Add to Cart."},
-{id:13,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Pokémon SMART Play: Training House w/ Pikachu",num:"72164",msrp:69.99,price:56.00,sPrice:35.00,pct:20.0,sPct:50.0,pcs:400,cpp:14.0,sCpp:8.8,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Pok-mon-SMART-Play-Training-House-Pikachu-All-in-One-Set-SMART-Brick-Pok-mon-Figure-4-Tags-Charger-Interactive-Toy-Gift-Boys-Girls-Ages-6-72164/18677920901",why:"$21 Walmart Cash yields 50% effective off true $69.99 MSRP (electronics SMART Brick inside).",risk:"Ignore fake $90.96 anchor; Tier 1 only if you redeem $21 Walmart Cash."},
-{id:14,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Star Wars SMART Play: Vader's TIE Fighter",num:"75421",msrp:69.99,price:55.99,sPrice:40.99,pct:20.0,sPct:41.4,pcs:473,cpp:11.8,sCpp:8.7,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Star-Wars-75421/17048173586",why:"Up to $15 Walmart Cash drops SMART Brick Star Wars set to $40.99 net (8.7¢/pc).",risk:"Walmart Cash rotates $12–$15; confirm box value & Sold by Walmart.com."},
-{id:15,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Pokémon Eevee (18+)",num:"72151",msrp:59.99,price:47.96,sPrice:38.96,pct:20.1,sPct:35.1,pcs:587,cpp:8.2,sCpp:6.6,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Pok-mon-Eevee-Building-Set-for-Adults-Ages-18-and-Up-72151/17709163432",why:"$9 Walmart Cash drops 18+ Eevee to $38.96 net (35.1% off true $59.99 MSRP, 6.6¢/pc).",risk:"Must opt into $9 Walmart Cash checkbox; ignore fake $68.99 anchor."},
-{id:16,tier:1,ch:"Walmart",cat:"Walmart Rollback (DUPLO)",name:"DUPLO Bluey's Family House Memory Game",num:"10459",msrp:69.99,price:39.88,sPrice:39.88,pct:43.0,sPct:43.0,pcs:83,cpp:48.0,sCpp:48.0,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/13987718273",why:"$30.11 cash cut (43.0% off) on licensed Bluey set; DUPLO big-mold ¢/pc exception.",risk:"Confirm Sold & Shipped by Walmart.com."},
-{id:17,tier:1,ch:"Reddit",cat:"Pillar 2: Target Deal of the Day",name:"Festive Gingerbread House",num:"40809",msrp:39.99,price:23.99,sPrice:22.79,pct:40.0,sPct:43.0,pcs:498,cpp:4.8,sCpp:4.6,seller:"Target (1P — Slickdeals / AllThingsTarget)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-festive-gingerbread-house-40809/-/A-95046295",url2:"https://allthingstarget.com/target-lego-clearance-2026/",lbl2:"Tracker",why:"Community-spotted Dec 9 flash at 4.6¢–4.8¢/pc; pairs cleanly with 40958 for $35 ship.",risk:"Expires Dec 9 11:59 PM PT or earlier on sellout."},
-{id:18,tier:2,ch:"Reddit",cat:"Pillar 2: Retiring Dec 31 Online / YMMV",name:"Ideas The Evolution of STEM",num:"21355",msrp:79.99,price:55.99,sPrice:47.99,pct:30.0,sPct:40.0,pcs:879,cpp:6.4,sCpp:5.5,seller:"LEGO.com ($55.99) / Target YMMV ($47.99)",stock:"LEGO.com In-Stock / Target YMMV",ret:true,url:"https://www.lego.com/en-us/product/the-evolution-of-stem-21355",url2:"https://www.reddit.com/r/legodeal/comments/1ygucy9/target_lego_ideas_the_evolution_of_stem_21355/",lbl2:"r/legodeal",why:"Retiring Dec 31, 2026 w/ Curie, Newton & Carver figs; stacks w/ SAVEMORE26 on LEGO.com.",risk:"Target $47.99 is local YMMV; lock $55.99 or Deal #10 stack online."},
-{id:19,tier:1,ch:"Reddit",cat:"Pillar 3: r/Legomarket PayPal G&S",name:"DREAMZzz Stable of Dream Creatures (Sealed)",num:"71459",msrp:79.99,price:41.95,sPrice:41.95,pct:47.6,sPct:47.6,pcs:681,cpp:6.2,sCpp:6.2,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:false,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"47.6% off MSRP including PayPal G&S fees ($40 base + $1.95 G&S) w/ timestamp photos.",risk:"Bundle w/ 75684 or 77013 to share Pirate Ship cost; comment first & PayPal G&S only."},
-{id:20,tier:1,ch:"Reddit",cat:"Pillar 3: r/Legomarket PayPal G&S",name:"Wicked: Welcome to Emerald City (Sealed)",num:"75684",msrp:99.99,price:62.68,sPrice:62.68,pct:37.3,sPct:37.3,pcs:945,cpp:6.6,sCpp:6.6,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:false,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"37.3% off MSRP incl. PayPal G&S fees ($60 base + $2.68 G&S) at 6.6¢/pc.",risk:"Factor ~$10–$12 shipping unless bundled; verify updated timestamp photo."},
-{id:21,tier:2,ch:"Reddit",cat:"Pillar 3: r/Legomarket Retired Steal",name:"Indiana Jones Escape from Lost Tomb (Retired)",num:"77013",msrp:75.00,price:41.95,sPrice:41.95,pct:30.1,sPct:44.1,pcs:600,cpp:7.0,sCpp:7.0,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:true,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"30.1%–44.1% below $60–$75 BrickLink/BrickEconomy sealed market value (MSRP was $39.99) w/ no sales tax.",risk:"Best bundled w/ 71459/75684 so solo shipping doesn't eat the spread."}
+{id:1,tier:1,ch:"Target",cat:"Target Deal of the Day / Amazon 1P",name:"Star Wars Gingerbread AT-AT Walker",num:"40806",imgs:["./images/40806.webp"],msrp:59.99,price:35.99,sPrice:34.19,pct:40.0,sPct:43.0,pcs:697,cpp:5.2,sCpp:4.9,seller:"Target (1P) / Amazon.com (1P)",stock:"Target fluctuates / Amazon In-Stock",ret:false,url:"https://www.target.com/p/lego-star-wars-gingerbread-at-at-walker-40806/-/A-1006979448",url2:"https://www.amazon.com/dp/B0G2STSGW3",lbl2:"Amazon 1P",why:"Seasonal Star Wars novelty AT-AT at verified 40–43% off all-time low (5.2¢/pc).",risk:"Target expires Dec 9 11:59 PM PT; Amazon match reverts fast."},
+{id:2,tier:1,ch:"Target",cat:"Target Deal of the Day / Amazon 1P",name:"Up-Scaled Santa Minifigure",num:"40820",imgs:["./images/40820.webp"],msrp:59.99,price:35.99,sPrice:34.19,pct:40.0,sPct:43.0,pcs:761,cpp:4.7,sCpp:4.5,seller:"Target (1P) / Amazon.com (1P $36)",stock:"Target pickup YMMV / Amazon In-Stock",ret:false,url:"https://www.target.com/p/lego-up-scaled-santa-minifigure-40820/-/A-95046298",url2:"https://www.amazon.com/dp/B0G2T5PP7W",lbl2:"Amazon $36",why:"10.5-inch posable holiday build at 4.7¢/pc; corroborated by 9to5Toys & Slickdeals.",risk:"Target ends Dec 9 11:59 PM PT; verify Sold by Amazon.com."},
+{id:3,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Icons Wreath-Making Kit & Garland",num:"10340",imgs:["./images/10340.webp"],msrp:99.99,price:59.99,sPrice:56.99,pct:40.0,sPct:43.0,pcs:1194,cpp:5.0,sCpp:4.8,seller:"Target (1P)",stock:"Flash stock / Local Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-icons-wreath-making-kit-and-holiday-garland-10340-christmas/-/A-90573721",why:"Flagship 1,194-pc 18+ Botanical centerpiece at historic low 5.0¢/pc.",risk:"Expires Dec 9 11:59 PM PT; toggle store pickup if shipping sells out."},
+{id:4,tier:1,ch:"Target",cat:"Target Live Markdown",name:"One Piece: Tony Tony Chopper",num:"75643",imgs:["./images/75643.webp"],msrp:69.99,price:39.99,sPrice:37.99,pct:42.9,sPct:45.7,pcs:577,cpp:6.9,sCpp:6.6,seller:"Target (1P)",stock:"Online In-Stock ($35+ free ship)",ret:false,url:"https://www.target.com/p/-/A-1006979544",why:"Beats Walmart's $45 cash price with pure upfront 42.9%–45.7% savings.",risk:"Price can revert without warning."},
+{id:5,tier:1,ch:"Target",cat:"Target Live Markdown",name:"Star Wars: Wicket the Ewok",num:"75430",imgs:["./images/75430.webp"],msrp:129.99,price:77.99,sPrice:74.09,pct:40.0,sPct:43.0,pcs:1010,cpp:7.7,sCpp:7.3,seller:"Target (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.target.com/p/-/A-94152805",why:"1,010-pc buildable Star Wars character far below typical 20% theme ceiling.",risk:"Subject to Target promo cutoff & fast depletion."},
+{id:6,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Pokémon Munchlax (18+)",num:"72150",imgs:["./images/72150.webp"],msrp:69.99,price:41.99,sPrice:39.89,pct:40.0,sPct:43.0,pcs:757,cpp:5.5,sCpp:5.3,seller:"Target (1P)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-pokemon-munchlax-adult-building-set-72150/-/A-95046277",why:"2026 Pokémon 18+ release dropping to 5.3¢–5.5¢/pc (half licensed ceiling).",risk:"Expires Dec 9 11:59 PM PT or on sellout."},
+{id:7,tier:1,ch:"Target",cat:"Target Exclusive Bundle",name:"Harry Potter Hogwarts Crest & Dobby",num:"66820",imgs:["./images/66820.webp"],msrp:79.98,price:41.99,sPrice:39.89,pct:47.5,sPct:50.1,pcs:924,cpp:4.5,sCpp:4.3,seller:"Target (1P Exclusive)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-harry-potter-hogwarts-crest-and-dobby-collector-s-set-66820/-/A-95175551",why:"Target-exclusive 2-in-1 collector bundle at 4.3¢–4.5¢/pc (47.5%–50.1% off).",risk:"Expires Dec 9 11:59 PM PT; exclusives rarely restock after clearance."},
+{id:8,tier:1,ch:"Target",cat:"Target Deal of the Day",name:"Christmas Stocking Decoration",num:"40958",imgs:["./images/40958.webp"],msrp:34.99,price:20.99,sPrice:19.94,pct:40.0,sPct:43.0,pcs:342,cpp:6.1,sCpp:5.8,seller:"Target (1P)",stock:"Flash stock (bundle for $35 ship)",ret:false,url:"https://www.target.com/p/lego-christmas-stocking-hanging-decoration-40958/-/A-95046299",why:"Easy 40–43% off holiday gift/cart filler at 5.8¢–6.1¢/pc.",risk:"Expires Dec 9 11:59 PM PT."},
+{id:9,tier:1,ch:"LEGO.com",cat:"LEGO.com / Macy's 40% Sale",name:"Icons Williams Racing FW14B",num:"10353",imgs:["./images/10353.webp"],msrp:79.99,price:47.99,sPrice:47.99,pct:40.0,sPct:40.0,pcs:799,cpp:6.0,sCpp:6.0,seller:"LEGO.com (Official) & Macy's (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.lego.com/en-us/product/williams-racing-fw14b-nigel-mansell-10353",url2:"https://www.macys.com/shop/product/lego-icons-williams-racing-fw14b-nigel-mansell-model-car-set-10353-799-pieces?ID=23269032",lbl2:"Macy's 1P",why:"40% off Icons F1 model w/ Nigel Mansell fig; eligible for SAVEMORE26!",risk:"Add $32.01+ on LEGO.com to unlock 40904 GWP ($80+)."},
+{id:10,tier:1,ch:"LEGO.com",cat:"LEGO.com SAVEMORE26 + 40904 Stack",name:"4-Set Stack: 10345 + 21355 + 10353 + 77076",num:"STACK",imgs:["./images/10345.webp","./images/21355.webp","./images/10353.webp","./images/77076.webp"],gwp:true,msrp:334.96,price:196.46,sPrice:186.64,pct:41.3,sPct:47.1,pcs:3385,cpp:5.8,sCpp:5.3,seller:"LEGO.com (Official)",stock:"All 4 Sets Online In-Stock",ret:true,url:"https://www.lego.com/en-us/product/the-evolution-of-stem-21355",url2:"https://www.lego.com/en-us/product/flower-arrangement-10345",lbl2:"10345 Link",why:"SAVEMORE26 (-$30) stacks on 30–40% sale sets incl. Retiring Dec 31 21355 + free 40904 GWP ($17.99 ARV, 126 pcs) + $9.82 Insiders = 47.1% total value discount (5.3¢/pc).",risk:"SAVEMORE26 ends Dec 16; 40904 GWP while supplies last."},
+{id:11,tier:1,ch:"Costco",cat:"Costco .97 Clearance Bundle",name:"One Piece: Garp's Ship (75646) + Chopper (75643)",num:"2005289",imgs:["./images/75646.webp","./images/75643.webp"],msrp:249.98,price:159.97,sPrice:159.97,pct:36.0,sPct:36.0,pcs:2282,cpp:7.0,sCpp:7.0,seller:"Costco (1P)",stock:"Online & Warehouse YMMV",ret:false,url:"https://www.costco.com/p/-/lego-garps-marine-battle-ship-and-tony-tony-chopper-bundle/4201029986",why:".97 manager clearance on 2,282-pc collector bundle w/ 8 minifigs in 75646.",risk:"Requires Costco membership; .97 stock is non-restocked."},
+{id:12,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Fortnite Tomatohead",num:"77079",imgs:["./images/77079.webp"],msrp:17.99,price:9.99,sPrice:5.49,pct:44.5,sPct:69.5,pcs:210,cpp:4.8,sCpp:2.6,seller:"Walmart.com (1P)",stock:"Online In-Stock ($35+ free ship)",ret:false,url:"https://www.walmart.com/ip/LEGO-Fortnite-Tomatohead-Building-Toy-for-Boys-Girls-Ages-10-Fortnite-Toy-for-Kids-Gift-for-Fans-Gamers-Detailed-Model-77079/18711664871",why:"44.5% upfront cash doorbuster; $4.50 Walmart Cash drops net cost to $5.49 (2.6¢/pc).",risk:"Must check Walmart Cash box while logged in before Add to Cart."},
+{id:13,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Pokémon SMART Play: Training House w/ Pikachu",num:"72164",imgs:["./images/72164.webp"],msrp:69.99,price:56.00,sPrice:35.00,pct:20.0,sPct:50.0,pcs:400,cpp:14.0,sCpp:8.8,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Pok-mon-SMART-Play-Training-House-Pikachu-All-in-One-Set-SMART-Brick-Pok-mon-Figure-4-Tags-Charger-Interactive-Toy-Gift-Boys-Girls-Ages-6-72164/18677920901",why:"$21 Walmart Cash yields 50% effective off true $69.99 MSRP (electronics SMART Brick inside).",risk:"Ignore fake $90.96 anchor; Tier 1 only if you redeem $21 Walmart Cash."},
+{id:14,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Star Wars SMART Play: Vader's TIE Fighter",num:"75421",imgs:["./images/75421.webp"],msrp:69.99,price:55.99,sPrice:40.99,pct:20.0,sPct:41.4,pcs:473,cpp:11.8,sCpp:8.7,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Star-Wars-75421/17048173586",why:"Up to $15 Walmart Cash drops SMART Brick Star Wars set to $40.99 net (8.7¢/pc).",risk:"Walmart Cash rotates $12–$15; confirm box value & Sold by Walmart.com."},
+{id:15,tier:1,ch:"Walmart",cat:"Walmart Rollback + Walmart Cash",name:"Pokémon Eevee (18+)",num:"72151",imgs:["./images/72151.webp"],msrp:59.99,price:47.96,sPrice:38.96,pct:20.1,sPct:35.1,pcs:587,cpp:8.2,sCpp:6.6,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/LEGO-Pok-mon-Eevee-Building-Set-for-Adults-Ages-18-and-Up-72151/17709163432",why:"$9 Walmart Cash drops 18+ Eevee to $38.96 net (35.1% off true $59.99 MSRP, 6.6¢/pc).",risk:"Must opt into $9 Walmart Cash checkbox; ignore fake $68.99 anchor."},
+{id:16,tier:1,ch:"Walmart",cat:"Walmart Rollback (DUPLO)",name:"DUPLO Bluey's Family House Memory Game",num:"10459",imgs:["./images/10459.webp"],msrp:69.99,price:39.88,sPrice:39.88,pct:43.0,sPct:43.0,pcs:83,cpp:48.0,sCpp:48.0,seller:"Walmart.com (1P)",stock:"Online In-Stock (Free shipping)",ret:false,url:"https://www.walmart.com/ip/13987718273",why:"$30.11 cash cut (43.0% off) on licensed Bluey set; DUPLO big-mold ¢/pc exception.",risk:"Confirm Sold & Shipped by Walmart.com."},
+{id:17,tier:1,ch:"Reddit",cat:"Pillar 2: Target Deal of the Day",name:"Festive Gingerbread House",num:"40809",imgs:["./images/40809.webp"],msrp:39.99,price:23.99,sPrice:22.79,pct:40.0,sPct:43.0,pcs:498,cpp:4.8,sCpp:4.6,seller:"Target (1P — Slickdeals / AllThingsTarget)",stock:"Flash stock / Pickup YMMV",ret:false,url:"https://www.target.com/p/lego-festive-gingerbread-house-40809/-/A-95046295",url2:"https://allthingstarget.com/target-lego-clearance-2026/",lbl2:"Tracker",why:"Community-spotted Dec 9 flash at 4.6¢–4.8¢/pc; pairs cleanly with 40958 for $35 ship.",risk:"Expires Dec 9 11:59 PM PT or earlier on sellout."},
+{id:18,tier:2,ch:"Reddit",cat:"Pillar 2: Retiring Dec 31 Online / YMMV",name:"Ideas The Evolution of STEM",num:"21355",imgs:["./images/21355.webp"],msrp:79.99,price:55.99,sPrice:47.99,pct:30.0,sPct:40.0,pcs:879,cpp:6.4,sCpp:5.5,seller:"LEGO.com ($55.99) / Target YMMV ($47.99)",stock:"LEGO.com In-Stock / Target YMMV",ret:true,url:"https://www.lego.com/en-us/product/the-evolution-of-stem-21355",url2:"https://www.reddit.com/r/legodeal/comments/1ygucy9/target_lego_ideas_the_evolution_of_stem_21355/",lbl2:"r/legodeal",why:"Retiring Dec 31, 2026 w/ Curie, Newton & Carver figs; stacks w/ SAVEMORE26 on LEGO.com.",risk:"Target $47.99 is local YMMV; lock $55.99 or Deal #10 stack online."},
+{id:19,tier:1,ch:"Reddit",cat:"Pillar 3: r/Legomarket PayPal G&S",name:"DREAMZzz Stable of Dream Creatures (Sealed)",num:"71459",imgs:["./images/71459.webp"],msrp:79.99,price:41.95,sPrice:41.95,pct:47.6,sPct:47.6,pcs:681,cpp:6.2,sCpp:6.2,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:false,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"47.6% off MSRP including PayPal G&S fees ($40 base + $1.95 G&S) w/ timestamp photos.",risk:"Bundle w/ 75684 or 77013 to share Pirate Ship cost; comment first & PayPal G&S only."},
+{id:20,tier:1,ch:"Reddit",cat:"Pillar 3: r/Legomarket PayPal G&S",name:"Wicked: Welcome to Emerald City (Sealed)",num:"75684",imgs:["./images/75684.webp"],msrp:99.99,price:62.68,sPrice:62.68,pct:37.3,sPct:37.3,pcs:945,cpp:6.6,sCpp:6.6,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:false,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"37.3% off MSRP incl. PayPal G&S fees ($60 base + $2.68 G&S) at 6.6¢/pc.",risk:"Factor ~$10–$12 shipping unless bundled; verify updated timestamp photo."},
+{id:21,tier:2,ch:"Reddit",cat:"Pillar 3: r/Legomarket Retired Steal",name:"Indiana Jones Escape from Lost Tomb (Retired)",num:"77013",imgs:["./images/77013.webp"],msrp:75.00,price:41.95,sPrice:41.95,pct:30.1,sPct:44.1,pcs:600,cpp:7.0,sCpp:7.0,seller:"r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)",stock:"Unsold in Dec 6 thread (+ ship)",ret:true,url:"https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/",why:"30.1%–44.1% below $60–$75 BrickLink/BrickEconomy sealed market value (MSRP was $39.99) w/ no sales tax.",risk:"Best bundled w/ 71459/75684 so solo shipping doesn't eat the spread."}
 ];
 
-let ch="All",view="card";
+let ch="All",view="card",onlySaved=false;
+let savedIds=new Set();
+try{savedIds=new Set(JSON.parse(localStorage.getItem("legoSavedDeals")||"[]"));}catch(e){}
 const channels=["All","Target","Amazon","LEGO.com","Walmart","Costco","Reddit"];
 const pillsEl=document.getElementById("chPills");
 channels.forEach(c=>{
@@ -272,20 +452,78 @@ channels.forEach(c=>{
   b.className="pill"+(c==="All"?" on":"");
   const cnt=c==="All"?DEALS.length:DEALS.filter(d=>d.ch===c||(c==="Amazon"&&d.url2&&d.url2.includes("amazon"))).length;
   b.textContent=`${c} (${cnt})`;
-  b.onclick=()=>{ch=c;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");render();};
+  b.onclick=()=>{onlySaved=false;ch=c;document.querySelectorAll(".pill").forEach(x=>x.classList.remove("on"));b.classList.add("on");render();};
   pillsEl.appendChild(b);
 });
 
+function updateSavedCount(){
+  document.getElementById("savedCnt").textContent=savedIds.size;
+  try{localStorage.setItem("legoSavedDeals",JSON.stringify([...savedIds]));}catch(e){}
+}
+
+function stageHtml(d){
+  if(d.imgs.length===4){
+    return `<div class="mosaic-4">${d.imgs.map(s=>`<img src="${s}" alt="${d.name}" loading="lazy" decoding="async" width="320" height="240">`).join("")}</div>`;
+  }
+  if(d.imgs.length===2){
+    return `<div class="mosaic-2">${d.imgs.map(s=>`<img src="${s}" alt="${d.name}" loading="lazy" decoding="async" width="320" height="240">`).join("")}</div>`;
+  }
+  return `<img src="${d.imgs[0]}" alt="LEGO ${d.num} ${d.name}" loading="lazy" decoding="async" width="640" height="480">`;
+}
+
+function openDetail(id){
+  const d=DEALS.find(x=>x.id===id); if(!d) return;
+  const st=document.getElementById("stackChk").checked;
+  const p=st?d.sPrice:d.price, pc=st?d.sPct:d.pct, cp=st?d.sCpp:d.cpp;
+  const msrpLbl=d.num==="77013"?"$60–$75 mkt":`$${d.msrp.toFixed(2)}`;
+  document.getElementById("dlgBody").innerHTML=`
+    <div class="dlg-hdr">
+      <div>
+        <div class="badges" style="margin-bottom:5px">
+          <span class="b ${d.tier===1?"b-t1":"b-t2"}">Tier ${d.tier}</span>
+          <span class="b b-ch">${d.ch}</span>
+          ${d.ret?'<span class="b b-ret">Retiring / Retired</span>':''}
+        </div>
+        <h2 id="dlgTitle" style="margin:0;font-size:1.18rem;font-weight:800">${d.name} (${d.num})</h2>
+      </div>
+      <button type="button" class="dlg-close" id="dlgCloseBtn" aria-label="Close details">×</button>
+    </div>
+    <div class="dlg-stage"><img src="${d.imgs[0]}" alt="LEGO ${d.num} ${d.name}" fetchpriority="low"></div>
+    <div class="price-row">
+      <span class="now">$${p.toFixed(2)}</span>
+      <span class="msrp">${msrpLbl}</span>
+      <span class="cpp-pill">${d.num==="77013"?"30.1–44.1% below mkt":pc.toFixed(1)+"% off"} • ${cp.toFixed(1)}¢/pc</span>
+    </div>
+    <div class="dlg-grid">
+      <div><b>Base Cash:</b><br>$${d.price.toFixed(2)}</div>
+      <div><b>Pieces:</b><br>${d.pcs.toLocaleString()} pcs</div>
+      <div><b>Seller:</b><br>${d.seller}</div>
+      <div><b>Availability:</b><br>${d.stock}</div>
+    </div>
+    <p style="margin:0;font-size:.88rem"><b>Why It's a Must-Buy:</b> ${d.why}</p>
+    <p style="margin:0;font-size:.85rem;color:var(--warn)"><b>Risk / Caveat:</b> ${d.risk}</p>
+    <div class="actions">
+      <a class="btn-go" href="${d.url}" target="_blank" rel="noopener noreferrer">Open Primary Deal ↗</a>
+      ${d.url2?`<a class="btn-alt" href="${d.url2}" target="_blank" rel="noopener noreferrer">${d.lbl2} ↗</a>`:""}
+    </div>`;
+  const dlg=document.getElementById("dealDlg");
+  document.getElementById("dlgCloseBtn").onclick=()=>dlg.close();
+  dlg.showModal();
+}
+
 function render(){
-  const q=document.getElementById("q").value.trim().toLowerCase();
+  const qEl=document.getElementById("q");
+  const q=qEl.value.trim().toLowerCase();
+  document.getElementById("qClr").classList.toggle("show",q.length>0);
   const tf=document.getElementById("tierF").value;
   const sf=document.getElementById("sortF").value;
   const st=document.getElementById("stackChk").checked;
   let list=DEALS.filter(d=>{
-    const chOk=ch==="All"||d.ch===ch||(ch==="Amazon"&&d.url2&&d.url2.includes("amazon"));
+    const sOk=!onlySaved||savedIds.has(d.id);
+    const chOk=onlySaved||ch==="All"||d.ch===ch||(ch==="Amazon"&&d.url2&&d.url2.includes("amazon"));
     const tOk=tf==="all"||String(d.tier)===tf;
     const qOk=!q||`${d.name} ${d.num} ${d.cat} ${d.seller} ${d.why}`.toLowerCase().includes(q);
-    return chOk&&tOk&&qOk;
+    return sOk&&chOk&&tOk&&qOk;
   });
   list.sort((a,b)=>{
     if(sf==="pct") return (st?b.sPct:b.pct)-(st?a.sPct:a.pct);
@@ -293,50 +531,85 @@ function render(){
     if(sf==="cpp") return (st?a.sCpp:a.cpp)-(st?b.sCpp:b.cpp);
     return b.msrp-a.msrp;
   });
-  document.getElementById("countBar").textContent=`Showing ${list.length} of ${DEALS.length} verified deals (${st?"Stacked / Effective values shown":"Base checkout prices shown"})`;
+  document.getElementById("countBar").textContent=`Showing ${list.length} of ${DEALS.length} verified deals (${onlySaved?"Saved Watchlist":st?"Stacked / Effective values":"Base cash prices"})`;
   const out=document.getElementById("dealsOut");
-  if(!list.length){out.innerHTML='<div class="box">No deals match your filters. Try clearing search or switching channels.</div>';return;}
+  if(!list.length){out.className="";out.innerHTML='<div class="box">No deals match your filters. Try clearing your search or switching channels.</div>';return;}
   if(view==="card"){
     out.className="grid";
     out.innerHTML=list.map(d=>{
       const p=st?d.sPrice:d.price, pc=st?d.sPct:d.pct, cp=st?d.sCpp:d.cpp;
       const msrpLbl=d.num==="77013"?"$60–$75 mkt":`$${d.msrp.toFixed(2)}`;
+      const badgeTxt=d.num==="77013"?"-30–44% MKT":`-${pc.toFixed(1)}%`;
+      const fav=savedIds.has(d.id);
       return `<article class="card">
+        <div class="stage" data-open="${d.id}" role="button" tabindex="0" aria-label="Quick view ${d.name}">
+          ${stageHtml(d)}
+          <span class="pct-badge">${badgeTxt}</span>
+          <span class="set-chip mono">#${d.num}</span>
+          ${d.gwp?'<span class="gwp-chip">+ FREE 40904 GWP</span>':''}
+          <button type="button" class="fav-btn ${fav?"saved":""}" data-fav="${d.id}" aria-label="${fav?"Remove from saved":"Save deal"}">${fav?"♥":"♡"}</button>
+        </div>
         <div class="badges">
           <span class="b ${d.tier===1?"b-t1":"b-t2"}">Tier ${d.tier}</span>
           <span class="b b-ch">${d.ch}</span>
           ${d.ret?'<span class="b b-ret">Retiring / Retired</span>':''}
         </div>
-        <h3 class="title">${d.name} (${d.num})</h3>
+        <h3 class="title">${d.name}</h3>
         <div class="price-row">
           <span class="now">$${p.toFixed(2)}</span>
           <span class="msrp">${msrpLbl}</span>
-          <span class="pct">${d.num==="77013"?"30.1–44.1% below mkt":pc.toFixed(1)+"% off"}</span>
+          <span class="cpp-pill">${cp.toFixed(1)}¢/pc • ${d.pcs.toLocaleString()} pcs</span>
         </div>
-        <div class="meta">
-          <div><b>Base Cash:</b> $${d.price.toFixed(2)}</div>
-          <div><b>Pieces:</b> ${d.pcs.toLocaleString()} (${cp.toFixed(1)}¢/pc)</div>
-          <div><b>Seller:</b> ${d.seller}</div>
-          <div><b>Stock:</b> ${d.stock}</div>
+        <div class="meta-line">
+          <span><b>${d.seller.split("—")[0].trim()}</b></span>
+          <span>${d.stock}</span>
         </div>
-        <div class="row">
+        <div class="actions">
           <a class="btn-go" href="${d.url}" target="_blank" rel="noopener noreferrer">Open Deal ↗</a>
           ${d.url2?`<a class="btn-alt" href="${d.url2}" target="_blank" rel="noopener noreferrer">${d.lbl2} ↗</a>`:""}
+          <button type="button" class="btn-alt" data-open="${d.id}">Details</button>
         </div>
-        <details><summary>Why Must-Buy &amp; Caveats</summary>
-          <p style="margin:6px 0 4px"><b>Why:</b> ${d.why}</p>
-          <p style="margin:0;color:var(--warn)"><b>Caveat:</b> ${d.risk}</p>
-        </details>
       </article>`;
     }).join("");
   } else {
     out.className="tbl-wrap";
-    out.innerHTML=`<table><thead><tr><th>Set</th><th>MSRP</th><th>${st?"Stacked":"Cash"}</th><th>% Off</th><th>¢/pc</th><th>Channel &amp; Stock</th><th>Link</th></tr></thead><tbody>`+
+    out.innerHTML=`<table><thead><tr><th>Photo</th><th>Set</th><th>MSRP</th><th>${st?"Stacked":"Cash"}</th><th>% Off</th><th>¢/pc</th><th>Channel &amp; Stock</th><th>Action</th></tr></thead><tbody>`+
       list.map(d=>{
         const p=st?d.sPrice:d.price, pc=st?d.sPct:d.pct, cp=st?d.sCpp:d.cpp;
-        return `<tr><td><b>${d.name}</b> (<code>${d.num}</code>)<br><span class="sub">Tier ${d.tier} • ${d.pcs.toLocaleString()} pcs</span></td><td>$${d.msrp.toFixed(2)}</td><td><b>$${p.toFixed(2)}</b></td><td style="color:var(--acc);font-weight:700">${d.num==="77013"?"30.1–44.1% mkt":pc.toFixed(1)+"%"}</td><td>${cp.toFixed(1)}¢</td><td>${d.seller}<br><span class="sub">${d.stock}</span></td><td><a class="btn-go" href="${d.url}" target="_blank" rel="noopener noreferrer">Go ↗</a></td></tr>`;
+        return `<tr><td><img class="t-thumb" src="${d.imgs[0]}" alt="${d.num}" loading="lazy"></td><td><b>${d.name}</b> (<code class="mono">${d.num}</code>)<br><span class="sub">Tier ${d.tier} • ${d.pcs.toLocaleString()} pcs</span></td><td>$${d.msrp.toFixed(2)}</td><td><b>$${p.toFixed(2)}</b></td><td style="color:var(--acc);font-weight:800">${d.num==="77013"?"30.1–44.1% mkt":pc.toFixed(1)+"%"}</td><td>${cp.toFixed(1)}¢</td><td>${d.seller}<br><span class="sub">${d.stock}</span></td><td><div style="display:flex;gap:5px"><a class="btn-go" style="padding:6px 10px" href="${d.url}" target="_blank" rel="noopener noreferrer">Go ↗</a><button type="button" class="btn-alt" style="padding:6px 9px" data-open="${d.id}">Info</button></div></td></tr>`;
       }).join("")+"</tbody></table>";
   }
+}
+
+document.getElementById("dealsOut").addEventListener("click",(e)=>{
+  const favBtn=e.target.closest("[data-fav]");
+  if(favBtn){
+    e.stopPropagation();
+    const id=+favBtn.dataset.fav;
+    if(savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+    updateSavedCount();
+    render();
+    return;
+  }
+  const openEl=e.target.closest("[data-open]");
+  if(openEl) openDetail(+openEl.dataset.open);
+});
+document.getElementById("dealsOut").addEventListener("keydown",(e)=>{
+  if(e.key==="Enter"||e.key===" "){
+    const openEl=e.target.closest("[data-open]");
+    if(openEl){e.preventDefault();openDetail(+openEl.dataset.open);}
+  }
+});
+
+// Fallback light-dismiss for Safari / browsers without closedby="any"
+const dealDlg=document.getElementById("dealDlg");
+if(!("closedBy" in HTMLDialogElement.prototype)){
+  dealDlg.addEventListener("click",(ev)=>{
+    if(ev.target!==dealDlg) return;
+    const r=dealDlg.getBoundingClientRect();
+    const inside=r.top<=ev.clientY&&ev.clientY<=r.top+r.height&&r.left<=ev.clientX&&ev.clientX<=r.left+r.width;
+    if(!inside) dealDlg.close();
+  });
 }
 
 function calcStack(){
@@ -357,31 +630,61 @@ function calcStack(){
   const totVal=msrp+gwp;
   const pctTot=totVal>0?((totVal-netCash)/totVal*100):0;
   const cppTot=(pcs+gwpPcs)>0?(netCash*100/(pcs+gwpPcs)):0;
-  const need200=pre<200?`Add $${(200-pre).toFixed(2)} for -$30`:pre<300?`Add $${(300-pre).toFixed(2)} for -$50`:"Max -$50 tier unlocked!";
+  const barPct=Math.min(100,(pre/300)*100);
+  const need=pre<80?`Add $${(80-pre).toFixed(2)} for 40904 GWP`:pre<200?`Add $${(200-pre).toFixed(2)} for -$30`:pre<300?`Add $${(300-pre).toFixed(2)} for -$50`:"Max -$50 SAVEMORE26 + 40904 GWP unlocked!";
   document.getElementById("calcOut").innerHTML=`
+    <div class="prog-wrap">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:700"><span>Stack Tier Progress</span><span style="color:var(--ok)">$${pre.toFixed(2)} / $300</span></div>
+      <div class="prog-track"><div class="prog-fill" style="width:${barPct.toFixed(1)}%"></div></div>
+      <div class="prog-marks"><span>$80 GWP</span><span>$200 (-$30)</span><span>$300 (-$50)</span></div>
+    </div>
     <div class="stat-line"><span>Combined Set MSRP:</span><b>$${msrp.toFixed(2)} (${pcs.toLocaleString()} pcs)</b></div>
     <div class="stat-line"><span>Pre-Code Sale Subtotal:</span><b>$${pre.toFixed(2)}</b></div>
-    <div class="stat-line"><span><code>SAVEMORE26</code> Promo:</span><b style="color:var(--acc)">-$${sav.toFixed(2)} (${need200})</b></div>
+    <div class="stat-line"><span><code>SAVEMORE26</code> Promo:</span><b style="color:var(--acc)">-$${sav.toFixed(2)}</b></div>
+    <div class="stat-line"><span>Status:</span><b style="color:var(--blue)">${need}</b></div>
     <div class="stat-line"><span>Checkout Cash Price:</span><b>$${cash.toFixed(2)} (${pctCash.toFixed(1)}% off set MSRP)</b></div>
     <div class="stat-line"><span>Est. 5% Insiders Points:</span><b>-$${ins.toFixed(2)} → $${netCash.toFixed(2)} net (${pctIns.toFixed(1)}% off)</b></div>
-    <div class="stat-line"><span><code>40904</code> Lantern GWP ($80+):</span><b>${gwp?"UNLOCKED ($17.99 ARV, 126 pcs)":"Locked (need $"+Math.max(0,80-pre).toFixed(2)+")"}</b></div>
+    <div style="display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--bdr);border-radius:10px;padding:8px">
+      <img class="t-thumb" src="./images/40904.webp" alt="40904 Lantern GWP" loading="lazy">
+      <div style="font-size:.8rem"><b>40904 Festive Lantern GWP</b><br>${gwp?"<span style='color:var(--ok);font-weight:700'>UNLOCKED FREE ($17.99 ARV, 126 pcs)</span>":"Add $"+Math.max(0,80-pre).toFixed(2)+" to unlock"}</div>
+    </div>
     <div class="stat-line stat-big"><span>Total Value Discount:</span><span>${pctTot.toFixed(1)}% off ($${totVal.toFixed(2)} val) • ${cppTot.toFixed(1)}¢/pc</span></div>`;
 }
 
 document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".tab").forEach(x=>{x.classList.remove("active");x.setAttribute("aria-selected","false");});
   document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
-  t.classList.add("active");
+  t.classList.add("active");t.setAttribute("aria-selected","true");
   document.getElementById("tab-"+t.dataset.tab).classList.add("active");
 });
+
 document.getElementById("themeBtn").onclick=()=>{
-  const d=document.body.classList.toggle("dark");
-  document.getElementById("themeBtn").textContent=d?"Light Mode":"Dark Mode";
+  const meta=document.querySelector('meta[name="color-scheme"]');
+  const sysDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur=meta.content==="light dark"?(sysDark?"dark":"light"):meta.content;
+  const next=cur==="dark"?"light":"dark";
+  const matchesSys=(next==="dark"&&sysDark)||(next==="light"&&!sysDark);
+  meta.content=matchesSys?"light dark":next;
+  try{if(matchesSys) localStorage.removeItem("color-scheme"); else localStorage.setItem("color-scheme",next);}catch(e){}
 };
+window.addEventListener("storage",(e)=>{
+  if(e.key==="color-scheme") document.querySelector('meta[name="color-scheme"]').content=e.newValue??"light dark";
+});
+
+document.getElementById("savedNavBtn").onclick=()=>{
+  onlySaved=!onlySaved;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));
+  document.querySelector('.tab[data-tab="deals"]').classList.add("active");
+  document.getElementById("tab-deals").classList.add("active");
+  render();
+};
+document.getElementById("qClr").onclick=()=>{document.getElementById("q").value="";render();};
 document.getElementById("viewCard").onclick=()=>{view="card";document.getElementById("viewCard").classList.add("on");document.getElementById("viewTbl").classList.remove("on");render();};
 document.getElementById("viewTbl").onclick=()=>{view="tbl";document.getElementById("viewTbl").classList.add("on");document.getElementById("viewCard").classList.remove("on");render();};
 ["q","tierF","sortF","stackChk"].forEach(id=>document.getElementById(id).addEventListener("input",render));
 document.querySelectorAll(".cset,#cPrice,#cMsrp,#cPcs").forEach(el=>el.addEventListener("input",calcStack));
+updateSavedCount();
 render();
 calcStack();
 </script>
