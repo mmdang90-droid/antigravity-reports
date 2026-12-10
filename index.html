@@ -4,32 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>try{var u=new URLSearchParams(location.search).get("theme");document.querySelector('meta[name="color-scheme"]').content=(u==="light"||u==="dark")?u:(localStorage.getItem("color-scheme")??"light dark");}catch(e){}</script>
 <title>Antigravity Interactive Reports</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#090d16);--surface:light-dark(#ffffff,#111827);--tx:light-dark(#0f172a,#f1f5f9);--muted:light-dark(#475569,#94a3b8);--bdr:light-dark(#e2e8f0,#263248);--ok:light-dark(#059669,#34d399);--ok-soft:light-dark(#ecfdf5,#064e3b)}
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f2f5fa,#090d16);
+  --surface:light-dark(#ffffff,#111827);
+  --tx:light-dark(#0f172a,#f1f5f9);
+  --muted:light-dark(#475569,#94a3b8);
+  --bdr:light-dark(#e2e8f0,#263248);
+  --ok:light-dark(#059669,#34d399);
+  --ok-soft:light-dark(#ecfdf5,#064e3b);
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;background:radial-gradient(900px 360px at 20% 0%,light-dark(rgba(225,29,72,.08),rgba(251,113,133,.12)),transparent 60%),var(--bg);color:var(--tx);line-height:1.5}
-.wrap{max-width:940px;margin:0 auto;padding:42px 20px}
-h1{margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.025em}
-.sub{color:var(--muted);font-size:.95rem;margin-bottom:26px}
-.card{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center;background:var(--surface);border:1px solid var(--bdr);border-radius:20px;padding:18px;text-decoration:none;color:inherit;box-shadow:light-dark(0 6px 24px rgba(15,23,42,.07),0 10px 30px rgba(0,0,0,.4));transition:.18s transform,.18s border-color}
+html,body{min-height:100dvh;overflow-x:clip}
+body{
+  margin:0;
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
+  background:radial-gradient(960px 420px at 18% -4%,light-dark(rgba(225,29,72,.08),rgba(251,113,133,.12)),transparent 62%),
+             radial-gradient(840px 360px at 85% 0%,light-dark(rgba(37,99,235,.07),rgba(96,165,250,.10)),transparent 58%),
+             var(--bg);
+  color:var(--tx);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:42px 20px}
+.hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:26px}
+h1{margin:0 0 6px;font-size:clamp(1.55rem,3vw,2.05rem);letter-spacing:-.025em;font-weight:800}
+.sub{color:var(--muted);font-size:.94rem;margin:0}
+.theme-btn{cursor:pointer;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bdr);background:var(--surface);color:var(--tx);padding:8px 13px;border-radius:10px;font-size:.83rem;font-weight:700}
+.theme-opt{display:none}
+@media(prefers-color-scheme:light){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-dark{display:inline}}
+@media(prefers-color-scheme:dark){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-light{display:inline}}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-to-dark{display:inline}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light{display:inline}
+.card{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center;background:var(--surface);border:1px solid var(--bdr);border-radius:20px;padding:18px;text-decoration:none;color:inherit;box-shadow:light-dark(0 6px 24px rgba(15,23,42,.07),0 10px 30px rgba(0,0,0,.4));transition:.18s transform,.18s border-color}
 @media(max-width:640px){.card{grid-template-columns:1fr}}
 .card:hover{border-color:#e11d48;transform:translateY(-2px)}
-.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#fff;border:1px solid var(--bdr);border-radius:14px;padding:8px}
-.mosaic img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:6px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:7px;background:radial-gradient(circle at 50% 45%,#fff 65%,#eef2f7 100%);box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);border-radius:14px;padding:8px}
+.mosaic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;border-radius:6px;display:block}
 .tag{display:inline-block;background:var(--ok-soft);color:var(--ok);border-radius:999px;padding:3px 11px;font-size:.74rem;font-weight:800;margin-bottom:8px;letter-spacing:.02em}
 .title{font-size:1.25rem;font-weight:800;margin:0 0 6px;letter-spacing:-.015em}
-.desc{color:var(--muted);font-size:.9rem;margin:0 0 10px}
-.cta{font-size:.86rem;font-weight:800;color:#e11d48}
+.desc{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.cta{font-size:.86rem;font-weight:800;color:light-dark(#e11d48,#fb7185)}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <h1>Antigravity Interactive Reports</h1>
-  <div class="sub">Zero-prompt GitHub Pages publishing hub for verified research &amp; deal dashboards.</div>
+  <header class="hdr">
+    <div>
+      <h1>Antigravity Interactive Reports</h1>
+      <p class="sub">Zero-prompt GitHub Pages publishing hub for verified research &amp; deal dashboards.</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle color scheme">
+      <span class="theme-opt theme-to-dark">🌙 Dark Mode</span>
+      <span class="theme-opt theme-to-light">☀️ Light Mode</span>
+    </button>
+  </header>
   <a class="card" href="./lego-doorbuster-deals/">
     <div class="mosaic">
       <img src="./lego-doorbuster-deals/images/40806.webp" alt="LEGO 40806" width="320" height="240" fetchpriority="high">
@@ -38,12 +75,23 @@ h1{margin:0 0 6px;font-size:clamp(1.6rem,3vw,2.1rem);letter-spacing:-.025em}
       <img src="./lego-doorbuster-deals/images/72150.webp" alt="LEGO 72150" width="320" height="240">
     </div>
     <div>
-      <span class="tag">Dec 9, 2026 • 5-Agent &amp; Link Checker Verified</span>
+      <span class="tag">Dec 9, 2026 • 5-Agent &amp; Design/Link QA Verified</span>
       <div class="title">LEGO Doorbuster Deals Dashboard</div>
       <p class="desc">Photo-first interactive storefront covering 21 verified 1P retail, Reddit/community, and PayPal G&amp;S P2P deals with quick-view modals, watchlist saving, live SAVEMORE26 + 40904 GWP calculator, and anti-scam playbook.</p>
       <span class="cta">Explore Dashboard →</span>
     </div>
   </a>
 </div>
+<script>
+document.getElementById("themeBtn").onclick=()=>{
+  const meta=document.querySelector('meta[name="color-scheme"]');
+  const sysDark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const cur=meta.content==="light dark"?(sysDark?"dark":"light"):meta.content;
+  const next=cur==="dark"?"light":"dark";
+  const matchesSys=(next==="dark"&&sysDark)||(next==="light"&&!sysDark);
+  meta.content=matchesSys?"light dark":next;
+  try{if(matchesSys) localStorage.removeItem("color-scheme"); else localStorage.setItem("color-scheme",next);}catch(e){}
+};
+</script>
 </body>
 </html>
