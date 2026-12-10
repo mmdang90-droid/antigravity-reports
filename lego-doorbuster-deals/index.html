@@ -51,6 +51,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
 /* Header */
 .topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
 .brand{display:flex;align-items:center;gap:12px;min-width:0;flex:1 1 280px}
+.brand > div{min-width:0}
 .logo{width:40px;height:40px;border-radius:11px;background:linear-gradient(135deg,#e11d48,#f59e0b);display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.05rem;box-shadow:0 6px 16px rgba(225,29,72,.26);flex:0 0 auto}
 .brand h1{margin:0;font-size:clamp(1.25rem,2.4vw,1.75rem);letter-spacing:-.025em;font-weight:800;line-height:1.15}
 .sub{font-size:.84rem;color:var(--muted)}
@@ -72,7 +73,7 @@ code,.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,monospace}
 .spot-meta{min-width:0;flex:1}
 .spot-tag{display:inline-block;font-size:.67rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--acc);background:var(--acc-soft);padding:2px 7px;border-radius:999px;margin-bottom:3px}
 .spot-title{font-weight:800;font-size:.93rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.spot-price{display:flex;align-items:baseline;gap:6px;margin-top:2px;font-variant-numeric:tabular-nums}
+.spot-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin-top:2px;font-variant-numeric:tabular-nums}
 .spot-price b{font-size:1.1rem;color:var(--ok)}
 .spot-price s{font-size:.77rem;color:var(--muted)}
 .spot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:4px}
@@ -205,6 +206,9 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
   .grid{grid-template-columns:minmax(0,1fr)}
   .title{min-height:0}
 }
+@media(max-width:480px){
+  .kpi .val{font-size:.88rem}
+}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
   .card:hover,.spot:hover{transform:none}
@@ -223,7 +227,7 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
       </div>
     </div>
     <div class="top-actions">
-      <button class="icon-btn" id="savedNavBtn" type="button">♥ Saved (<span id="savedCnt">0</span>)</button>
+      <button class="icon-btn" id="savedNavBtn" type="button"><span>♥ Saved (<span id="savedCnt">0</span>)</span></button>
       <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle color scheme">
         <span class="theme-opt theme-to-dark">🌙 Dark Mode</span>
         <span class="theme-opt theme-to-light">☀️ Light Mode</span>
@@ -291,7 +295,7 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
     <div class="controls">
       <div class="row">
         <div class="search-box">
-          <input type="text" id="q" placeholder="Search set #, name, theme, or store (e.g. 40806, Pokemon, Costco)..." aria-label="Search deals">
+          <input type="text" id="q" placeholder="Search set #, name, theme, or store..." aria-label="Search deals">
           <button type="button" class="search-clr" id="qClr" aria-label="Clear search">×</button>
         </div>
         <select id="tierF" aria-label="Filter by deal tier">
