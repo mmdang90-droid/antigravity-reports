@@ -1,7 +1,7 @@
 # LEGO Doorbuster Deals Report — December 11, 2026
 
 > **Audit Standard:** 4-Gate Audited (Official LEGO/Brickset MSRP, Live Dec 11 Stock, Zero Fake Strike-Through Anchors, Clean Canonical URLs)  
-> **Total Verified Active Deals:** 57 (34 Tier 1 Doorbusters • 23 Tier 2 Must-Buys / Retiring / Dual-GWP / P2P)  
+> **Total Verified Active Deals:** 53 (30 Tier 1 Doorbusters • 23 Tier 2 Must-Buys / Retiring / Dual-GWP / P2P)  
 > **Peak Discounts:** Up to **51.3% pure cash off** (69.5% effective w/ Walmart Cash)  
 > **Local Stock & Pickup:** Want local OfferUp listings or Target/Walmart exact-aisle inventory checked near you? Share your **5-digit ZIP code**.
 
@@ -10,9 +10,10 @@
 ## Executive Summary — What Changed Dec 10 → Dec 11, 2026
 
 1. **4 Expired Dec 10 Amazon Drops Purged (`40806`, `40820`, `42173`, `72038`):** All four fell off Brickset's Dec 11 live Amazon US Bargain Watch (`>=23%` floor) and bounced near MSRP (`40806` `$46–$49`, `40820` `$41.99+`, `42173` `$48.21–$49.98`, `72038` `$49.99`). Moved to the Audit Log and purged from the WebP cache.
-2. **4 Major Channel Shifts (Target & LEGO.com Pick Up Rotating Amazon Drops):**
+2. **Channel Shifts & Live Prior-Post Re-Validation (Target Redsky & Walmart `__NEXT_DATA__`):**
    - **`43258` Kakamora Barge *(Retiring)*:** Amazon bounced `$56.64` → `$62.99` (37.0% off), while **LEGO.com US** holds **`$59.99` (40.0% off)** AND qualifies for `SAVEMORE26` (`-$30`/`-$50`) + `40904` GWP!
-   - **`77259` Audi Revolut F1 (`$15.39` / 45.0% off)**, **`11211` Marvel Loki vs. Team Iron Man (`$29.99` / 40.0% off)**, and **`75424` AT-ST Attack on Endor (`$31.99` / 36.0% off, TCIN `1003785221`)** dropped off Amazon's Bargain Watch, **but all 3 are LIVE on Target.com** and stack with 5% Target Circle Card (`$14.62`, `$28.49`, `$30.39`).
+   - **Target Redsky Live Re-Check:** Confirmed **`75643` ($39.99 / $37.99 Circle)**, **`40573` ($26.99 / $25.64 Circle)**, and **`21274` ($11.99 / $11.39 Circle)** remain live, while **`75430` ($129.99)**, **`77259` ($22.49 / 19.6%)**, **`11211` ($39.99 / 20.0%)**, and **`75424` ($39.99 / 20.0%)** reverted and were purged to the Audit Log.
+   - **Walmart `__NEXT_DATA__` Live Re-Check:** **`10459` DUPLO Bluey's Family House** bounced `$39.88` → **`$57.99` (17.1%)** on Walmart, so primary channel shifted to **LEGO.com US (`$41.99`, 40.0% off, `SAVEMORE26`-eligible)**; `75421` improved 4¢ to `$55.95` (`$40.95` w/ Walmart Cash).
 3. **Best Buy 50%–51.3% Surge + Holiday Gift-Ready Deals (and 1 Fake-Anchor Trap Caught):**
    - **`75425` Mos Eisley Cantina** holds `#1` at **$38.99 (51.3% off, 5.9¢/pc)**; **`42204` Technic Toyota Supra MK4** deepened from `$35.49` to **$30.00 (50.0% off, 3.7¢/pc)** in Dec 11 alerts (`$30.00–$35.49` depending on shipping/pickup); and **`43291` Mini Belle & Tiana with Castle** debuted at **$22.39 (44.0% off)**.
    - **Trap Rejected:** Best Buy `30680` Star Wars AAT Polybag at `$5.99` ("was `$9.99`") violates Gate 1/3 because canonical polybag MSRP is **$4.99** (`+20%` over MSRP).
@@ -26,7 +27,7 @@
 
 ---
 
-## Tier 1 Doorbusters (>=35.0% Cash Off or >=40.0% Verified Stack — 34 Deals)
+## Tier 1 Doorbusters (>=35.0% Cash Off or >=40.0% Verified Stack — 30 Deals)
 
 | ID | Set | Name | Channel | MSRP | Cash | Stacked | Cash % | Stack % | Pcs | ¢/pc (Stack) | Link |
 |---|---|---|---|---:|---:|---:|---:|---:|---:|---:|---|
@@ -43,19 +44,15 @@
 | 19 | `75636` | One Piece: Windmill Village Hut | Best Buy 1P | $29.99 | $16.79 | $16.79 | 44.0% | 44.0% | 299 | 5.6¢ | [Best Buy](https://www.bestbuy.com/site/lego-one-piece-windmill-village-hut-kids-toy-75636/6610966.p?skuId=6610966) |
 | 20 | `77243` | Speed Champions: Red Bull RB20 F1 | Best Buy / Amazon | $26.99 | $15.39 | $15.39 | 43.0% | 43.0% | 251 | 6.1¢ | [Best Buy](https://www.bestbuy.com/site/lego-speed-champions-oracle-red-bull-racing-rb20-f1-race-car-set-77243/6603198.p?skuId=6603198) / [Amazon $15.39](https://www.amazon.com/dp/B0DHLFGNMM) |
 | 21 | `42204` | Technic: Fast & Furious Toyota Supra MK4 *(Deepened)* | Best Buy 1P | $59.99 | $30.00 | $30.00 | 50.0% | 50.0% | 810 | 3.7¢ | [Best Buy](https://www.bestbuy.com/site/6603133.p?skuId=6603133) |
-| 22 | `75430` | Star Wars: Wicket the Ewok | Target 1P | $129.99 | $77.99 | $74.09 | 40.0% | 43.0% | 1,010 | 7.3¢ | [Target](https://www.target.com/p/-/A-94152805) |
 | 23 | `10353` | Icons Williams Racing FW14B | LEGO.com / Amazon | $79.99 | $47.99 | $47.99 | 40.0% | 40.0% | 799 | 6.0¢ | [LEGO.com](https://www.lego.com/en-us/product/williams-racing-fw14b-nigel-mansell-10353) / [Amazon $47.99](https://www.amazon.com/dp/B0DJ19PWQF) |
 | 24 | `STACK` | 4-Set `SAVEMORE26` + `40904` (`80118+76470+10353+77076`) | LEGO.com | $314.96 | $182.46 | $173.34 | 42.1% | 47.9% | 3,252 (+126) | 5.1¢ | [80118 Link](https://www.lego.com/en-us/product/fortune-firecracker-80118) / [76470 Link](https://www.lego.com/en-us/product/enchanted-flying-ford-anglia-76470) |
 | 26 | `2005289` | One Piece: Garp's Ship (`75646`) + Chopper (`75643`) | Costco `.97` | $249.98 | $159.97 | $159.97 | 36.0% | 36.0% | 2,282 | 7.0¢ | [Costco](https://www.costco.com/p/-/lego-garps-marine-battle-ship-and-tony-tony-chopper-bundle/4201029986) |
 | 27 | `77079` | Fortnite Tomatohead | Walmart / Amazon | $17.99 | $9.99 | $5.49 | 44.5% | 69.5% | 210 | 2.6¢ | [Walmart](https://www.walmart.com/ip/LEGO-Fortnite-Tomatohead-Building-Toy-for-Boys-Girls-Ages-10-Fortnite-Toy-for-Kids-Gift-for-Fans-Gamers-Detailed-Model-77079/18711664871) / [Amazon $9.99](https://www.amazon.com/dp/B0G2T3BVS1) |
 | 28 | `72164` | Pokémon SMART Play: Training House w/ Pikachu | Walmart Cash | $69.99 | $56.00 | $35.00 | 20.0% | 50.0% | 400 | 8.8¢ | [Walmart](https://www.walmart.com/ip/LEGO-Pok-mon-SMART-Play-Training-House-Pikachu-All-in-One-Set-SMART-Brick-Pok-mon-Figure-4-Tags-Charger-Interactive-Toy-Gift-Boys-Girls-Ages-6-72164/18677920901) |
-| 29 | `75421` | Star Wars SMART Play: Vader's TIE Fighter | Walmart Cash | $69.99 | $55.99 | $40.99 | 20.0% | 41.4% | 473 | 8.7¢ | [Walmart](https://www.walmart.com/ip/LEGO-Star-Wars-75421/17048173586) |
-| 31 | `10459` | DUPLO Bluey's Family House Memory Game | Walmart / LEGO.com | $69.99 | $39.88 | $39.88 | 43.0% | 43.0% | 83 | 48.0¢ | [Walmart](https://www.walmart.com/ip/13987718273) / [LEGO.com $41.99](https://www.lego.com/en-us/product/bluey-s-family-house-with-memory-game-10459) |
+| 29 | `75421` | Star Wars SMART Play: Vader's TIE Fighter | Walmart Cash | $69.99 | $55.95 | $40.95 | 20.1% | 41.5% | 473 | 8.7¢ | [Walmart](https://www.walmart.com/ip/LEGO-Star-Wars-75421/17048173586) |
+| 31 | `10459` | DUPLO Bluey's Family House Memory Game *(Shift)* | LEGO.com | $69.99 | $41.99 | $41.99 | 40.0% | 40.0% | 83 | 50.6¢ | [LEGO.com](https://www.lego.com/en-us/product/bluey-s-family-house-with-memory-game-10459) |
 | 32 | `71459` | DREAMZzz Stable of Dream Creatures *(Sealed)* | r/Legomarket | $79.99 | $41.95 | $41.95 | 47.6% | 47.6% | 681 | 6.2¢ | [u/jl2259 G&S](https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/) |
 | 33 | `75684` | Wicked: Welcome to Emerald City *(Sealed)* | r/Legomarket | $99.99 | $62.68 | $62.68 | 37.3% | 37.3% | 945 | 6.6¢ | [u/jl2259 G&S](https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/) |
-| 35 | `77259` | Speed Champions: Audi Revolut F1 Team R26 *(Shift)* | Target 1P | $27.99 | $15.39 | $14.62 | 45.0% | 47.8% | 216 | 6.8¢ | [Target](https://www.target.com/p/-/A-94756930) |
-| 37 | `11211` | Marvel: Loki vs. Team Iron Man (4+) *(Shift)* | Target 1P | $49.99 | $29.99 | $28.49 | 40.0% | 43.0% | 204 | 14.0¢ | [Target](https://www.target.com/p/-/A-95046247) |
-| 38 | `75424` | Star Wars SMART Play: AT-ST Attack on Endor *(Shift)* | Target 1P / Amazon | $49.99 | $31.99 | $30.39 | 36.0% | 39.2% | 347 | 8.8¢ | [Target](https://www.target.com/p/-/A-1003785221) / [Amazon Alt](https://www.amazon.com/dp/B0FMYWSMDF) |
 | 43 | `43291` | Disney Princess: Mini Belle & Tiana with Castle *(New)* | Best Buy 1P | $39.99 | $22.39 | $22.39 | 44.0% | 44.0% | 358 | 6.3¢ | [Best Buy](https://www.bestbuy.com/site/6648281.p?skuId=6648281) |
 | 44 | `43303` | Disney Princess: Mini Jasmine & Rapunzel *(New)* | Amazon 1P | $9.99 | $5.59 | $5.59 | 44.0% | 44.0% | 59 | 9.5¢ | [Amazon 1P](https://www.amazon.com/dp/B0FMS8YTDX) |
 | 45 | `10425` | DUPLO: Train Tunnel and Tracks *(New)* | Amazon 1P | $19.99 | $11.19 | $11.19 | 44.0% | 44.0% | 20 | 56.0¢ | [Amazon 1P](https://www.amazon.com/dp/B0CV2BFY68) |
@@ -102,8 +99,8 @@
 - **LEGO.com (`SAVEMORE26` + Dual GWPs):** `SAVEMORE26` takes **$30 off $200+** or **$50 off $300+** (Dec 9–16, excludes `11388`, `11390`, `21065`, `21375`, `21373`, `31221`, `21067`, pre-orders, gift cards). Unlocks **`40904` Festive Gingerbread Lantern ($17.99 ARV, 126 pcs)** at $80+, AND **`5009325` The Simpsons Living Room ($19.99 ARV, 123 pcs)** for LEGO Insiders buying **`10352` Krusty Burger** (currently `Temporarily out of stock`, watch for restocks thru Dec 16). **New `$300+` 6-Set Stack:** `80118` ($62.99) + `76470` ($55.99) + `10353` ($47.99) + `77076` ($45.49) + `43258` ($59.99) + `40879` ($27.99) = **$300.44** → `-$50` = **$250.44 cash (45.0% off $454.94 MSRP)** → **$237.92 net** after `$12.52` Insiders + `40904` = **49.7% total value discount (5.2¢/pc)**.
 - **Amazon 1P:** Live Dec 11 Brickset Bargain Watch up to 44.0% off (`43303`, `10425`, `31214`, `75643`, `77243`, `76339`, `77076`, `10353`, `75446`, `75403`, `10345`, `60442`, plus 12 Tier 2 drops). Always verify `Ships from & Sold by Amazon.com` (`43262` and `80117` carry Marketplace flags on Dec 11).
 - **Best Buy 1P:** Dec 11 **Holiday Gift-Ready Deals** up to **51.3% off** (`75425` **$38.99**, `42204` **$30.00–$35.49**, `43291` **$22.39**, `75636` **$16.79**, `77243` **$15.39**). Free My Best Buy unlocks free shipping.
-- **Target 1P:** Dec 11 Deal of the Day rotated to **Baby Clothing** (NO LEGO DOTD today). Target holds live 36–45% markdowns on `77259` ($15.39), `75643` ($39.99), `75430` ($77.99), `40573` ($26.99), `11211` ($29.99), `21274` ($11.99), and `75424` ($31.99) — all stack with 5% Circle Card. Sitewide Spend $50/$100 Save $10/$25 runs thru Dec 12.
-- **Walmart 1P:** Holiday Rollbacks + Walmart Cash (`77079` $9.99/$5.49, `72164` $56.00/$35.00, `75421` $55.99/$40.99, `72151` $47.96/$38.96, `10459` $39.88).
+- **Target 1P:** Dec 11 Deal of the Day rotated to **Baby Clothing** (NO LEGO DOTD today). Target holds live 40–43% markdowns on `75643` ($39.99), `40573` ($26.99), and `21274` ($11.99) — all stack with 5% Circle Card (`75430`, `77259`, `11211`, `75424` reverted on Redsky Dec 11). Sitewide Spend $50/$100 Save $10/$25 runs thru Dec 12.
+- **Walmart 1P:** Holiday Rollbacks + Walmart Cash (`77079` $9.99/$5.49, `72164` $56.00/$35.00, `75421` $55.95/$40.95, `72151` $47.96/$38.96; `10459` bounced to $57.99 on Walmart, shifted to LEGO.com $41.99).
 - **B&N / Macy's / Kohl's / Scheels / Zavvi / Costco:** B&N **25% off select LEGO sets** thru Dec 26 + **Free LEGO Minifigure Metal Bookends** w/ $75+ thru Jan 1, 2027 (while supplies last); Macy's flash drops; Kohl's Cash ($15 per $50) runs Dec 12–13; Scheels Free Holiday Gingerbread LEGO Build Event; Zavvi 10% student / $5 off $50+ newsletter on select pop-culture sets; Costco `.97` bundle `2005289` remains $159.97.
 - **Live Trackers:** [LEGO.com Offers](https://www.lego.com/en-us/page/lego-offers-promotions) • [Brickset Amazon US Bargain Watch](https://brickset.com/buy/country-us/vendor-amazon) • [DealNews Gaming & Toy Deals](https://www.dealnews.com/c186/Gaming-Toys/) • [Jay's Brick Blog](https://jaysbrickblog.com/news/lego-gingerbread-lantern-gwp-and-new-spend-and-save-promo-code-offers-now-live/) • [The Brick Fan](https://www.thebrickfan.com/lego-creator-festive-gingerbread-lantern-40904-gwp-now-live-on-lego-shop/) • [9to5Toys](https://9to5toys.com/2026/12/09/lego-purchases-gwp-sets-botanicals-icons-ideas-pokemon-lord-of-the-rings-more/) • [Slickdeals](https://slickdeals.net/f/20503581-lego-30-off-orders-200-50-off-orders-300-free-shipping-on-35) • [Brickfact US Deals](https://brickfact.com/lego-deals)
 
@@ -122,7 +119,7 @@ OfferUp discontinued nationwide shipping in Sept/Oct 2025 (**100% local pickup o
 
 ---
 
-## Rejected & Expired Traps Audit Log (15 Entries)
+## Rejected & Expired Traps Audit Log (16 Entries)
 
 1. **Purged Dec 10 Amazon Drops (`40806`, `40820`, `42173`, `72038`):** All 4 dropped off Brickset's Dec 11 live Amazon US Bargain Watch (`>=23%` floor) and bounced near MSRP (`40806` `$46–$49`, `40820` `$41.99+`, `42173` `$48–$50`, `72038` `$49.99`); purged from active catalog & WebP cache.
 2. **Best Buy `30680` Star Wars AAT Polybag Fake-Anchor Trap ($5.99 vs "was $9.99"):** True LEGO polybag MSRP is **$4.99** (`$5.99` = +20% OVER MSRP); rejected under Gates 1 & 3.
@@ -139,3 +136,4 @@ OfferUp discontinued nationwide shipping in Sept/Oct 2025 (**100% local pickup o
 13. **`r/Legomarket` Sold/Stale (`76389` SOLD, `10355` retired 2025):** Excluded.
 14. **OfferUp Scalper Asks (`10294` $1,000) & Dead Detail Links:** Replaced with verified metro pickup search URLs.
 15. **Marketplace Flag Caution (`43262` & `80117`):** Retained in catalog per Brickset Dec 11 feed with explicit `Verify Sold by Amazon.com` Marketplace warnings.
+16. **Live Prior-Post Re-Validation Purges (`75430`, `77259`, `11211`, `75424`, Walmart `10459`):** Target Redsky API confirmed `75430` reverted to `$129.99` full MSRP and `77259` (`$22.49`), `11211` (`$39.99`), `75424` (`$39.99`) reverted to `19.6%–20.0%` off (purged under Gate 2); Walmart `__NEXT_DATA__` confirmed `10459` bounced to `$57.99` (`17.1%` off — shifted to LEGO.com `$41.99` / `40.0%` off).
