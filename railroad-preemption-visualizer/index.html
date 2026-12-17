@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try{
+  var u=new URLSearchParams(location.search).get("theme");
+  document.querySelector('meta[name="color-scheme"]').content=(u==="light"||u==="dark")?u:(localStorage.getItem("rr-preempt-theme")??"light dark");
+}catch(e){}
+</script>
+<title>171-1100-5XX Railroad Preemption Panel — Interactive Simulator</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Ccircle cx='22' cy='26' r='8' fill='%23ef4444'/%3E%3Ccircle cx='42' cy='26' r='8' fill='%23f59e0b'/%3E%3Crect x='14' y='42' width='36' height='8' rx='3' fill='%2310b981'/%3E%3C/svg%3E">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f3f6fb,#090e1a);
+  --surface:light-dark(#ffffff,#111827);
+  --surface-2:light-dark(#f8fafc,#172033);
+  --surface-3:light-dark(#eef2f7,#1e293b);
+  --tx:light-dark(#0f172a,#f1f5f9);
+  --muted:light-dark(#475569,#94a3b8);
+  --bdr:light-dark(#d8e1ee,#27354d);
+  --bdr-strong:light-dark(#b9c7da,#3a4d6d);
+  --accent:light-dark(#0284c7,#38bdf8);
+  --accent-soft:light-dark(#e0f2fe,rgba(56,189,248,.16));
+  --ok:light-dark(#059669,#10b981);
+  --ok-soft:light-dark(#ecfdf5,rgba(16,185,129,.16));
+  --warn:light-dark(#d97706,#f59e0b);
+  --warn-soft:light-dark(#fffbeb,rgba(245,158,11,.16));
+  --err:light-dark(#dc2626,#ef4444);
+  --err-soft:light-dark(#fef2f2,rgba(239,68,68,.18));
+  --yel:light-dark(#ca8a04,#facc15);
+  --yel-soft:light-dark(#fefce8,rgba(250,204,21,.16));
+  --panel-bg:light-dark(#e9eff7,#0e1525);
+  --panel-plate:light-dark(#f8fafc,#151e30);
+  --shadow:light-dark(0 8px 24px rgba(15,23,42,.07),0 12px 32px rgba(0,0,0,.45));
+  --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){color-scheme:dark}
+:root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;min-height:100dvh;overflow-x:clip;background:var(--bg);color:var(--tx);font-family:var(--sans);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,select,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+.app{max-width:1460px;margin:0 auto;padding:14px 16px 34px;display:flex;flex-direction:column;gap:12px}
+
+/* Header */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:12px 16px;box-shadow:var(--shadow)}
+.brand{display:flex;flex-direction:column;gap:4px;min-width:0}
+.brand-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.back-link{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:var(--accent);text-decoration:none;padding:3px 9px;border-radius:999px;background:var(--accent-soft);border:1px solid transparent}
+.back-link:hover{border-color:var(--accent)}
+.back-link.hidden{display:none}
+.spec-pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-3);color:var(--tx);border:1px solid var(--bdr)}
+h1{margin:0;font-size:clamp(1.08rem,2vw,1.38rem);font-weight:800;letter-spacing:-.02em}
+.subtitle{margin:0;font-size:12.5px;color:var(--muted)}
+.top-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ctrl-group{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--bdr);border-radius:10px;padding:4px 8px}
+.ctrl-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+select.ui-select{background:var(--surface);border:1px solid var(--bdr);border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:700;min-height:34px;max-width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--bdr);background:var(--surface);font-size:12.5px;font-weight:700;transition:.15s background,.15s border-color,.15s transform;white-space:nowrap}
+.btn:hover{border-color:var(--accent);background:var(--surface-2)}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;border-color:transparent}
+.btn-primary:hover{filter:brightness(1.08);background:var(--accent)}
+.btn-warn{background:var(--warn-soft);color:var(--warn);border-color:var(--warn)}
+.btn-err{background:var(--err-soft);color:var(--err);border-color:var(--err)}
+.theme-opt{display:none}
+@media(prefers-color-scheme:light){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-dark{display:inline}}
+@media(prefers-color-scheme:dark){:root:has(> head > meta[name="color-scheme"][content="light dark"]) .theme-to-light{display:inline}}
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-to-dark{display:inline}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light{display:inline}
+
+/* Transport + Stepper + Narrator */
+.transport-card{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px}
+.transport-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.transport-btns{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.clock-readout{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-size:12.5px;font-weight:700}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid transparent;white-space:nowrap}
+.badge-ok{background:var(--ok-soft);color:var(--ok);border-color:color-mix(in srgb,var(--ok) 35%,transparent)}
+.badge-warn{background:var(--warn-soft);color:var(--warn);border-color:color-mix(in srgb,var(--warn) 35%,transparent)}
+.badge-err{background:var(--err-soft);color:var(--err);border-color:color-mix(in srgb,var(--err) 35%,transparent)}
+.badge-info{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 35%,transparent)}
+.badge-muted{background:var(--surface-3);color:var(--muted);border-color:var(--bdr)}
+.scrubber-wrap{display:flex;align-items:center;gap:10px}
+.scrubber{flex:1;accent-color:var(--accent);height:6px;min-width:120px}
+.stepper{display:flex;align-items:stretch;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:thin}
+.step-chip{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;border:1px solid var(--bdr);background:var(--surface-2);font-size:12px;font-weight:700;color:var(--muted);transition:.15s}
+.step-chip:hover{border-color:var(--accent);color:var(--tx)}
+.step-chip.active{background:var(--accent-soft);border-color:var(--accent);color:var(--tx)}
+.step-chip.done{border-color:color-mix(in srgb,var(--ok) 45%,var(--bdr));color:var(--ok)}
+.step-num{width:19px;height:19px;border-radius:999px;display:grid;place-items:center;font-size:11px;font-family:var(--mono);background:var(--surface-3);color:var(--tx)}
+.step-chip.active .step-num{background:var(--accent);color:#fff}
+.step-chip.done .step-num{background:var(--ok);color:#fff}
+
+.narrator{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:var(--surface-2);border:1px solid var(--bdr);border-left:4px solid var(--accent);border-radius:10px;padding:9px 12px}
+.narrator.state-warn{border-left-color:var(--warn)}
+.narrator.state-err{border-left-color:var(--err)}
+.narrator.state-ok{border-left-color:var(--ok)}
+.narrator-text{font-size:13px;font-weight:600;color:var(--tx);flex:1;min-width:220px}
+.narrator-sub{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* Hero Split */
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:12px;align-items:stretch}
+@media(max-width:1080px){.hero-grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);min-width:0;display:flex;flex-direction:column;gap:10px}
+.card-hdr{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--bdr);padding-bottom:8px}
+.card-title{font-size:14px;font-weight:800;margin:0;display:flex;align-items:center;gap:8px}
+.card-meta{font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+/* Crossing Canvas */
+.scene-wrap{position:relative;width:100%;border-radius:12px;overflow:hidden;border:1px solid var(--bdr);background:var(--surface-2)}
+canvas#sceneCanvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
+.cabinet-hud{display:grid;grid-template-columns:repeat(auto-fit,minmax(98px,1fr));gap:6px;background:var(--surface-2);border:1px solid var(--bdr);border-radius:12px;padding:8px}
+.pin-pill{display:flex;flex-direction:column;gap:2px;padding:5px 7px;border-radius:8px;border:1px solid var(--bdr);background:var(--surface);font-family:var(--mono);font-size:12px}
+.pin-pill .pk{font-size:11px;color:var(--muted);font-weight:700}
+.pin-pill .pv{font-weight:800;font-size:12px}
+.pin-pill.on-ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.pin-pill.on-warn{border-color:var(--warn);background:var(--warn-soft);color:var(--warn)}
+.pin-pill.on-err{border-color:var(--err);background:var(--err-soft);color:var(--err)}
+.pin-pill.on-info{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+
+/* Panel Digital Twin */
+.panel-chassis{background:var(--panel-bg);border:1px solid var(--bdr-strong);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:9px}
+.panel-sec-lbl{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.relay-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+@media(max-width:560px){.relay-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.relay-unit{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 5px;border-radius:9px;border:1px solid var(--bdr);background:var(--panel-plate);text-align:left;transition:.12s border-color,.12s box-shadow,.12s background;min-height:66px}
+.relay-unit:hover{border-color:var(--accent)}
+.relay-unit.selected{outline:2px solid var(--accent);outline-offset:1px}
+.relay-unit.energized{border-color:var(--ok);background:color-mix(in srgb,var(--ok-soft) 55%,var(--panel-plate))}
+.relay-unit.energized-warn{border-color:var(--warn);background:color-mix(in srgb,var(--warn-soft) 60%,var(--panel-plate))}
+.relay-unit.faulted{border-color:var(--err);background:color-mix(in srgb,var(--err-soft) 70%,var(--panel-plate))}
+.r-top{display:flex;align-items:center;justify-content:space-between;gap:3px;font-family:var(--mono);font-size:12px;font-weight:800}
+.r-dot{width:9px;height:9px;border-radius:999px;background:var(--bdr-strong);flex-shrink:0;transition:.12s}
+.relay-unit.energized .r-dot{background:var(--ok);box-shadow:0 0 8px var(--ok)}
+.relay-unit.energized-warn .r-dot{background:var(--warn);box-shadow:0 0 8px var(--warn)}
+.relay-unit.faulted .r-dot{background:var(--err);box-shadow:0 0 8px var(--err)}
+.r-fn{font-size:11px;font-weight:700;color:var(--muted);line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.r-state{font-family:var(--mono);font-size:10.5px;font-weight:800;color:var(--tx)}
+
+.timers-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+@media(max-width:560px){.timers-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.timer-unit{display:flex;flex-direction:column;gap:4px;padding:6px 7px;border-radius:9px;border:1px solid var(--bdr);background:var(--panel-plate);text-align:left}
+.timer-unit:hover{border-color:var(--accent)}
+.timer-unit.selected{outline:2px solid var(--accent);outline-offset:1px}
+.timer-unit.timing{border-color:var(--warn);background:color-mix(in srgb,var(--warn-soft) 45%,var(--panel-plate))}
+.timer-unit.done{border-color:var(--ok);background:color-mix(in srgb,var(--ok-soft) 45%,var(--panel-plate))}
+.timer-unit.tripped{border-color:var(--err);background:color-mix(in srgb,var(--err-soft) 55%,var(--panel-plate))}
+.t-bar-bg{height:5px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.t-bar-fill{height:100%;width:0%;background:var(--accent);transition:width .06s linear}
+.timer-unit.timing .t-bar-fill{background:var(--warn)}
+.timer-unit.tripped .t-bar-fill{background:var(--err)}
+.timer-unit.done .t-bar-fill{background:var(--ok)}
+
+.led-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:5px}
+.led-cell{display:flex;align-items:center;gap:5px;padding:4px 6px;border-radius:7px;border:1px solid var(--bdr);background:var(--surface);font-family:var(--mono);font-size:11px;min-width:0}
+.led-bulb{width:10px;height:10px;border-radius:999px;background:var(--surface-3);border:1px solid var(--bdr-strong);flex-shrink:0}
+.led-bulb.on-yel{background:#facc15;border-color:#ca8a04;box-shadow:0 0 8px #facc15}
+.led-bulb.dim-yel{background:rgba(250,204,21,.35);border-color:#ca8a04}
+.led-bulb.on-amb{background:#fb923c;border-color:#ea580c;box-shadow:0 0 8px #fb923c}
+.led-bulb.on-grn{background:#10b981;border-color:#059669;box-shadow:0 0 8px #10b981}
+.led-bulb.on-red{background:#ef4444;border-color:#dc2626;box-shadow:0 0 10px #ef4444}
+.led-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+
+.sw-strip{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sw-btn{min-height:34px;padding:5px 9px;border-radius:8px;border:1px solid var(--bdr-strong);background:var(--surface);font-family:var(--mono);font-size:11.5px;font-weight:800;display:inline-flex;align-items:center;gap:5px}
+.sw-btn:hover{border-color:var(--accent)}
+.sw-btn.pressed{background:var(--warn-soft);border-color:var(--warn);color:var(--warn)}
+.sw-btn.sw-reset{border-color:var(--err);color:var(--err)}
+.sw-btn.sw-reset.pressed{background:var(--err);color:#fff}
+.sw-btn.sw-guard{border-style:dashed;border-color:var(--warn)}
+.fuse-chip{font-family:var(--mono);font-size:11.5px;font-weight:800;padding:4px 8px;border-radius:7px;border:1px solid var(--ok);background:var(--ok-soft);color:var(--ok)}
+.fuse-chip.blown{border-color:var(--err);background:var(--err-soft);color:var(--err);text-decoration:line-through}
+
+.inspector-box{background:var(--surface-2);border:1px solid var(--bdr);border-radius:10px;padding:9px 11px;display:flex;flex-direction:column;gap:6px}
+.contact-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+@media(max-width:560px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.contact-chip{padding:4px 6px;border-radius:7px;border:1px solid var(--bdr);background:var(--surface);font-family:var(--mono);font-size:11px}
+.contact-chip.closed{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);font-weight:800}
+
+/* Lower Workspace Tabs */
+.tabs-card{background:var(--surface);border:1px solid var(--bdr);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+.tab-bar{display:flex;align-items:center;gap:6px;overflow-x:auto;border-bottom:1px solid var(--bdr);padding-bottom:8px}
+.tab-btn{flex:0 0 auto;min-height:36px;padding:7px 13px;border-radius:9px;border:1px solid transparent;background:transparent;font-size:13px;font-weight:800;color:var(--muted)}
+.tab-btn:hover{color:var(--tx);background:var(--surface-2)}
+.tab-btn.active{background:var(--accent-soft);color:var(--accent);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+.tab-pane{display:none;min-width:0}
+.tab-pane.active{display:block}
+
+/* Ladder SVG */
+.svg-scroll{width:100%;overflow-x:auto;border:1px solid var(--bdr);border-radius:12px;background:var(--surface-2);padding:8px}
+svg#ladderSvg{display:block;width:100%;min-width:860px;height:auto}
+
+/* Oscilloscope */
+canvas#scopeCanvas{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--bdr);background:var(--surface-2)}
+
+/* Faults & Terminals */
+.fault-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.subpanel{background:var(--surface-2);border:1px solid var(--bdr);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.subpanel h3{margin:0;font-size:13px;font-weight:800}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 0;border-bottom:1px dashed var(--bdr);font-size:12.5px}
+.toggle-row:last-child{border-bottom:none}
+.slider-row{display:flex;flex-direction:column;gap:3px;font-size:12.5px}
+.slider-row input[type=range]{width:100%;accent-color:var(--accent)}
+
+.tb-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+.tb-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:12px}
+.tb-table th,.tb-table td{padding:5px 7px;border-bottom:1px solid var(--bdr);text-align:left}
+.tb-table th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.dot-live{display:inline-block;width:8px;height:8px;border-radius:999px;margin-right:5px;vertical-align:middle}
+
+/* Event Log */
+.log-table-wrap{max-height:340px;overflow:auto;border:1px solid var(--bdr);border-radius:10px}
+.log-table{width:100%;border-collapse:collapse;font-size:12.5px}
+.log-table th,.log-table td{padding:6px 9px;border-bottom:1px solid var(--bdr);text-align:left;vertical-align:top}
+.log-table th{position:sticky;top:0;background:var(--surface-3);font-size:11.5px;text-transform:uppercase;color:var(--muted)}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- TOP HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-row">
+        <a id="backHubLink" class="back-link" href="../">← All Reports</a>
+        <span class="spec-pill">171-1100-5XX (PROPOSED)</span>
+        <span class="spec-pill">W/D 171-1100-4XX • 24 VDC</span>
+        <span id="modeBadge" class="badge badge-info">FULL MODE (JP1 OUT)</span>
+      </div>
+      <h1>Advance Railroad Preemption Panel — Live Step-by-Step Simulator</h1>
+      <p class="subtitle">Trace every millisecond from train detection (APP → TCR → XR → GD) through force-guided relays, timers, Supervisor latch, Intersection Health, and Traffic Signal behavior.</p>
+    </div>
+    <div class="top-controls">
+      <div class="ctrl-group">
+        <span class="ctrl-label">Scenario</span>
+        <select id="scenarioSelect" class="ui-select" aria-label="Select preemption scenario">
+          <option value="normal_full">1. Normal Train Passage (APP → TCR → XR → GD → Clear)</option>
+          <option value="power_up">2. Cabinet Power-Up &amp; Boot (TD4 5s + TD2 5s)</option>
+          <option value="fault_open">3. Fault: Open RR Cable (OFF/OFF → 801 Instant + TD3 1s Latch)</option>
+          <option value="fault_short">4. Fault: Shorted RR Pair / Welded Contact (ON/ON)</option>
+          <option value="fault_no_ack">5. Fault: Missing Controller ACK (TD1 3s → Early RR Warn)</option>
+          <option value="health_mid_train">6. Health Drop Mid-Train (Wait-Normal Hold → TD2 5s)</option>
+          <option value="welded_k19">7. Welded Health Relay K19 (Series Open + EDM Lockout)</option>
+        </select>
+      </div>
+      <button id="themeBtn" class="btn" type="button" aria-label="Toggle Light or Dark Theme">
+        <span class="theme-opt theme-to-dark">🌙 Dark</span>
+        <span class="theme-opt theme-to-light">☀️ Light</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- TRANSPORT + STEPPER + NARRATOR -->
+  <section class="transport-card" aria-label="Simulation Playback Controls">
+    <div class="transport-row">
+      <div class="transport-btns">
+        <button id="btnPlay" class="btn btn-primary" type="button">▶ Play</button>
+        <button id="btnStepBack" class="btn" type="button">⏮ Step Back</button>
+        <button id="btnStepFwd" class="btn" type="button">Step Next ⏭</button>
+        <button id="btnReset" class="btn" type="button">↺ Reset</button>
+        <div class="ctrl-group">
+          <span class="ctrl-label">Speed</span>
+          <select id="speedSelect" class="ui-select" aria-label="Playback speed">
+            <option value="0.25">0.25×</option>
+            <option value="0.5">0.5×</option>
+            <option value="1" selected>1×</option>
+            <option value="2">2×</option>
+            <option value="4">4×</option>
+          </select>
+        </div>
+        <label class="ctrl-group" style="cursor:pointer">
+          <input id="loopToggle" type="checkbox" checked>
+          <span class="ctrl-label">Loop</span>
+        </label>
+      </div>
+      <div class="clock-readout">
+        <span id="simTimeBadge" class="badge badge-muted">T+00.0s</span>
+        <span id="sigPhaseBadge" class="badge badge-ok">SIGNAL: NORMAL 2-PHASE</span>
+        <span id="supStatusBadge" class="badge badge-ok">SUP K20: OK</span>
+        <span id="hlthStatusBadge" class="badge badge-ok">416-417 HLTH: CLOSED</span>
+      </div>
+    </div>
+
+    <div class="scrubber-wrap">
+      <span class="ctrl-label" id="scenDurLabel">0.0s / 44.0s</span>
+      <input id="scrubber" class="scrubber" type="range" min="0" max="44" step="0.1" value="0" aria-label="Timeline Scrubber">
+    </div>
+
+    <div id="phaseStepper" class="stepper" role="tablist" aria-label="Preemption Sequence Stages"></div>
+
+    <div id="narratorBox" class="narrator state-ok">
+      <div id="narratorText" class="narrator-text">Normal state: All RR pairs read PRI OFF / SEC ON. 801 IL is closed, K20 SUP is sealed, and 416–417 Health is closed to the railroad bungalow.</div>
+      <div id="narratorSub" class="narrator-sub">Next: Train enters Advance Ped (APP) zone</div>
+    </div>
+  </section>
+
+  <!-- HERO SPLIT: LEFT CROSSING+SIGNAL | RIGHT PANEL TWIN -->
+  <div class="hero-grid">
+    <!-- LEFT: GRADE CROSSING & SIGNALIZED INTERSECTION -->
+    <section class="card" aria-label="Grade Crossing and Signalized Intersection Animation">
+      <div class="card-hdr">
+        <h2 class="card-title">🚂 Animated Grade Crossing, Bungalow &amp; Signalized Intersection</h2>
+        <span id="crossingMeta" class="card-meta">NO TRAIN • GATES UP (90°) • E/W &amp; N/S NORMAL</span>
+      </div>
+      <div class="scene-wrap">
+        <canvas id="sceneCanvas" width="840" height="525"></canvas>
+      </div>
+      <div id="cabinetHud" class="cabinet-hud" aria-label="Traffic Controller Cabinet Terminal HUD"></div>
+    </section>
+
+    <!-- RIGHT: 171-1100-5XX PANEL DIGITAL TWIN -->
+    <section class="card" aria-label="171-1100-5XX Relay Panel Digital Twin">
+      <div class="card-hdr">
+        <h2 class="card-title">🎛️ 171-1100-5XX Front Panel Digital Twin</h2>
+        <span class="card-meta">Click any relay/timer to inspect contacts</span>
+      </div>
+
+      <div class="panel-chassis">
+        <div class="panel-sec-lbl">
+          <span>Force-Guided Relays (K11–K26)</span>
+          <span id="panelRailStatus">PMTPWR 24V • +24L 24V • SIG BUS 120V</span>
+        </div>
+        <div id="relayGrid" class="relay-grid"></div>
+
+        <div class="panel-sec-lbl">
+          <span>Plug-In Timers (TD1–TD4) &amp; CR15/C1 Hold-Up</span>
+          <span id="c1StatusLabel">C1 Hold-Up: Charged</span>
+        </div>
+        <div id="timerGrid" class="timers-row"></div>
+
+        <div class="panel-sec-lbl">
+          <span>Front-Panel LED Indicators (DS1–DS19)</span>
+          <span>~5 mA / LED</span>
+        </div>
+        <div id="ledGrid" class="led-strip"></div>
+
+        <div class="panel-sec-lbl">
+          <span>Test Pushbuttons (SW1–SW6), Jumper JP1 &amp; Fuses</span>
+          <label style="display:inline-flex;align-items:center;gap:4px;cursor:pointer;text-transform:none">
+            <input id="latchTestToggle" type="checkbox" checked>
+            <span>Toggle-lock SW1–SW5</span>
+          </label>
+        </div>
+        <div id="switchStrip" class="sw-strip"></div>
+      </div>
+
+      <div id="inspectorBox" class="inspector-box" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- LOWER 4-TAB ENGINEERING WORKSPACE -->
+  <section class="tabs-card" aria-label="Engineering Diagnostics and Schematics">
+    <div class="tab-bar" role="tablist">
+      <button class="tab-btn active" data-tab="tab-ladder" type="button">⚡ Animated Ladder Chains (171-1100-4XX)</button>
+      <button class="tab-btn" data-tab="tab-scope" type="button">📈 Live Timing Oscilloscope</button>
+      <button class="tab-btn" data-tab="tab-faults" type="button">🛠️ Fault Injection, Timers &amp; Terminals</button>
+      <button class="tab-btn" data-tab="tab-log" type="button">📋 Event Log &amp; Spec Reference</button>
+    </div>
+
+    <!-- TAB 1: LADDER SCHEMATIC -->
+    <div id="tab-ladder" class="tab-pane active">
+      <div class="svg-scroll">
+        <svg id="ladderSvg" viewBox="0 0 1120 500" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+    </div>
+
+    <!-- TAB 2: OSCILLOSCOPE -->
+    <div id="tab-scope" class="tab-pane">
+      <canvas id="scopeCanvas" width="1100" height="360"></canvas>
+    </div>
+
+    <!-- TAB 3: FAULT INJECTION, TIMERS & TERMINALS -->
+    <div id="tab-faults" class="tab-pane">
+      <div class="fault-grid">
+        <div class="subpanel">
+          <h3>Railroad Input Pair Overrides</h3>
+          <div class="toggle-row">
+            <span>APP Pair (413/414 • K17/K18)</span>
+            <select id="ovrAPP" class="ui-select"><option value="AUTO">Auto (Scenario)</option><option value="NORMAL">Force NORMAL (0/1)</option><option value="PREEMPT">Force PREEMPT (1/0)</option><option value="OFF_OFF">Fault OFF/OFF (Open)</option><option value="ON_ON">Fault ON/ON (Short)</option></select>
+          </div>
+          <div class="toggle-row">
+            <span>TCR Pair (402/404 • K11/K14)</span>
+            <select id="ovrTCR" class="ui-select"><option value="AUTO">Auto (Scenario)</option><option value="NORMAL">Force NORMAL (0/1)</option><option value="PREEMPT">Force PREEMPT (1/0)</option><option value="OFF_OFF">Fault OFF/OFF (Open)</option><option value="ON_ON">Fault ON/ON (Short)</option></select>
+          </div>
+          <div class="toggle-row">
+            <span>XR Pair (405/406 • K12/K15)</span>
+            <select id="ovrXR" class="ui-select"><option value="AUTO">Auto (Scenario)</option><option value="NORMAL">Force NORMAL (0/1)</option><option value="PREEMPT">Force PREEMPT (1/0)</option><option value="OFF_OFF">Fault OFF/OFF (Open)</option><option value="ON_ON">Fault ON/ON (Short)</option></select>
+          </div>
+          <div class="toggle-row">
+            <span>GD Pair (407/408 • K13/K16)</span>
+            <select id="ovrGD" class="ui-select"><option value="AUTO">Auto (Scenario)</option><option value="NORMAL">Force NORMAL (0/1)</option><option value="PREEMPT">Force PREEMPT (1/0)</option><option value="OFF_OFF">Fault OFF/OFF (Open)</option><option value="ON_ON">Fault ON/ON (Short)</option></select>
+          </div>
+        </div>
+
+        <div class="subpanel">
+          <h3>Cabinet, Controller &amp; Hardware Faults</h3>
+          <label class="toggle-row"><span>JP1 Mode (Auto-Reset / -506)</span><input id="chkJP1" type="checkbox"></label>
+          <label class="toggle-row"><span>Caltrans Option (CTRL HLTH stays ON in RR flash)</span><input id="chkCaltrans" type="checkbox"></label>
+          <label class="toggle-row"><span>K26 Option Fitted (811 TCG → 420–421 PCNF)</span><input id="chkK26" type="checkbox" checked></label>
+          <label class="toggle-row"><span>Fault: 810 ACK Wire Open (No Controller ACK)</span><input id="chkOpen810" type="checkbox"></label>
+          <label class="toggle-row"><span>Fault: 813 Signal Bus Dead (MMU/CMU Flash)</span><input id="chkBusDead" type="checkbox"></label>
+          <label class="toggle-row"><span>Fault: 814 CTRL HLTH Open (Soft Flash)</span><input id="chkSoftFlash" type="checkbox"></label>
+          <label class="toggle-row"><span>Fault: 815–816 BBS Low-Battery Open</span><input id="chkBbsLow" type="checkbox"></label>
+          <label class="toggle-row"><span>Fault: K19 Health Relay Contact Welded</span><input id="chkWeldK19" type="checkbox"></label>
+          <label class="toggle-row"><span>Fault: TD1 / TD3 Timer Module Removed</span><input id="chkPullTimer" type="checkbox"></label>
+        </div>
+
+        <div class="subpanel">
+          <h3>Timer Dials &amp; Controller Timing (§7)</h3>
+          <div class="slider-row">
+            <div style="display:flex;justify-content:space-between"><span>TD3 Pair-Fault Debounce (T_DB)</span><strong id="valTD3">1.0 s</strong></div>
+            <input id="rngTD3" type="range" min="0.5" max="3.0" step="0.1" value="1.0">
+          </div>
+          <div class="slider-row">
+            <div style="display:flex;justify-content:space-between"><span>TD1 Controller ACK Timeout (T_ACK)</span><strong id="valTD1">3.0 s</strong></div>
+            <input id="rngTD1" type="range" min="1.0" max="10.0" step="0.5" value="3.0">
+          </div>
+          <div class="slider-row">
+            <div style="display:flex;justify-content:space-between"><span>TD2 Health Re-Pick Hold (T_HUP)</span><strong id="valTD2">5.0 s</strong></div>
+            <input id="rngTD2" type="range" min="2.0" max="15.0" step="0.5" value="5.0">
+          </div>
+          <div class="slider-row">
+            <div style="display:flex;justify-content:space-between"><span>TD4 Power-Up Auto-Reset (T_PU)</span><strong id="valTD4">5.0 s</strong></div>
+            <input id="rngTD4" type="range" min="3.0" max="10.0" step="0.5" value="5.0">
+          </div>
+          <div class="slider-row">
+            <div style="display:flex;justify-content:space-between"><span>Controller ACK Response Delay</span><strong id="valAckDelay">0.4 s</strong></div>
+            <input id="rngAckDelay" type="range" min="0.1" max="4.0" step="0.1" value="0.4">
+          </div>
+          <button id="btnClearFaults" class="btn btn-warn" type="button">Clear All Manual Overrides &amp; Faults</button>
+        </div>
+      </div>
+
+      <div id="terminalTables" class="tb-grid"></div>
+    </div>
+
+    <!-- TAB 4: EVENT LOG & SPEC REFERENCE -->
+    <div id="tab-log" class="tab-pane">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap">
+        <span class="ctrl-label">Live Relay, Timer, Health &amp; Signal Transition Log</span>
+        <div style="display:flex;gap:6px">
+          <button id="btnExportCsv" class="btn" type="button">⬇ Export CSV</button>
+          <button id="btnClearLog" class="btn" type="button">Clear Log</button>
+        </div>
+      </div>
+      <div class="log-table-wrap">
+        <table class="log-table">
+          <thead><tr><th>Time</th><th>Category</th><th>Event / Transition</th><th>Circuit / Cause</th></tr></thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+      <div class="ref-grid">
+        <div class="subpanel">
+          <h3>Key Design Decisions (171-1100-5XX)</h3>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
+            <strong>D-01 (-406 Convention):</strong> NORMAL = PRI OFF / SEC ON; PREEMPT = PRI ON / SEC OFF. Both OFF or both ON = FAULT.<br>
+            <strong>D-03 (Force-Guided):</strong> K11–K24 are 6-contact EN 61810-3 Type A (3NO+3NC; K20 is 4NO+2NC). Welded contacts fail safe at next transition.<br>
+            <strong>D-05 (TD3 1.0 s):</strong> 801 IL opens immediately on pair fault; TD3 rides through break-before-make PRI/SEC transfers before latching K20.<br>
+            <strong>D-06 (ACK Arming):</strong> TD1 only arms when K25 (SIG BUS) and K24 (CTRL HLTH) are energized so boot/flash cannot cause nuisance trips.
+          </div>
+        </div>
+        <div class="subpanel">
+          <h3>Audit Findings Highlighted in Sim</h3>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.5">
+            <strong>A-01 (CR15 + C1 Hold-Up):</strong> C1 (~470 µF) keeps TD2 powered ≥ 50 ms after K19/K21 EDM 41-42 contacts open so both 23-24 seals close reliably.<br>
+            <strong>A-02 (JP1 Modes):</strong> JP1 IN = -506 non-latching drop-in; JP1 OUT = Full latching mode (requires SW6 SUP RESET).<br>
+            <strong>A-03 (ACK Timeout):</strong> In Full mode, TD1 timeout opens 801 IL &amp; Health mid-event to alert the railroad early.<br>
+            <strong>A-07 (SW5 Test):</strong> TD2 times while SW5 is held via the EDM path, so release recovery is whatever remains of T_HUP.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* Hide back-link when opened as standalone file or outside antigravity-reports host */
+(function(){
+  var back = document.getElementById("backHubLink");
+  if(!back) return;
+  if(location.protocol === "file:" || location.pathname.indexOf("railroad-preemption-visualizer") === -1){
+    back.classList.add("hidden");
+  }
+})();
+
+/* Theme Toggle */
+function getEffectiveTheme(){
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  return meta.content === "light dark" ? (sysDark ? "dark" : "light") : meta.content;
+}
+document.getElementById("themeBtn").onclick = function(){
+  var meta = document.querySelector('meta[name="color-scheme"]');
+  var sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  var cur = getEffectiveTheme();
+  var next = cur === "dark" ? "light" : "dark";
+  var matchesSys = (next === "dark" && sysDark) || (next === "light" && !sysDark);
+  meta.content = matchesSys ? "light dark" : next;
+  try{
+    if(matchesSys) localStorage.removeItem("rr-preempt-theme");
+    else localStorage.setItem("rr-preempt-theme", next);
+  }catch(e){}
+  window.dispatchEvent(new Event("themechange"));
+};
+
+/* =========================================================================
+   DATA DEFINITIONS (171-1100-5XX / W/D 171-1100-4XX)
+   ========================================================================= */
+const RELAY_DEFS = [
+  {id:"K11", fn:"TCR PRI", coil:"402→SW1-A→A1, A2→SW1-C→401", kind:"input", contacts:[["13-14","NO","IL-a"],["23-24","NO","802 PMT2"],["33-34","NO","VAL-a"],["41-42","NC","IL-b"],["51-52","NC","VAL-b"],["61-62","NC","NORM (K22)"]]},
+  {id:"K14", fn:"TCR SEC", coil:"404→SW1-B→A1, A2→403", kind:"input", contacts:[["13-14","NO","IL-b"],["23-24","NO","VAL-b"],["33-34","NO","NORM"],["41-42","NC","IL-a"],["51-52","NC","802 PMT2"],["61-62","NC","VAL-a"]]},
+  {id:"K12", fn:"XR PRI",  coil:"405→SW2-A, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-a"],["23-24","NO","803 PMT1"],["33-34","NO","VAL-a"],["41-42","NC","IL-b"],["51-52","NC","VAL-b"],["61-62","NC","NORM"]]},
+  {id:"K15", fn:"XR SEC",  coil:"406→SW2-B, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-b"],["23-24","NO","VAL-b"],["33-34","NO","NORM"],["41-42","NC","IL-a"],["51-52","NC","803 PMT1"],["61-62","NC","VAL-a"]]},
+  {id:"K13", fn:"GD PRI",  coil:"407→SW3-A, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-a"],["23-24","NO","804 GD"],["33-34","NO","VAL-a"],["41-42","NC","IL-b"],["51-52","NC","VAL-b"],["61-62","NC","GD-norm (TD2)"]]},
+  {id:"K16", fn:"GD SEC",  coil:"408→SW3-B, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-b"],["23-24","NO","VAL-b"],["33-34","NO","GD-norm (TD2)"],["41-42","NC","IL-a"],["51-52","NC","804 GD"],["61-62","NC","VAL-a"]]},
+
+  {id:"K17", fn:"APP PRI", coil:"413→SW4-A, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-a"],["23-24","NO","809 PMT4"],["33-34","NO","VAL-a"],["41-42","NC","IL-b"],["51-52","NC","VAL-b"],["61-62","NC","NORM"]]},
+  {id:"K18", fn:"APP SEC", coil:"414→SW4-B, A2→DCCOM", kind:"input", contacts:[["13-14","NO","IL-b"],["23-24","NO","VAL-b"],["33-34","NO","NORM"],["41-42","NC","IL-a"],["51-52","NC","809 PMT4"],["61-62","NC","VAL-a"]]},
+  {id:"K19", fn:"HLTH-A",  coil:"HL→A1, A2→DCCOM", kind:"health", contacts:[["13-14","NO","416 out (series K21)"],["23-24","NO","seal"],["33-34","NO","818 (series K21)"],["41-42","NC","EDM (TD2)"],["51-52","NC","spare"],["61-62","NC","spare"]]},
+  {id:"K21", fn:"HLTH-B",  coil:"HL→A1, A2→DCCOM", kind:"health", contacts:[["13-14","NO","417 out"],["23-24","NO","seal"],["33-34","NO","818"],["41-42","NC","EDM (TD2)"],["51-52","NC","spare"],["61-62","NC","spare"]]},
+  {id:"K20", fn:"SUP",     coil:"SC·(seal||SW6||TD4||JP1)→A1", kind:"sup", contacts:[["13-14","NO","801 IL (last)"],["23-24","NO","seal"],["33-34","NO","HC"],["43-44","NO","817 PANEL OK"],["51-52","NC","DS16 SUP FAULT"],["61-62","NC","spare"]]},
+  {id:"K22", fn:"CMD NORM",coil:"NORMAL chain→A1, A2→DCCOM", kind:"logic", contacts:[["13-14","NO","TD2 path"],["23-24","NO","spare"],["33-34","NO","spare"],["41-42","NC","TD1 path"],["51-52","NC","821-822 APP ACTIVE"],["61-62","NC","spare"]]},
+
+  {id:"K23", fn:"CTRL ACK",coil:"+24L→A1, A2→810", kind:"logic", contacts:[["13-14","NO","420-421 PCNF (series K26)"],["23-24","NO","spare"],["33-34","NO","spare"],["41-42","NC","TD1 path"],["51-52","NC","spare"],["61-62","NC","spare"]]},
+  {id:"K24", fn:"CTRL HLTH",coil:"+24L→A1, A2→814", kind:"logic", contacts:[["13-14","NO","TD1 arm"],["23-24","NO","HC"],["33-34","NO","spare"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]},
+  {id:"K25", fn:"SIG BUS 120V",coil:"813→F5→coil→812", kind:"ac", contacts:[["13-14","NO","HC"],["23-24","NO","TD1 arm"],["33-34","NO","DS13 SIG BUS"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]},
+  {id:"K26", fn:"TCG 120V (opt)",coil:"811→F6→coil→812", kind:"ac", contacts:[["13-14","NO","PCNF"],["23-24","NO","DS12 TCG"],["33-34","NO","spare"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]}
+];
+
+const TIMER_DEFS = [
+  {id:"TD1", name:"T_ACK (ACK Check)", mode:"ON-delay, power-start", contacts:"15-16 NC → SC", settingKey:"T_ACK", def:3.0, desc:"Armed when K22 drops (APP/TCR/XR) while SIG BUS (K25) & CTRL HLTH (K24) are true. Reset by K23 (810 ACK). Timeout opens SC and trips K20."},
+  {id:"TD2", name:"T_HUP (Health Re-Pick)", mode:"ON-delay + CR15/C1 hold-up", contacts:"15-18 NO → HL", settingKey:"T_HUP", def:5.0, desc:"Powered via HC · K22(13-14) · GD-norm · K19/K21 EDM (41-42). C1 keeps TD2 alive ≥50 ms after EDM opens so both seals close."},
+  {id:"TD3", name:"T_DB (Fault Debounce)", mode:"OFF-delay, signal-start (B1=VAL)", contacts:"15-18 NO → SC; 25-28 NO → HC", settingKey:"T_DB", def:1.0, desc:"Rides through ~40 ms break-before-make PRI/SEC relay transfers. Opens SC and HC if VAL stays false longer than T_DB."},
+  {id:"TD4", name:"T_PU (Power-Up Window)", mode:"ON-delay, power-start (+24L)", contacts:"15-16 NC → K20 reset", settingKey:"T_PU", def:5.0, desc:"Stays closed for T_PU after +24L powers up, auto-picking K20 if SC is healthy. Then opens so Full Mode stays latching."}
+];
+
+const LED_DEFS = [
+  {id:"DS1", lbl:"TCR PRI-", cls:"yel"},{id:"DS2", lbl:"TCR PRI+", cls:"yel"},
+  {id:"DS3", lbl:"TCR SEC-", cls:"yel"},{id:"DS4", lbl:"TCR SEC+", cls:"yel"},
+  {id:"DS5", lbl:"XR PRI", cls:"yel"},{id:"DS6", lbl:"XR SEC", cls:"yel"},
+  {id:"DS7", lbl:"GD PRI", cls:"yel"},{id:"DS8", lbl:"GD SEC", cls:"yel"},
+  {id:"DS9", lbl:"APP PRI", cls:"yel"},{id:"DS10", lbl:"APP SEC", cls:"yel"},
+  {id:"DS11", lbl:"CTRL ACK", cls:"amb"},{id:"DS12", lbl:"TCG", cls:"amb"},
+  {id:"DS13", lbl:"SIG BUS", cls:"grn"},{id:"DS14", lbl:"HEALTH", cls:"grn"},
+  {id:"DS15", lbl:"SUP OK", cls:"grn"},{id:"DS16", lbl:"SUP FLT", cls:"red"},
+  {id:"DS17", lbl:"PMT PWR", cls:"grn"},{id:"DS18", lbl:"LOGIC PWR", cls:"grn"},
+  {id:"DS19", lbl:"CTRL HLTH", cls:"grn"}
+];
+
+/* =========================================================================
+   SCENARIO DEFINITIONS
+   ========================================================================= */
+const SCENARIOS = {
+  normal_full: {
+    duration: 44.0,
+    steps: [
+      {t:0.0,  label:"Normal"},
+      {t:3.0,  label:"APP Ped Clear"},
+      {t:4.2,  label:"ACK Verified"},
+      {t:9.0,  label:"TCR Advance"},
+      {t:12.0, label:"XR Track Clear"},
+      {t:17.5, label:"Gates Down / Dwell"},
+      {t:23.0, label:"Train Crossing"},
+      {t:34.0, label:"Clear & Gates Up"},
+      {t:39.0, label:"Normal Restored"}
+    ],
+    evalAt: function(t){
+      // Train runs from x = -0.35 to +1.35
+      var trainX = t < 2.5 ? -0.35 : (t > 36.5 ? 1.40 : -0.35 + ((t - 2.5) / 34.0) * 1.75);
+      var app = (t >= 3.0 && t < 34.0) ? "PREEMPT" : "NORMAL";
+      var tcr = (t >= 9.0 && t < 34.0) ? "PREEMPT" : "NORMAL";
+      var xr  = (t >= 12.0 && t < 34.0) ? "PREEMPT" : "NORMAL";
+      var gd  = (t >= 17.5 && t < 33.0) ? "PREEMPT" : "NORMAL";
+      var gateTarget = (t >= 14.0 && t < 33.0) ? 1.0 : 0.0; // 1 = down
+      var flashers = (t >= 12.0 && t < 33.5);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: false,
+        pairs: {APP: app, TCR: tcr, XR: xr, GD: gd},
+        trainX: trainX, gateTarget: gateTarget, flashers: flashers,
+        injectSw6At: null, forceNoAck: false, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  power_up: {
+    duration: 18.0,
+    steps: [
+      {t:0.0, label:"Cabinet Dead"},
+      {t:1.5, label:"+24L & PMTPWR Up"},
+      {t:2.5, label:"TD4 Picks K20"},
+      {t:4.5, label:"Signal Bus Up (K25)"},
+      {t:6.5, label:"TD4 Window Closes"},
+      {t:9.5, label:"TD2 T_HUP Picks K19/21"},
+      {t:12.0, label:"Health Sealed"}
+    ],
+    evalAt: function(t){
+      var pwr = t >= 1.5;
+      var bus = t >= 4.5;
+      return {
+        powerOn: pwr, sigBusOn: bus, bbsLow: false,
+        pairs: {APP:"NORMAL", TCR:"NORMAL", XR:"NORMAL", GD:"NORMAL"},
+        trainX: -0.4, gateTarget: 0.0, flashers: false,
+        injectSw6At: null, forceNoAck: false, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  fault_open: {
+    duration: 24.0,
+    steps: [
+      {t:0.0,  label:"Normal"},
+      {t:3.0,  label:"Cable Open (OFF/OFF)"},
+      {t:4.0,  label:"TD3 1s → K20 Latches"},
+      {t:10.0, label:"Cable Repaired"},
+      {t:14.0, label:"SW6 SUP RESET"},
+      {t:19.0, label:"TD2 5s → Health Up"}
+    ],
+    evalAt: function(t){
+      var xr = (t >= 3.0 && t < 10.0) ? "OFF_OFF" : "NORMAL";
+      var sw6 = (t >= 14.0 && t < 14.8);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: false,
+        pairs: {APP:"NORMAL", TCR:"NORMAL", XR: xr, GD:"NORMAL"},
+        trainX: -0.4, gateTarget: 0.0, flashers: false,
+        injectSw6At: sw6, forceNoAck: false, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  fault_short: {
+    duration: 24.0,
+    steps: [
+      {t:0.0,  label:"Normal"},
+      {t:3.0,  label:"Pair Short (ON/ON)"},
+      {t:4.0,  label:"TD3 1s → K20 Latches"},
+      {t:10.0, label:"Short Cleared"},
+      {t:14.0, label:"SW6 SUP RESET"},
+      {t:19.0, label:"TD2 5s → Health Up"}
+    ],
+    evalAt: function(t){
+      var tcr = (t >= 3.0 && t < 10.0) ? "ON_ON" : "NORMAL";
+      var sw6 = (t >= 14.0 && t < 14.8);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: false,
+        pairs: {APP:"NORMAL", TCR: tcr, XR:"NORMAL", GD:"NORMAL"},
+        trainX: -0.4, gateTarget: 0.0, flashers: false,
+        injectSw6At: sw6, forceNoAck: false, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  fault_no_ack: {
+    duration: 24.0,
+    steps: [
+      {t:0.0,  label:"Normal"},
+      {t:2.5,  label:"APP Sent (809 ON)"},
+      {t:3.5,  label:"TD1 Timing (No ACK)"},
+      {t:5.5,  label:"TD1 3s → K20 Trips!"},
+      {t:11.0, label:"Train Clears / 810 Fixed"},
+      {t:14.5, label:"SW6 SUP RESET"},
+      {t:19.5, label:"TD2 5s → Health Up"}
+    ],
+    evalAt: function(t){
+      var app = (t >= 2.5 && t < 11.0) ? "PREEMPT" : "NORMAL";
+      var noAck = (t < 11.0);
+      var sw6 = (t >= 14.5 && t < 15.2);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: false,
+        pairs: {APP: app, TCR:"NORMAL", XR:"NORMAL", GD:"NORMAL"},
+        trainX: t < 2.5 ? -0.35 : -0.15 + Math.min(1, (t - 2.5)/10)*0.4,
+        gateTarget: 0.0, flashers: false,
+        injectSw6At: sw6, forceNoAck: noAck, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  health_mid_train: {
+    duration: 36.0,
+    steps: [
+      {t:0.0,  label:"Normal"},
+      {t:2.5,  label:"Train Calls APP/TCR/XR"},
+      {t:9.0,  label:"BBS Low-Batt Dip (2s)"},
+      {t:11.0, label:"BBS Clears (Wait-Normal)"},
+      {t:14.0, label:"Gates Down / Crossing"},
+      {t:23.0, label:"Train Clears (Normal)"},
+      {t:28.0, label:"TD2 5s → Health Re-Pick"}
+    ],
+    evalAt: function(t){
+      var trainX = t < 2.5 ? -0.35 : (t > 24.5 ? 1.40 : -0.35 + ((t - 2.5) / 22.0) * 1.75);
+      var app = (t >= 2.5 && t < 23.0) ? "PREEMPT" : "NORMAL";
+      var tcr = (t >= 5.5 && t < 23.0) ? "PREEMPT" : "NORMAL";
+      var xr  = (t >= 7.5 && t < 23.0) ? "PREEMPT" : "NORMAL";
+      var gd  = (t >= 14.0 && t < 22.5) ? "PREEMPT" : "NORMAL";
+      var bbs = (t >= 9.0 && t < 11.0);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: bbs,
+        pairs: {APP: app, TCR: tcr, XR: xr, GD: gd},
+        trainX: trainX, gateTarget: (t >= 12.5 && t < 22.5) ? 1.0 : 0.0,
+        flashers: (t >= 7.5 && t < 23.0),
+        injectSw6At: null, forceNoAck: false, forceSoftFlash: false, forceWeldK19: false
+      };
+    }
+  },
+  welded_k19: {
+    duration: 24.0,
+    steps: [
+      {t:0.0,  label:"K19 Contact Welded"},
+      {t:3.0,  label:"SW5 Health Test Pressed"},
+      {t:4.5,  label:"K21 Drops (416-417 Open!)"},
+      {t:6.5,  label:"SW5 Released"},
+      {t:10.0, label:"EDM Open Blocks TD2!"}
+    ],
+    evalAt: function(t){
+      var sw5 = (t >= 3.0 && t < 6.5);
+      return {
+        powerOn: true, sigBusOn: true, bbsLow: false,
+        pairs: {APP:"NORMAL", TCR:"NORMAL", XR:"NORMAL", GD:"NORMAL"},
+        trainX: -0.4, gateTarget: 0.0, flashers: false,
+        injectSw6At: null, injectSw5At: sw5, forceNoAck: false, forceSoftFlash: false, forceWeldK19: true
+      };
+    }
+  }
+};
+
+/* =========================================================================
+   SIMULATION STATE & ENGINE
+   ========================================================================= */
+const sim = {
+  scenarioId: "normal_full",
+  t: 0,
+  playing: true,
+  speed: 1,
+  loop: true,
+  selectedComp: "K20",
+  activeTab: "tab-ladder",
+  settings: {
+    T_DB: 1.0,
+    T_ACK: 3.0,
+    T_HUP: 5.0,
+    T_PU: 5.0,
+    ackDelay: 0.4,
+    jp1In: false,
+    caltransOpt: false,
+    k26Fitted: true
+  },
+  overrides: {
+    APP: "AUTO", TCR: "AUTO", XR: "AUTO", GD: "AUTO",
+    open810: false, busDead: false, softFlash: false, bbsLow: false, weldK19: false, pullTimer: false,
+    f3Blown: false, f4Blown: false, f5Blown: false, f6Blown: false
+  },
+  manualSw: {SW1:false, SW2:false, SW3:false, SW4:false, SW5:false, SW6:false},
+  // Dynamic physics/relay state
+  relays: {},
+  pairTransfer: {
+    APP:{cur:"NORMAL", target:"NORMAL", timer:0},
+    TCR:{cur:"NORMAL", target:"NORMAL", timer:0},
+    XR: {cur:"NORMAL", target:"NORMAL", timer:0},
+    GD: {cur:"NORMAL", target:"NORMAL", timer:0}
+  },
+  timers: {
+    TD1:{elapsed:0, out:false, powered:false},
+    TD2:{elapsed:0, out:false, powered:false, c1Hold:0},
+    TD3:{elapsed:0, out:true, valHigh:true},
+    TD4:{elapsed:0, out:false, powered:false}
+  },
+  nets: {
+    pmtpwr:true, v24L:true, il801:true, val:true, sc:true, norm:true,
+    hc:true, hl:true, td1Arm:false, td2Path:false,
+    pmt4_809:false, pmt2_802:false, pmt1_803:false, gd_804:false,
+    appActive_821:false, panelOk_817:true, hlthStat_818:true,
+    hlthDry_416:true, pcnf_420:false, ack_810:false, ctrlHlth_814:true
+  },
+  ctrl: {
+    mode: "NORMAL_2PH",
+    phaseTimer: 0,
+    ewColor: "GREEN",
+    nsColor: "RED",
+    pedState: "WALK", // WALK, FDW, DW, DARK
+    fdwTimer: 0,
+    ackActive: false,
+    ackWaitTimer: 0,
+    tcgActive: false,
+    ntatSign: false,
+    dwellDone: false
+  },
+  visual: {
+    gateAngle: 0, // 0=up, 1=down
+    flashPhase: 0,
+    trainX: -0.35,
+    cars: [
+      {id:1, lane:"N", y:0.12, v:0.16, color:"#38bdf8"},
+      {id:2, lane:"N", y:0.46, v:0.12, color:"#f59e0b"}, // near track clearance
+      {id:3, lane:"S", y:0.86, v:-0.14, color:"#10b981"},
+      {id:4, lane:"E", x:0.18, v:0.18, color:"#a855f7"},
+      {id:5, lane:"W", x:0.82, v:-0.17, color:"#ec4899"}
+    ],
+    pedPos: 0.2
+  },
+  scopeHistory: [],
+  scopeAcc: 0,
+  logs: [],
+  lastLogSig: {}
+};
+
+function initRelays(healthyStart){
+  RELAY_DEFS.forEach(function(r){ sim.relays[r.id] = false; });
+  if(healthyStart){
+    sim.relays.K14 = true; sim.relays.K15 = true; sim.relays.K16 = true; sim.relays.K18 = true;
+    sim.relays.K20 = true; sim.relays.K22 = true; sim.relays.K24 = true; sim.relays.K25 = true;
+    sim.relays.K19 = true; sim.relays.K21 = true;
+    sim.timers.TD3.out = true; sim.timers.TD3.elapsed = 0;
+    sim.timers.TD4.out = true; sim.timers.TD4.elapsed = sim.settings.T_PU;
+    sim.timers.TD2.c1Hold = 0.08;
+  }
+}
+
+function addLog(cat, msg, detail){
+  var ts = "T+" + sim.t.toFixed(1) + "s";
+  sim.logs.unshift({ts:ts, cat:cat, msg:msg, detail:detail});
+  if(sim.logs.length > 160) sim.logs.length = 160;
+}
+
+function resetSimulation(keepTimeZero){
+  var scen = SCENARIOS[sim.scenarioId];
+  sim.t = keepTimeZero ? 0 : sim.t;
+  var startDead = (sim.scenarioId === "power_up");
+  initRelays(!startDead);
+  sim.pairTransfer = {
+    APP:{cur:"NORMAL", target:"NORMAL", timer:0},
+    TCR:{cur:"NORMAL", target:"NORMAL", timer:0},
+    XR: {cur:"NORMAL", target:"NORMAL", timer:0},
+    GD: {cur:"NORMAL", target:"NORMAL", timer:0}
+  };
+  sim.timers.TD1 = {elapsed:0, out:false, powered:false};
+  sim.timers.TD2 = {elapsed:0, out:false, powered:false, c1Hold: startDead ? 0 : 0.08};
+  sim.timers.TD3 = {elapsed:0, out:!startDead, valHigh:!startDead};
+  sim.timers.TD4 = {elapsed:0, out:!startDead, powered:!startDead};
+  sim.ctrl = {
+    mode: startDead ? "DARK" : "NORMAL_2PH",
+    phaseTimer: 0,
+    ewColor: startDead ? "DARK" : "GREEN",
+    nsColor: startDead ? "DARK" : "RED",
+    pedState: startDead ? "DARK" : "WALK",
+    fdwTimer: 0,
+    ackActive: false,
+    ackWaitTimer: 0,
+    tcgActive: false,
+    ntatSign: false,
+    dwellDone: false
+  };
+  sim.visual.gateAngle = 0;
+  sim.visual.trainX = -0.35;
+  sim.visual.cars = [
+    {id:1, lane:"N", y:0.10, v:0.16, color:"#38bdf8"},
+    {id:2, lane:"N", y:0.44, v:0.12, color:"#f59e0b"},
+    {id:3, lane:"S", y:0.86, v:-0.14, color:"#10b981"},
+    {id:4, lane:"E", x:0.18, v:0.18, color:"#a855f7"},
+    {id:5, lane:"W", x:0.82, v:-0.17, color:"#ec4899"}
+  ];
+  sim.scopeHistory = [];
+  sim.logs = [];
+  sim.lastLogSig = {};
+  addLog("SYS", "Scenario loaded: " + document.getElementById("scenarioSelect").selectedOptions[0].textContent, startDead ? "Cabinet unpowered at T+0.0s" : "Normal energized baseline");
+  stepPhysics(0.016, true);
+}
+
+/* =========================================================================
+   CORE ELECTROMECHANICAL SOLVER (171-1100-4XX)
+   ========================================================================= */
+function resolvePairCoils(pairName, state, swTest, pmtPwr){
+  if(!pmtPwr) return {pri:false, sec:false};
+  if(swTest) return {pri:true, sec:false}; // SW1-SW4 disconnect RR feed and feed PRI from local PMTPWR
+  if(state === "NORMAL") return {pri:false, sec:true};
+  if(state === "PREEMPT") return {pri:true, sec:false};
+  if(state === "OFF_OFF") return {pri:false, sec:false};
+  if(state === "ON_ON") return {pri:true, sec:true};
+  if(state === "TRANSFER") return {pri:false, sec:false}; // break-before-make ~40ms gap
+  return {pri:false, sec:true};
+}
+
+function stepPhysics(dt, silentLog){
+  var scen = SCENARIOS[sim.scenarioId];
+  var frame = scen.evalAt(sim.t);
+  var s = sim.settings;
+  var ov = sim.overrides;
+
+  var powerOn = frame.powerOn;
+  var pmtPwr = powerOn && !ov.f3Blown;
+  var v24L = powerOn && !ov.f4Blown;
+  var sigBus = powerOn && frame.sigBusOn && !ov.busDead && !ov.f5Blown;
+  var bbsLow = frame.bbsLow || ov.bbsLow;
+  var sw5Held = sim.manualSw.SW5 || !!frame.injectSw5At;
+  var sw6Held = sim.manualSw.SW6 || !!frame.injectSw6At;
+  var weldK19 = ov.weldK19 || !!frame.forceWeldK19;
+  var pullTimer = ov.pullTimer;
+
+  // Resolve target pair state (override or scenario) and apply ~40 ms break-before-make transfer
+  var pairNames = ["APP","TCR","XR","GD"];
+  var pairStates = {};
+  pairNames.forEach(function(p){
+    var target = (ov[p] !== "AUTO") ? ov[p] : frame.pairs[p];
+    var tr = sim.pairTransfer[p];
+    if(target !== tr.target){
+      // Only model break-before-make gap between valid NORMAL <-> PREEMPT transitions
+      if((tr.cur === "NORMAL" && target === "PREEMPT") || (tr.cur === "PREEMPT" && target === "NORMAL")){
+        tr.cur = "TRANSFER";
+        tr.timer = 0.045;
+      } else {
+        tr.cur = target;
+        tr.timer = 0;
+      }
+      tr.target = target;
+    } else if(tr.cur === "TRANSFER"){
+      tr.timer -= dt;
+      if(tr.timer <= 0){
+        tr.cur = tr.target;
+        tr.timer = 0;
+      }
+    }
+    pairStates[p] = tr.cur;
+  });
+
+  // 1. Input Relays K11-K18
+  var cAPP = resolvePairCoils("APP", pairStates.APP, sim.manualSw.SW4, pmtPwr);
+  var cTCR = resolvePairCoils("TCR", pairStates.TCR, sim.manualSw.SW1, pmtPwr);
+  var cXR  = resolvePairCoils("XR",  pairStates.XR,  sim.manualSw.SW2, pmtPwr);
+  var cGD  = resolvePairCoils("GD",  pairStates.GD,  sim.manualSw.SW3, pmtPwr);
+
+  sim.relays.K17 = cAPP.pri; sim.relays.K18 = cAPP.sec;
+  sim.relays.K11 = cTCR.pri; sim.relays.K14 = cTCR.sec;
+  sim.relays.K12 = cXR.pri;  sim.relays.K15 = cXR.sec;
+  sim.relays.K13 = cGD.pri;  sim.relays.K16 = cGD.sec;
+
+  // 2. IL & VALID Cells (exact contact equations §5)
+  function cellValid(pri, sec){
+    var branchA = pri && !sec; // PRI 33-34 (NO) + SEC 61-62 (NC)
+    var branchB = !pri && sec; // PRI 51-52 (NC) + SEC 23-24 (NO)
+    return branchA || branchB;
+  }
+  function cellIL(pri, sec){
+    var branchA = pri && !sec; // PRI 13-14 (NO) + SEC 41-42 (NC)
+    var branchB = !pri && sec; // PRI 41-42 (NC) + SEC 13-14 (NO)
+    return branchA || branchB;
+  }
+
+  var tcrOk = cellValid(sim.relays.K11, sim.relays.K14);
+  var xrOk  = cellValid(sim.relays.K12, sim.relays.K15);
+  var gdOk  = cellValid(sim.relays.K13, sim.relays.K16);
+  var appOk = cellValid(sim.relays.K17, sim.relays.K18);
+
+  var valChain = v24L && tcrOk && xrOk && gdOk && appOk;
+
+  // 3. NORMAL chain (K22) - TCR, XR, APP only (GD excluded per §3.5)
+  var normChain = v24L &&
+    (!sim.relays.K11 && sim.relays.K14) &&
+    (!sim.relays.K12 && sim.relays.K15) &&
+    (!sim.relays.K17 && sim.relays.K18);
+  sim.relays.K22 = normChain;
+
+  // 4. Signal-Bus Sense K25 (120 VAC) & Controller Health K24 (+24L -> 814)
+  sim.relays.K25 = sigBus;
+  var softFlashActive = ov.softFlash || !!frame.forceSoftFlash;
+  var rrFlash = (sim.ctrl.mode === "FAULT_FLASH");
+  var ctrlHlthOut = powerOn && !softFlashActive && (!rrFlash || s.caltransOpt);
+  sim.relays.K24 = v24L && ctrlHlthOut;
+
+  // 5. Outputs to Controller (809, 802, 803, 804)
+  var pmt4 = sim.relays.K17 && !sim.relays.K18; // 809
+  var pmt2 = sim.relays.K11 && !sim.relays.K14; // 802
+  var pmt1 = sim.relays.K12 && !sim.relays.K15; // 803
+  var gdOut = sim.relays.K13 && !sim.relays.K16; // 804
+
+  // 6. TD3 (OFF-delay signal-start, B1 = VAL)
+  if(!v24L || pullTimer){
+    sim.timers.TD3.out = false;
+    sim.timers.TD3.elapsed = 0;
+  } else {
+    if(valChain){
+      sim.timers.TD3.out = true;
+      sim.timers.TD3.elapsed = 0;
+    } else {
+      sim.timers.TD3.elapsed += dt;
+      if(sim.timers.TD3.elapsed >= s.T_DB){
+        sim.timers.TD3.out = false;
+      }
+    }
+  }
+  sim.timers.TD3.valHigh = valChain;
+
+  // 7. TD4 (ON-delay power-start on +24L, 15-16 NC -> K20 reset window)
+  if(!v24L){
+    sim.timers.TD4.powered = false;
+    sim.timers.TD4.elapsed = 0;
+    sim.timers.TD4.out = false;
+  } else {
+    sim.timers.TD4.powered = true;
+    sim.timers.TD4.elapsed = Math.min(s.T_PU, sim.timers.TD4.elapsed + dt);
+    sim.timers.TD4.out = (sim.timers.TD4.elapsed >= s.T_PU); // timed out => 15-16 opens
+  }
+  var td4ResetClosed = v24L && !sim.timers.TD4.out;
+
+  // 8. TD1 (T_ACK ON-delay)
+  var td1Arm = v24L && !sim.relays.K22 && !sim.relays.K23 && sim.relays.K24 && sim.relays.K25;
+  if(pullTimer || !v24L){
+    sim.timers.TD1.powered = false;
+    sim.timers.TD1.elapsed = 0;
+    sim.timers.TD1.out = true; // removed timer opens SC contact
+  } else if(td1Arm){
+    sim.timers.TD1.powered = true;
+    sim.timers.TD1.elapsed += dt;
+    if(sim.timers.TD1.elapsed >= s.T_ACK){
+      sim.timers.TD1.out = true; // timed out => 15-16 NC opens
+    }
+  } else {
+    sim.timers.TD1.powered = false;
+    sim.timers.TD1.elapsed = 0;
+    sim.timers.TD1.out = false;
+  }
+
+  // 9. SC chain & K20 Supervisor
+  var sc = v24L && sim.timers.TD3.out && !sim.timers.TD1.out;
+  var k20ResetPath = sim.relays.K20 || sw6Held || td4ResetClosed || s.jp1In;
+  sim.relays.K20 = sc && k20ResetPath;
+
+  // 10. 801 IL (opens IMMEDIATELY on pair fault or K20 drop)
+  var il801 = cellIL(sim.relays.K11, sim.relays.K14) &&
+              cellIL(sim.relays.K12, sim.relays.K15) &&
+              cellIL(sim.relays.K13, sim.relays.K16) &&
+              cellIL(sim.relays.K17, sim.relays.K18) &&
+              sim.relays.K20;
+
+  // 11. Traffic Signal Controller State Machine
+  stepController(dt, powerOn, il801, pmt4, pmt2, pmt1, gdOut, frame);
+
+  // 12. K23 (810 ACK) & K26 (811 TCG optional)
+  var ack810Out = sim.ctrl.ackActive && !ov.open810 && !frame.forceNoAck;
+  sim.relays.K23 = v24L && ack810Out;
+  sim.relays.K26 = powerOn && s.k26Fitted && sim.ctrl.tcgActive && !ov.f6Blown;
+
+  // 13. Health Chain (HC -> K19 + K21 & TD2 w/ CR15/C1 hold-up + EDM)
+  var hc = v24L && sim.relays.K25 && sim.relays.K24 && !bbsLow && sim.relays.K20 && sim.timers.TD3.out;
+  var gdNormal = !sim.relays.K13 && sim.relays.K16;
+  var k19EdmClosed = !sim.relays.K19 && !weldK19; // welded K19 keeps 41-42 EDM open!
+  var k21EdmClosed = !sim.relays.K21;
+
+  var td2Supply = hc && sim.relays.K22 && gdNormal && k19EdmClosed && k21EdmClosed;
+  if(!hc){
+    sim.timers.TD2.powered = false;
+    sim.timers.TD2.elapsed = 0;
+    sim.timers.TD2.out = false;
+    sim.timers.TD2.c1Hold = 0;
+  } else if(td2Supply){
+    sim.timers.TD2.powered = true;
+    sim.timers.TD2.c1Hold = 0.08; // C1 charged via CR15 (~80 ms hold-up)
+    sim.timers.TD2.elapsed += dt;
+    if(sim.timers.TD2.elapsed >= s.T_HUP){
+      sim.timers.TD2.out = true;
+    }
+  } else {
+    sim.timers.TD2.powered = false;
+    if(sim.timers.TD2.c1Hold > 0){
+      sim.timers.TD2.c1Hold = Math.max(0, sim.timers.TD2.c1Hold - dt);
+      // C1 keeps TD2 output held >= 50ms while K19/K21 seals close!
+    } else {
+      sim.timers.TD2.out = false;
+      sim.timers.TD2.elapsed = 0;
+    }
+  }
+
+  var sealClosed = (sim.relays.K19 || weldK19) && sim.relays.K21;
+  var hl = hc && !sw5Held && (sealClosed || sim.timers.TD2.out);
+  sim.relays.K19 = hl;
+  sim.relays.K21 = hl;
+
+  var k19OutClosed = sim.relays.K19 || weldK19;
+  var hlth416 = k19OutClosed && sim.relays.K21;
+
+  // Save nets
+  sim.nets = {
+    pmtpwr: pmtPwr, v24L: v24L, il801: il801, val: valChain, sc: sc, norm: normChain,
+    hc: hc, hl: hl, td1Arm: td1Arm, td2Path: td2Supply,
+    pmt4_809: pmt4, pmt2_802: pmt2, pmt1_803: pmt1, gd_804: gdOut,
+    appActive_821: v24L && !sim.relays.K22,
+    panelOk_817: sim.relays.K20,
+    hlthStat_818: hlth416,
+    hlthDry_416: hlth416,
+    pcnf_420: sim.relays.K23 && sim.relays.K26,
+    ack_810: ack810Out,
+    ctrlHlth_814: ctrlHlthOut,
+    sigBus_813: sigBus,
+    bbsClosed: !bbsLow,
+    sw5Held: sw5Held,
+    sw6Held: sw6Held,
+    weldK19: weldK19,
+    td4ResetClosed: td4ResetClosed
+  };
+
+  // Visual Crossing Motion (gate, flashers, train, cars, peds)
+  stepVisuals(dt, frame);
+
+  // Scope recording
+  sim.scopeAcc += dt;
+  if(sim.scopeAcc >= 0.08){
+    sim.scopeAcc = 0;
+    sim.scopeHistory.push({
+      t: sim.t,
+      APP: pmt4 ? 1 : 0,
+      TCR: pmt2 ? 1 : 0,
+      XR: pmt1 ? 1 : 0,
+      GD: gdOut ? 1 : 0,
+      IL801: il801 ? 1 : 0,
+      ACK: sim.relays.K23 ? 1 : 0,
+      SUP: sim.relays.K20 ? 1 : 0,
+      HLTH: hlth416 ? 1 : 0,
+      PCNF: sim.nets.pcnf_420 ? 1 : 0
+    });
+    if(sim.scopeHistory.length > 220) sim.scopeHistory.shift();
+  }
+
+  // Transition logging
+  if(!silentLog){
+    checkLog("IL801", il801, "801 IL Interlock CLOSED", "801 IL Interlock OPENED → Controller enters Interconnect Fault Plan", "Pair IL cell or K20 13-14");
+    checkLog("K20", sim.relays.K20, "K20 Supervisor OK (Sealed)", "K20 Supervisor TRIPPED / DROPPED", "SC chain / TD3 / TD1 / +24L");
+    checkLog("HLTH", hlth416, "416–417 Health CLOSED to Railroad", "416–417 Health OPENED (Fail-Safe)", "K19·K21 series contacts");
+    checkLog("PMT4", pmt4, "809 PMT4 (APP) Energized to LG", "809 PMT4 (APP) Released", "K17 23-24 · K18 51-52");
+    checkLog("PMT2", pmt2, "802 PMT2 (TCR) Energized to LG", "802 PMT2 (TCR) Released", "K11 23-24 · K14 51-52");
+    checkLog("PMT1", pmt1, "803 PMT1 (XR) Energized to LG", "803 PMT1 (XR) Released", "K12 23-24 · K15 51-52");
+    checkLog("GD", gdOut, "804 GD (Gate Down) Energized to LG", "804 GD Released", "K13 23-24 · K16 51-52");
+    checkLog("K23", sim.relays.K23, "K23 Controller ACK Received (810)", "K23 Controller ACK Cleared", "Controller PMT1/2/4 output");
+    checkLog("PCNF", sim.nets.pcnf_420, "420–421 PCNF Closed (Track-Clear Green Confirmed)", "420–421 PCNF Opened", "K23 · K26 series");
+  }
+}
+
+function checkLog(key, val, msgTrue, msgFalse, detail){
+  if(sim.lastLogSig[key] === undefined){
+    sim.lastLogSig[key] = val;
+    return;
+  }
+  if(sim.lastLogSig[key] !== val){
+    sim.lastLogSig[key] = val;
+    addLog(key, val ? msgTrue : msgFalse, detail);
+  }
+}
+
+/* =========================================================================
+   TRAFFIC SIGNAL CONTROLLER STATE MACHINE
+   ========================================================================= */
+function stepController(dt, powerOn, il801, pmt4, pmt2, pmt1, gdOut, frame){
+  var c = sim.ctrl;
+  if(!powerOn){
+    c.mode = "DARK"; c.ewColor = "DARK"; c.nsColor = "DARK"; c.pedState = "DARK";
+    c.ackActive = false; c.tcgActive = false; c.ntatSign = false; c.ackWaitTimer = 0;
+    return;
+  }
+  if(!frame.sigBusOn || sim.overrides.busDead){
+    c.mode = "MMU_FLASH"; c.ewColor = "FLASH_RED"; c.nsColor = "FLASH_RED"; c.pedState = "DARK";
+    c.ackActive = false; c.tcgActive = false; c.ntatSign = false;
+    return;
+  }
+  if(!il801){
+    c.mode = "FAULT_FLASH"; c.ewColor = "FLASH_RED"; c.nsColor = "FLASH_RED"; c.pedState = "DARK";
+    c.ackActive = false; c.tcgActive = false; c.ntatSign = false;
+    return;
+  }
+
+  var anyPreempt = pmt4 || pmt2 || pmt1;
+  if(anyPreempt){
+    c.ackWaitTimer += dt;
+    c.ackActive = (c.ackWaitTimer >= sim.settings.ackDelay);
+  } else {
+    c.ackWaitTimer = 0;
+    c.ackActive = false;
+  }
+
+  // Priority: PMT1 (XR) > PMT2 (TCR) > PMT4 (APP) > Normal
+  if(pmt1 || pmt2){
+    c.ntatSign = true;
+    c.pedState = "DW";
+    if(c.mode !== "CLR_YELLOW" && c.mode !== "CLR_ALLRED" && c.mode !== "TCG" && c.mode !== "TCG_YELLOW" && c.mode !== "DWELL"){
+      if(c.ewColor === "GREEN"){
+        c.mode = "CLR_YELLOW"; c.phaseTimer = 0;
+      } else {
+        c.mode = "TCG"; c.phaseTimer = 0;
+      }
+    }
+    c.phaseTimer += dt;
+    if(c.mode === "CLR_YELLOW"){
+      c.ewColor = "YELLOW"; c.nsColor = "RED"; c.tcgActive = false;
+      if(c.phaseTimer >= 1.5){ c.mode = "CLR_ALLRED"; c.phaseTimer = 0; }
+    } else if(c.mode === "CLR_ALLRED"){
+      c.ewColor = "RED"; c.nsColor = "RED"; c.tcgActive = false;
+      if(c.phaseTimer >= 0.8){ c.mode = "TCG"; c.phaseTimer = 0; }
+    } else if(c.mode === "TCG"){
+      c.ewColor = "RED"; c.nsColor = "GREEN"; c.tcgActive = true;
+      if(c.phaseTimer >= 4.0){ c.mode = "TCG_YELLOW"; c.phaseTimer = 0; }
+    } else if(c.mode === "TCG_YELLOW"){
+      c.ewColor = "RED"; c.nsColor = "YELLOW"; c.tcgActive = false;
+      if(c.phaseTimer >= 1.5){ c.mode = "DWELL"; c.phaseTimer = 0; }
+    } else if(c.mode === "DWELL"){
+      c.ewColor = "GREEN"; c.nsColor = "RED"; c.tcgActive = false;
+    }
+    return;
+  }
+
+  // If exiting Dwell / TCG back to Normal
+  if(c.mode === "DWELL" || c.mode === "TCG" || c.mode === "TCG_YELLOW" || c.mode === "CLR_YELLOW" || c.mode === "CLR_ALLRED"){
+    c.mode = "EXIT_DWELL"; c.phaseTimer = 0; c.tcgActive = false; c.ntatSign = false;
+  }
+  if(c.mode === "EXIT_DWELL"){
+    c.ewColor = "YELLOW"; c.nsColor = "RED"; c.pedState = "DW";
+    c.phaseTimer += dt;
+    if(c.phaseTimer >= 1.5){ c.mode = "NORMAL_2PH"; c.phaseTimer = 0; c.ewColor = "RED"; c.nsColor = "GREEN"; }
+    return;
+  }
+
+  // APP (PMT4) only: Truncate WALK -> FDW -> DW while vehicles continue normal 2-phase
+  if(pmt4){
+    if(c.mode !== "APP_FDW" && c.mode !== "APP_DW"){
+      c.mode = "APP_FDW"; c.fdwTimer = 3.8;
+    }
+    if(c.mode === "APP_FDW"){
+      c.pedState = "FDW";
+      c.fdwTimer = Math.max(0, c.fdwTimer - dt);
+      if(c.fdwTimer <= 0) c.mode = "APP_DW";
+    } else {
+      c.pedState = "DW";
+    }
+    c.ntatSign = false; c.tcgActive = false;
+    // Vehicles continue normal cycle during APP
+    runNormalVehicleCycle(dt);
+    return;
+  }
+
+  // Normal 2-Phase
+  c.mode = "NORMAL_2PH";
+  c.ntatSign = false; c.tcgActive = false;
+  runNormalVehicleCycle(dt);
+  c.pedState = (c.ewColor === "GREEN" || c.nsColor === "GREEN") ? "WALK" : "DW";
+}
+
+function runNormalVehicleCycle(dt){
+  var c = sim.ctrl;
+  c.phaseTimer += dt;
+  var cyc = c.phaseTimer % 12.0;
+  if(cyc < 5.0){ c.ewColor = "GREEN"; c.nsColor = "RED"; }
+  else if(cyc < 6.2){ c.ewColor = "YELLOW"; c.nsColor = "RED"; }
+  else if(cyc < 6.8){ c.ewColor = "RED"; c.nsColor = "RED"; }
+  else if(cyc < 10.6){ c.ewColor = "RED"; c.nsColor = "GREEN"; }
+  else if(cyc < 11.6){ c.ewColor = "RED"; c.nsColor = "YELLOW"; }
+  else { c.ewColor = "RED"; c.nsColor = "RED"; }
+}
+
+function stepVisuals(dt, frame){
+  var v = sim.visual;
+  v.trainX = frame.trainX;
+  var gRate = dt * 0.9;
+  if(v.gateAngle < frame.gateTarget) v.gateAngle = Math.min(frame.gateTarget, v.gateAngle + gRate);
+  else if(v.gateAngle > frame.gateTarget) v.gateAngle = Math.max(frame.gateTarget, v.gateAngle - gRate);
+  v.flashPhase += dt * 4.5;
+
+  var c = sim.ctrl;
+  var stopLineN = 0.24, trackStopN = 0.24, intStopN = 0.44;
+  v.cars.forEach(function(car){
+    if(car.lane === "N"){
+      // Moves downward (increasing y). Track is at y~0.33, intersection at y~0.64
+      var blockedByTrack = (v.gateAngle > 0.25 && car.y > 0.16 && car.y < 0.27);
+      var blockedBySignal = (c.nsColor !== "GREEN" && car.y > 0.42 && car.y < 0.50);
+      // During TCG, car #2 inside track zone (0.27..0.44) flushes rapidly across intersection!
+      var mult = (c.tcgActive && car.y >= 0.26 && car.y <= 0.55) ? 1.85 : 1.0;
+      if(!blockedByTrack && !blockedBySignal){
+        car.y += car.v * dt * mult;
+        if(car.y > 1.08) car.y = -0.08;
+      }
+    } else if(car.lane === "S"){
+      var blockedS = ((c.nsColor !== "GREEN" && car.y < 0.80 && car.y > 0.72) || (v.gateAngle > 0.25 && car.y < 0.44 && car.y > 0.36));
+      if(!blockedS){
+        car.y += car.v * dt;
+        if(car.y < -0.08) car.y = 1.08;
+      }
+    } else if(car.lane === "E"){
+      var blockedE = (c.ewColor !== "GREEN" && car.x > 0.28 && car.x < 0.36);
+      if(!blockedE){
+        car.x += car.v * dt;
+        if(car.x > 1.08) car.x = -0.08;
+      }
+    } else if(car.lane === "W"){
+      var blockedW = (c.ewColor !== "GREEN" && car.x < 0.72 && car.x > 0.64);
+      if(!blockedW){
+        car.x += car.v * dt;
+        if(car.x < -0.08) car.x = 1.08;
+      }
+    }
+  });
+  if(c.pedState === "WALK" || c.pedState === "FDW"){
+    v.pedPos = (v.pedPos + dt * (c.pedState === "FDW" ? 0.55 : 0.25)) % 1.0;
+  }
+}
+
+/* =========================================================================
+   CANVAS SCENE RENDERER (CROSSING + BUNGALOW + INTERSECTION)
+   ========================================================================= */
+function renderScene(){
+  var canvas = document.getElementById("sceneCanvas");
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var dark = getEffectiveTheme() === "dark";
+
+  // Palette
+  var bg = dark ? "#0f172a" : "#e8eef5";
+  var grass = dark ? "#13221d" : "#dcebd9";
+  var road = dark ? "#1e293b" : "#475569";
+  var roadLine = dark ? "#fbbf24" : "#facc15";
+  var laneDash = dark ? "#94a3b8" : "#cbd5e1";
+  var trackBed = dark ? "#1a1718" : "#d6cfc7";
+  var railCol = dark ? "#cbd5e1" : "#475569";
+  var tieCol = dark ? "#443832" : "#786558";
+  var txtCol = dark ? "#f1f5f9" : "#0f172a";
+  var mutedCol = dark ? "#94a3b8" : "#475569";
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, W, H);
+
+  // Grass quadrants
+  ctx.fillStyle = grass;
+  ctx.fillRect(0, 0, W, H);
+
+  // Geometry coordinates
+  var trackY = H * 0.30;
+  var trackH = 54;
+  var roadX = W * 0.50;
+  var roadW = 128;
+  var ewY = H * 0.67;
+  var ewH = 112;
+
+  // Detection Zone overlays along track
+  var zones = [
+    {x:0.00, w:0.20, lbl:"APP ZONE", on:sim.nets.pmt4_809, col:"#a855f7"},
+    {x:0.20, w:0.16, lbl:"TCR ADV", on:sim.nets.pmt2_802, col:"#f59e0b"},
+    {x:0.36, w:0.14, lbl:"XR / ISLAND", on:sim.nets.pmt1_803 || sim.nets.gd_804, col:"#ef4444"}
+  ];
+  zones.forEach(function(z){
+    var zx = z.x * W, zw = z.w * W;
+    ctx.fillStyle = z.on ? (z.col + "33") : (dark ? "rgba(148,163,184,0.08)" : "rgba(71,85,105,0.08)");
+    ctx.fillRect(zx, trackY - 46, zw - 3, 24);
+    ctx.strokeStyle = z.on ? z.col : (dark ? "#334155" : "#94a3b8");
+    ctx.lineWidth = z.on ? 2 : 1;
+    ctx.strokeRect(zx, trackY - 46, zw - 3, 24);
+    ctx.fillStyle = z.on ? z.col : mutedCol;
+    ctx.font = "700 11px " + getComputedStyle(document.body).fontFamily;
+    ctx.textAlign = "center";
+    ctx.fillText(z.lbl, zx + (zw - 3)/2, trackY - 30);
+  });
+
+  // Roads (N/S and E/W)
+  ctx.fillStyle = road;
+  ctx.fillRect(roadX - roadW/2, 0, roadW, H);
+  ctx.fillRect(0, ewY - ewH/2, W, ewH);
+
+  // Center double yellow lines
+  ctx.strokeStyle = roadLine;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(roadX - 2, 0); ctx.lineTo(roadX - 2, ewY - ewH/2);
+  ctx.moveTo(roadX + 2, 0); ctx.lineTo(roadX + 2, ewY - ewH/2);
+  ctx.moveTo(roadX - 2, ewY + ewH/2); ctx.lineTo(roadX - 2, H);
+  ctx.moveTo(roadX + 2, ewY + ewH/2); ctx.lineTo(roadX + 2, H);
+  ctx.moveTo(0, ewY - 2); ctx.lineTo(roadX - roadW/2, ewY - 2);
+  ctx.moveTo(0, ewY + 2); ctx.lineTo(roadX - roadW/2, ewY + 2);
+  ctx.moveTo(roadX + roadW/2, ewY - 2); ctx.lineTo(W, ewY - 2);
+  ctx.moveTo(roadX + roadW/2, ewY + 2); ctx.lineTo(W, ewY + 2);
+  ctx.stroke();
+
+  // Crosswalk stripes at intersection
+  ctx.fillStyle = dark ? "#e2e8f0" : "#ffffff";
+  for(var i = -4; i <= 4; i++){
+    ctx.fillRect(roadX + i*12 - 3, ewY - ewH/2 - 14, 6, 12);
+    ctx.fillRect(roadX + i*12 - 3, ewY + ewH/2 + 2, 6, 12);
+  }
+  for(var j = -3; j <= 3; j++){
+    ctx.fillRect(roadX - roadW/2 - 14, ewY + j*13 - 3, 12, 6);
+    ctx.fillRect(roadX + roadW/2 + 2, ewY + j*13 - 3, 12, 6);
+  }
+
+  // Track Clearance Zone highlight box on N/S road over track
+  if(sim.ctrl.tcgActive){
+    ctx.fillStyle = "rgba(16,185,129,0.22)";
+    ctx.fillRect(roadX - roadW/2 + 4, trackY - 12, roadW - 8, trackH + 40);
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 2;
+    ctx.setLineDash([6,4]);
+    ctx.strokeRect(roadX - roadW/2 + 4, trackY - 12, roadW - 8, trackH + 40);
+    ctx.setLineDash([]);
+  }
+
+  // Railroad Ballast & Ties
+  ctx.fillStyle = trackBed;
+  ctx.fillRect(0, trackY - trackH/2, W, trackH);
+  ctx.fillStyle = tieCol;
+  for(var tx = 8; tx < W; tx += 18){
+    ctx.fillRect(tx, trackY - trackH/2 + 5, 7, trackH - 10);
+  }
+  // Steel Rails
+  ctx.fillStyle = railCol;
+  ctx.fillRect(0, trackY - 14, W, 4);
+  ctx.fillRect(0, trackY + 10, W, 4);
+
+  // Railroad Bungalow (Top-Right)
+  var bx = W - 186, by = 18, bw = 170, bh = 86;
+  ctx.fillStyle = dark ? "#1e293b" : "#ffffff";
+  ctx.strokeStyle = sim.nets.hlthDry_416 ? "#10b981" : "#ef4444";
+  ctx.lineWidth = 2;
+  roundRect(ctx, bx, by, bw, bh, 10, true, true);
+  ctx.fillStyle = txtCol;
+  ctx.font = "800 12px " + getComputedStyle(document.body).fontFamily;
+  ctx.textAlign = "left";
+  ctx.fillText("RR BUNGALOW", bx + 10, by + 20);
+  ctx.font = "700 11px ui-monospace, monospace";
+  ctx.fillStyle = sim.nets.hlthDry_416 ? "#10b981" : "#ef4444";
+  ctx.fillText("TSH (416-417): " + (sim.nets.hlthDry_416 ? "ENERGIZED" : "DROPPED!"), bx + 10, by + 39);
+  ctx.fillStyle = sim.nets.pcnf_420 ? "#f59e0b" : mutedCol;
+  ctx.fillText("PCNF (420-421): " + (sim.nets.pcnf_420 ? "CLOSED" : "OPEN"), bx + 10, by + 56);
+  ctx.fillStyle = mutedCol;
+  ctx.fillText("4 Pairs: " + (sim.nets.pmt1_803?"XR ":sim.nets.pmt2_802?"TCR ":sim.nets.pmt4_809?"APP ":"NORMAL"), bx + 10, by + 73);
+
+  // Cars (before gates & train so train looks on top)
+  sim.visual.cars.forEach(function(car){
+    var cx, cy, cw, ch;
+    if(car.lane === "N"){ cx = roadX - 34; cy = car.y * H; cw = 20; ch = 32; }
+    else if(car.lane === "S"){ cx = roadX + 14; cy = car.y * H; cw = 20; ch = 32; }
+    else if(car.lane === "E"){ cx = car.x * W; cy = ewY + 14; cw = 32; ch = 20; }
+    else { cx = car.x * W; cy = ewY - 34; cw = 32; ch = 20; }
+    ctx.fillStyle = car.color;
+    roundRect(ctx, cx, cy, cw, ch, 5, true, false);
+    ctx.fillStyle = "rgba(255,255,255,0.45)";
+    ctx.fillRect(cx + 3, cy + 3, cw - 6, ch * 0.28);
+  });
+
+  // Crossing Gates (Top-left & Bottom-right of crossing)
+  drawGate(ctx, roadX - roadW/2 - 14, trackY - trackH/2 - 14, 1, sim.visual.gateAngle, sim.visual.flashPhase, SCENARIOS[sim.scenarioId].evalAt(sim.t).flashers, dark);
+  drawGate(ctx, roadX + roadW/2 + 14, trackY + trackH/2 + 14, -1, sim.visual.gateAngle, sim.visual.flashPhase, SCENARIOS[sim.scenarioId].evalAt(sim.t).flashers, dark);
+
+  // Animated Train
+  var trainHeadX = sim.visual.trainX * W;
+  if(trainHeadX > -280 && trainHeadX < W + 280){
+    // Headlight cone
+    var grad = ctx.createLinearGradient(trainHeadX, trackY, trainHeadX + 130, trackY);
+    grad.addColorStop(0, "rgba(253, 224, 71, 0.55)");
+    grad.addColorStop(1, "rgba(253, 224, 71, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(trainHeadX, trackY - 8);
+    ctx.lineTo(trainHeadX + 130, trackY - 32);
+    ctx.lineTo(trainHeadX + 130, trackY + 32);
+    ctx.lineTo(trainHeadX, trackY + 8);
+    ctx.closePath();
+    ctx.fill();
+
+    // 3 Railcars behind locomotive
+    for(var k = 3; k >= 1; k--){
+      var rx = trainHeadX - 96 - k * 84;
+      ctx.fillStyle = k % 2 === 0 ? "#475569" : "#64748b";
+      roundRect(ctx, rx, trackY - 19, 76, 38, 5, true, false);
+      ctx.fillStyle = "#94a3b8";
+      ctx.fillRect(rx + 6, trackY - 14, 64, 6);
+      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(rx + 76, trackY - 4, 8, 8); // coupler
+    }
+    // Locomotive
+    ctx.fillStyle = "#dc2626";
+    roundRect(ctx, trainHeadX - 88, trackY - 21, 88, 42, 7, true, false);
+    ctx.fillStyle = "#facc15";
+    ctx.fillRect(trainHeadX - 86, trackY - 5, 84, 10);
+    ctx.fillStyle = "#0f172a";
+    ctx.fillRect(trainHeadX - 24, trackY - 15, 14, 30); // cab window
+    ctx.fillStyle = "#fef08a";
+    ctx.beginPath(); ctx.arc(trainHeadX - 2, trackY, 5, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Signal Heads at Intersection
+  drawSignalHead(ctx, roadX - roadW/2 - 38, ewY - ewH/2 - 74, "N/S TRACK", sim.ctrl.nsColor, sim.visual.flashPhase, dark);
+  drawSignalHead(ctx, roadX + roadW/2 + 12, ewY + ewH/2 + 12, "E/W PARALLEL", sim.ctrl.ewColor, sim.visual.flashPhase, dark);
+
+  // Pedestrians + PED Signal Box
+  var pedX = roadX - roadW/2 + 18 + sim.visual.pedPos * (roadW - 36);
+  if(sim.ctrl.pedState === "WALK" || sim.ctrl.pedState === "FDW"){
+    ctx.fillStyle = "#38bdf8";
+    ctx.beginPath(); ctx.arc(pedX, ewY + ewH/2 + 8, 6, 0, Math.PI * 2); ctx.fill();
+  }
+  drawPedBox(ctx, 16, ewY + ewH/2 - 10, sim.ctrl.pedState, sim.ctrl.fdwTimer, dark);
+
+  // Blank-out Signs (821-822 APP ACTIVE & NO TURN ACROSS TRACKS)
+  drawBlankOut(ctx, 16, ewY - ewH/2 - 64, "821-822 APP ACTIVE", "PREEMPT SIGN ACTIVE", sim.nets.appActive_821, "#f59e0b", dark);
+  drawBlankOut(ctx, W - 210, ewY - ewH/2 - 64, "NO TURN ACROSS TRACKS", "PROHIBITED", sim.ctrl.ntatSign, "#ef4444", dark);
+}
+
+function roundRect(ctx, x, y, w, h, r, fill, stroke){
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.arcTo(x+w, y, x+w, y+h, r);
+  ctx.arcTo(x+w, y+h, x, y+h, r);
+  ctx.arcTo(x, y+h, x, y, r);
+  ctx.arcTo(x, y, x+w, y, r);
+  ctx.closePath();
+  if(fill) ctx.fill();
+  if(stroke) ctx.stroke();
+}
+
+function drawGate(ctx, x, y, dir, angleNorm, flashPhase, flashersOn, dark){
+  // Crossbuck mast
+  ctx.fillStyle = dark ? "#475569" : "#334155";
+  ctx.beginPath(); ctx.arc(x, y, 8, 0, Math.PI * 2); ctx.fill();
+  // Flashing Red Lights on mast
+  var blinkA = flashersOn && (Math.sin(flashPhase) > 0);
+  var blinkB = flashersOn && (Math.sin(flashPhase) <= 0);
+  ctx.fillStyle = blinkA ? "#ef4444" : "#450a0a";
+  ctx.beginPath(); ctx.arc(x - 10, y - 14, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = blinkB ? "#ef4444" : "#450a0a";
+  ctx.beginPath(); ctx.arc(x + 10, y - 14, 5.5, 0, Math.PI * 2); ctx.fill();
+  if(flashersOn){
+    ctx.strokeStyle = "rgba(239,68,68,0.45)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(x, y - 14, 15 + (flashPhase % 2)*4, 0, Math.PI * 2); ctx.stroke();
+  }
+  // Gate arm rotates from raised (-72 deg) to horizontal (0 deg) across road
+  ctx.save();
+  ctx.translate(x, y);
+  var ang = (1 - angleNorm) * (dir > 0 ? -1.25 : -1.25);
+  ctx.rotate(dir > 0 ? ang : Math.PI - ang);
+  for(var s = 0; s < 6; s++){
+    ctx.fillStyle = s % 2 === 0 ? "#ef4444" : "#ffffff";
+    ctx.fillRect(s * 14, -3.5, 14, 7);
+  }
+  if(flashersOn){
+    ctx.fillStyle = "#ef4444";
+    ctx.beginPath(); ctx.arc(28, -6, 3.5, 0, Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(68, -6, 3.5, 0, Math.PI*2); ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawSignalHead(ctx, x, y, label, color, flashPhase, dark){
+  ctx.fillStyle = dark ? "#0b1120" : "#1e293b";
+  ctx.strokeStyle = dark ? "#475569" : "#0f172a";
+  ctx.lineWidth = 1.5;
+  roundRect(ctx, x, y, 92, 54, 8, true, true);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "800 10.5px ui-monospace, monospace";
+  ctx.textAlign = "center";
+  ctx.fillText(label, x + 46, y + 14);
+
+  var flashOn = (Math.sin(flashPhase * 1.4) > 0);
+  var rOn = (color === "RED") || (color === "FLASH_RED" && flashOn);
+  var yOn = (color === "YELLOW");
+  var gOn = (color === "GREEN");
+
+  drawLens(ctx, x + 20, y + 34, "#ef4444", rOn);
+  drawLens(ctx, x + 46, y + 34, "#facc15", yOn);
+  drawLens(ctx, x + 72, y + 34, "#10b981", gOn);
+}
+
+function drawLens(ctx, x, y, col, on){
+  ctx.fillStyle = on ? col : "#334155";
+  ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2); ctx.fill();
+  if(on){
+    ctx.strokeStyle = col;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI * 2); ctx.stroke();
+  }
+}
+
+function drawPedBox(ctx, x, y, state, fdwTimer, dark){
+  ctx.fillStyle = dark ? "#111827" : "#ffffff";
+  ctx.strokeStyle = state === "WALK" ? "#10b981" : (state === "FDW" ? "#f59e0b" : (state === "DW" ? "#ef4444" : "#64748b"));
+  ctx.lineWidth = 2;
+  roundRect(ctx, x, y, 178, 52, 9, true, true);
+  ctx.fillStyle = dark ? "#94a3b8" : "#475569";
+  ctx.font = "700 10.5px ui-monospace, monospace";
+  ctx.textAlign = "left";
+  ctx.fillText("PEDESTRIAN HEAD (PMT4)", x + 10, y + 17);
+  ctx.font = "800 13px ui-monospace, monospace";
+  var txt = state === "WALK" ? "WALK (NORMAL)" : (state === "FDW" ? "FLASH DW " + Math.ceil(fdwTimer) + "s" : (state === "DW" ? "DON'T WALK (INHIB)" : "DARK (FAULT/OFF)"));
+  ctx.fillStyle = state === "WALK" ? "#10b981" : (state === "FDW" ? "#f59e0b" : (state === "DW" ? "#ef4444" : "#94a3b8"));
+  ctx.fillText(txt, x + 10, y + 38);
+}
+
+function drawBlankOut(ctx, x, y, title, sub, active, col, dark){
+  ctx.fillStyle = active ? (dark ? "#1c1917" : "#111827") : (dark ? "#0f172a" : "#e2e8f0");
+  ctx.strokeStyle = active ? col : (dark ? "#334155" : "#94a3b8");
+  ctx.lineWidth = active ? 2 : 1;
+  roundRect(ctx, x, y, 194, 46, 8, true, true);
+  ctx.textAlign = "left";
+  ctx.font = "800 11px ui-monospace, monospace";
+  ctx.fillStyle = active ? col : (dark ? "#64748b" : "#64748b");
+  ctx.fillText(title, x + 10, y + 18);
+  ctx.font = "700 11px ui-monospace, monospace";
+  ctx.fillText(active ? ("● LIT: " + sub) : "○ BLANK (OFF)", x + 10, y + 35);
+}
+
+/* =========================================================================
+   UI BUILD & LIVE UPDATES
+   ========================================================================= */
+function buildStaticDOM(){
+  // Relays
+  var rg = document.getElementById("relayGrid");
+  rg.innerHTML = RELAY_DEFS.map(function(r){
+    return '<button class="relay-unit" data-comp="'+r.id+'" type="button">' +
+      '<div class="r-top"><span>'+r.id+'</span><span class="r-dot"></span></div>' +
+      '<div class="r-fn">'+r.fn+'</div>' +
+      '<div class="r-state" id="rst-'+r.id+'">DE-ENERG</div>' +
+      '</button>';
+  }).join("");
+
+  // Timers
+  var tg = document.getElementById("timerGrid");
+  tg.innerHTML = TIMER_DEFS.map(function(t){
+    return '<button class="timer-unit" data-comp="'+t.id+'" type="button">' +
+      '<div class="r-top"><span>'+t.id+'</span><span id="tst-'+t.id+'" style="font-size:11px">IDLE</span></div>' +
+      '<div class="r-fn">'+t.name+'</div>' +
+      '<div class="t-bar-bg"><div class="t-bar-fill" id="tbar-'+t.id+'"></div></div>' +
+      '</button>';
+  }).join("");
+
+  // LEDs
+  var lg = document.getElementById("ledGrid");
+  lg.innerHTML = LED_DEFS.map(function(l){
+    return '<div class="led-cell" title="'+l.id+' '+l.lbl+'">' +
+      '<span class="led-bulb" id="led-'+l.id+'"></span>' +
+      '<span class="led-lbl">'+l.id+' '+l.lbl+'</span>' +
+      '</div>';
+  }).join("");
+
+  // Switches & Fuses
+  var swHtml = [
+    {id:"SW1", lbl:"SW1 TCR TEST"},
+    {id:"SW2", lbl:"SW2 XR TEST"},
+    {id:"SW3", lbl:"SW3 GD TEST"},
+    {id:"SW4", lbl:"SW4 APP TEST"},
+    {id:"SW5", lbl:"SW5 HLTH TEST", cls:"sw-guard"},
+    {id:"SW6", lbl:"SW6 SUP RESET", cls:"sw-reset"}
+  ].map(function(sw){
+    return '<button class="sw-btn '+(sw.cls||"")+'" id="btn-'+sw.id+'" data-sw="'+sw.id+'" type="button">'+sw.lbl+'</button>';
+  }).join("");
+  swHtml += '<button class="sw-btn" id="btnJP1" type="button">JP1: OUT (Latch)</button>';
+  ["F3:3A","F4:1A","F5:.5A","F6:.25A"].forEach(function(f){
+    var fid = f.split(":")[0];
+    swHtml += '<button class="fuse-chip" id="btn-'+fid+'" data-fuse="'+fid+'" type="button" title="Click to toggle fuse">'+f+' OK</button>';
+  });
+  document.getElementById("switchStrip").innerHTML = swHtml;
+
+  // Bind component clicks
+  document.querySelectorAll("[data-comp]").forEach(function(el){
+    el.onclick = function(){
+      sim.selectedComp = el.getAttribute("data-comp");
+      renderInspector();
+      highlightSelected();
+    };
+  });
+
+  // Bind switches
+  document.querySelectorAll("[data-sw]").forEach(function(el){
+    var sid = el.getAttribute("data-sw");
+    el.onmousedown = function(){
+      if(!document.getElementById("latchTestToggle").checked || sid === "SW6"){
+        sim.manualSw[sid] = true;
+        addLog("SW", sid + " Pressed", "Front-panel test/reset button active");
+      }
+    };
+    el.onmouseup = el.onmouseleave = function(){
+      if(!document.getElementById("latchTestToggle").checked || sid === "SW6"){
+        sim.manualSw[sid] = false;
+      }
+    };
+    el.onclick = function(){
+      if(document.getElementById("latchTestToggle").checked && sid !== "SW6"){
+        sim.manualSw[sid] = !sim.manualSw[sid];
+        addLog("SW", sid + (sim.manualSw[sid] ? " Locked ON" : " Released"), "Manual front-panel test");
+      }
+    };
+  });
+
+  document.getElementById("btnJP1").onclick = function(){
+    sim.settings.jp1In = !sim.settings.jp1In;
+    document.getElementById("chkJP1").checked = sim.settings.jp1In;
+    addLog("CFG", "JP1 set to " + (sim.settings.jp1In ? "IN (-506 non-latching)" : "OUT (Full latching)"), "Manual jumper change");
+  };
+
+  document.querySelectorAll("[data-fuse]").forEach(function(el){
+    el.onclick = function(){
+      var fid = el.getAttribute("data-fuse").toLowerCase() + "Blown";
+      sim.overrides[fid] = !sim.overrides[fid];
+      addLog("FUSE", el.getAttribute("data-fuse") + (sim.overrides[fid] ? " OPEN / PULLED" : " RESTORED"), "Manual fuse toggle");
+    };
+  });
+
+  buildTerminalTables();
+  buildStepper();
+  highlightSelected();
+}
+
+function highlightSelected(){
+  document.querySelectorAll("[data-comp]").forEach(function(el){
+    el.classList.toggle("selected", el.getAttribute("data-comp") === sim.selectedComp);
+  });
+}
+
+function buildStepper(){
+  var steps = SCENARIOS[sim.scenarioId].steps;
+  var cont = document.getElementById("phaseStepper");
+  cont.innerHTML = steps.map(function(st, idx){
+    return '<button class="step-chip" data-stept="'+st.t+'" type="button">' +
+      '<span class="step-num">'+(idx+1)+'</span><span>'+st.label+'</span></button>';
+  }).join("");
+  cont.querySelectorAll(".step-chip").forEach(function(btn){
+    btn.onclick = function(){
+      jumpToTime(parseFloat(btn.getAttribute("data-stept")));
+    };
+  });
+}
+
+function jumpToTime(targetT){
+  // Re-simulate cleanly from T=0 so latches & timers match exact causal state!
+  var wasPlaying = sim.playing;
+  resetSimulation(true);
+  var dt = 0.05;
+  while(sim.t < targetT - 0.001){
+    var step = Math.min(dt, targetT - sim.t);
+    sim.t += step;
+    stepPhysics(step, true);
+  }
+  sim.playing = wasPlaying;
+  addLog("NAV", "Jumped to T+" + sim.t.toFixed(1) + "s", "Deterministic replay from T+0");
+  renderAll();
+}
+
+function renderPanel(){
+  var n = sim.nets;
+  // Relays
+  RELAY_DEFS.forEach(function(r){
+    var card = document.querySelector('[data-comp="'+r.id+'"]');
+    var on = !!sim.relays[r.id];
+    var welded = (r.id === "K19" && n.weldK19);
+    card.classList.remove("energized","energized-warn","faulted");
+    if(welded && !on){
+      card.classList.add("faulted");
+      document.getElementById("rst-"+r.id).textContent = "WELDED!";
+    } else if(on){
+      card.classList.add((r.id==="K11"||r.id==="K12"||r.id==="K13"||r.id==="K17") ? "energized-warn" : "energized");
+      document.getElementById("rst-"+r.id).textContent = "PICKED";
+    } else {
+      if(r.id === "K20" || r.id === "K19" || r.id === "K21") card.classList.add("faulted");
+      document.getElementById("rst-"+r.id).textContent = (r.id==="K20"||r.id==="K19"||r.id==="K21") ? "DROPPED" : "OFF";
+    }
+  });
+
+  // Timers
+  var s = sim.settings;
+  updateTimerCard("TD1", sim.timers.TD1.powered, sim.timers.TD1.elapsed, s.T_ACK, sim.timers.TD1.out, true);
+  updateTimerCard("TD2", sim.timers.TD2.powered || sim.timers.TD2.c1Hold > 0, sim.timers.TD2.elapsed, s.T_HUP, sim.timers.TD2.out, false);
+  updateTimerCard("TD3", !sim.timers.TD3.valHigh && sim.timers.TD3.out, sim.timers.TD3.elapsed, s.T_DB, !sim.timers.TD3.out, true);
+  updateTimerCard("TD4", sim.timers.TD4.powered && !sim.timers.TD4.out, sim.timers.TD4.elapsed, s.T_PU, sim.timers.TD4.out, false);
+
+  document.getElementById("c1StatusLabel").textContent =
+    sim.timers.TD2.c1Hold > 0.01 ? "C1 Hold-Up: ACTIVE (≥50ms)" : (n.hc ? "C1 Hold-Up: Standby" : "C1 Hold-Up: Discharged");
+
+  // LEDs DS1-DS19
+  var ledMap = {
+    DS1: sim.relays.K11 ? "on-yel" : (!sim.relays.K11 && sim.nets.pmtpwr ? "dim-yel" : ""), // A-08 sneak path note!
+    DS2: sim.relays.K11 ? "on-yel" : (!sim.relays.K11 && sim.nets.pmtpwr ? "dim-yel" : ""),
+    DS3: sim.relays.K14 ? "on-yel" : "",
+    DS4: sim.relays.K14 ? "on-yel" : "",
+    DS5: sim.relays.K12 ? "on-yel" : "",
+    DS6: sim.relays.K15 ? "on-yel" : "",
+    DS7: sim.relays.K13 ? "on-yel" : "",
+    DS8: sim.relays.K16 ? "on-yel" : "",
+    DS9: sim.relays.K17 ? "on-yel" : "",
+    DS10: sim.relays.K18 ? "on-yel" : "",
+    DS11: sim.relays.K23 ? "on-amb" : "",
+    DS12: sim.relays.K26 ? "on-amb" : "",
+    DS13: sim.relays.K25 ? "on-grn" : "",
+    DS14: n.hlthDry_416 ? "on-grn" : "",
+    DS15: sim.relays.K20 ? "on-grn" : "",
+    DS16: (n.v24L && !sim.relays.K20) ? "on-red" : "",
+    DS17: n.pmtpwr ? "on-grn" : "",
+    DS18: n.v24L ? "on-grn" : "",
+    DS19: sim.relays.K24 ? "on-grn" : ""
+  };
+  LED_DEFS.forEach(function(l){
+    var el = document.getElementById("led-"+l.id);
+    el.className = "led-bulb " + (ledMap[l.id] || "");
+  });
+
+  // Switches & Fuses
+  ["SW1","SW2","SW3","SW4","SW5","SW6"].forEach(function(sw){
+    var btn = document.getElementById("btn-"+sw);
+    var active = sim.manualSw[sw] || (sw==="SW5" && n.sw5Held) || (sw==="SW6" && n.sw6Held);
+    btn.classList.toggle("pressed", active);
+  });
+  var jp1Btn = document.getElementById("btnJP1");
+  jp1Btn.textContent = s.jp1In ? "JP1: IN (-506 Mode)" : "JP1: OUT (Latching)";
+  jp1Btn.classList.toggle("pressed", s.jp1In);
+
+  document.getElementById("modeBadge").textContent = s.jp1In ? "-506 MODE (JP1 IN)" : "FULL MODE (JP1 OUT)";
+  document.getElementById("modeBadge").className = "badge " + (s.jp1In ? "badge-warn" : "badge-info");
+
+  [["F3","3A"],["F4","1A"],["F5",".5A"],["F6",".25A"]].forEach(function(f){
+    var blown = sim.overrides[f[0].toLowerCase()+"Blown"];
+    var el = document.getElementById("btn-"+f[0]);
+    el.classList.toggle("blown", blown);
+    el.textContent = f[0] + ":" + f[1] + (blown ? " OPEN" : " OK");
+  });
+
+  document.getElementById("panelRailStatus").textContent =
+    "PMTPWR " + (n.pmtpwr?"24V":"0V") + " • +24L " + (n.v24L?"24V":"0V") + " • SIG BUS " + (n.sigBus_813?"120V":"0V");
+}
+
+function updateTimerCard(id, active, elapsed, target, outState, isFaultTrip){
+  var el = document.querySelector('[data-comp="'+id+'"]');
+  var st = document.getElementById("tst-"+id);
+  var bar = document.getElementById("tbar-"+id);
+  el.classList.remove("timing","done","tripped");
+  var pct = Math.min(100, Math.round((elapsed / Math.max(0.1, target)) * 100));
+  if(sim.overrides.pullTimer && (id === "TD1" || id === "TD3")){
+    el.classList.add("tripped"); st.textContent = "PULLED!"; bar.style.width = "100%"; return;
+  }
+  if(id === "TD3"){
+    if(!sim.timers.TD3.valHigh && sim.timers.TD3.out){
+      el.classList.add("timing"); st.textContent = elapsed.toFixed(1)+"/"+target.toFixed(1)+"s"; bar.style.width = pct+"%";
+    } else if(!sim.timers.TD3.out){
+      el.classList.add("tripped"); st.textContent = "OPEN"; bar.style.width = "100%";
+    } else {
+      el.classList.add("done"); st.textContent = "VAL OK"; bar.style.width = "0%";
+    }
+    return;
+  }
+  if(active){
+    el.classList.add("timing"); st.textContent = elapsed.toFixed(1)+"/"+target.toFixed(1)+"s"; bar.style.width = pct+"%";
+  } else if(outState){
+    el.classList.add(isFaultTrip ? "tripped" : "done");
+    st.textContent = isFaultTrip ? "TIMED OUT" : "TIMED"; bar.style.width = "100%";
+  } else {
+    st.textContent = "IDLE"; bar.style.width = "0%";
+  }
+}
+
+function renderInspector(){
+  var box = document.getElementById("inspectorBox");
+  var r = RELAY_DEFS.find(function(x){ return x.id === sim.selectedComp; });
+  if(r){
+    var on = !!sim.relays[r.id];
+    var contactsHtml = r.contacts.map(function(c){
+      var isNO = c[1] === "NO";
+      var closed = isNO ? (on || (r.id==="K19" && c[0]==="13-14" && sim.nets.weldK19)) : (!on && !(r.id==="K19" && c[0]==="41-42" && sim.nets.weldK19));
+      return '<div class="contact-chip '+(closed?"closed":"")+'">'+c[0]+' '+c[1]+'<br>'+c[2]+' ('+(closed?"CLOSED":"OPEN")+')</div>';
+    }).join("");
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<strong>'+r.id+' — '+r.fn+' ('+(on?"ENERGIZED":"DE-ENERGIZED")+')</strong>' +
+        '<span class="card-meta">Coil: '+r.coil+'</span>' +
+      '</div>' +
+      '<div class="contact-grid">'+contactsHtml+'</div>';
+    return;
+  }
+  var t = TIMER_DEFS.find(function(x){ return x.id === sim.selectedComp; });
+  if(t){
+    var td = sim.timers[t.id];
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
+        '<strong>'+t.id+' — '+t.name+'</strong>' +
+        '<span class="card-meta">'+t.mode+' • '+t.contacts+'</span>' +
+      '</div>' +
+      '<div style="font-size:12.5px;color:var(--muted)">'+t.desc+' (Setting: '+sim.settings[t.settingKey].toFixed(1)+' s, Elapsed: '+td.elapsed.toFixed(2)+' s)</div>';
+  }
+}
+
+function renderCabinetHud(){
+  var n = sim.nets;
+  var pins = [
+    {k:"801 IL", v:n.il801?"CLOSED (LG)":"OPEN (FLT)", cls:n.il801?"on-ok":"on-err"},
+    {k:"809 PMT4", v:n.pmt4_809?"ACTIVE (LG)":"OPEN", cls:n.pmt4_809?"on-info":""},
+    {k:"802 PMT2", v:n.pmt2_802?"ACTIVE (LG)":"OPEN", cls:n.pmt2_802?"on-warn":""},
+    {k:"803 PMT1", v:n.pmt1_803?"ACTIVE (LG)":"OPEN", cls:n.pmt1_803?"on-err":""},
+    {k:"804 GD", v:n.gd_804?"DOWN (LG)":"OPEN", cls:n.gd_804?"on-warn":""},
+    {k:"810 ACK", v:sim.relays.K23?"ACK ON":"OFF", cls:sim.relays.K23?"on-ok":(n.td1Arm?"on-warn":"")},
+    {k:"817 OK", v:n.panelOk_817?"CLOSED":"OPEN", cls:n.panelOk_817?"on-ok":"on-err"},
+    {k:"818 HLTH", v:n.hlthStat_818?"CLOSED":"OPEN", cls:n.hlthStat_818?"on-ok":"on-err"}
+  ];
+  document.getElementById("cabinetHud").innerHTML = pins.map(function(p){
+    return '<div class="pin-pill '+p.cls+'"><span class="pk">'+p.k+'</span><span class="pv">'+p.v+'</span></div>';
+  }).join("");
+}
+
+function renderStatusAndNarrator(){
+  var scen = SCENARIOS[sim.scenarioId];
+  var n = sim.nets, c = sim.ctrl;
+  document.getElementById("simTimeBadge").textContent = "T+" + sim.t.toFixed(1) + "s";
+  document.getElementById("scenDurLabel").textContent = sim.t.toFixed(1) + "s / " + scen.duration.toFixed(1) + "s";
+  var scr = document.getElementById("scrubber");
+  scr.max = scen.duration;
+  scr.value = sim.t;
+
+  // Badges
+  var sigB = document.getElementById("sigPhaseBadge");
+  var sigLabels = {
+    DARK:["CABINET OFF","badge-muted"],
+    MMU_FLASH:["MMU/CMU FLASH","badge-err"],
+    FAULT_FLASH:["801 FAULT ALL-RED FLASH","badge-err"],
+    NORMAL_2PH:["SIGNAL: NORMAL 2-PHASE","badge-ok"],
+    APP_FDW:["PREEMPT 4: PED CLEAR (FDW)","badge-info"],
+    APP_DW:["PREEMPT 4: PED INHIBITED","badge-info"],
+    CLR_YELLOW:["PREEMPT: TERMINATING E/W","badge-warn"],
+    CLR_ALLRED:["PREEMPT: ALL-RED CLEAR","badge-warn"],
+    TCG:["PREEMPT 1: TRACK CLEAR GREEN","badge-warn"],
+    TCG_YELLOW:["TRACK CLEAR YELLOW","badge-warn"],
+    DWELL:["PREEMPT DWELL (E/W SERVED)","badge-info"],
+    EXIT_DWELL:["EXITING PREEMPT DWELL","badge-ok"]
+  };
+  var sl = sigLabels[c.mode] || ["SIGNAL: NORMAL","badge-ok"];
+  sigB.textContent = sl[0];
+  sigB.className = "badge " + sl[1];
+
+  var supB = document.getElementById("supStatusBadge");
+  if(!n.v24L){ supB.textContent = "SUP K20: NO +24L"; supB.className = "badge badge-muted"; }
+  else if(sim.relays.K20){ supB.textContent = n.td1Arm ? "SUP K20: ACK TIMING" : "SUP K20: OK (SEALED)"; supB.className = "badge " + (n.td1Arm?"badge-warn":"badge-ok"); }
+  else { supB.textContent = "SUP K20: TRIPPED (DS16)"; supB.className = "badge badge-err"; }
+
+  var hlB = document.getElementById("hlthStatusBadge");
+  hlB.textContent = n.hlthDry_416 ? "416-417 HLTH: CLOSED" : "416-417 HLTH: OPEN";
+  hlB.className = "badge " + (n.hlthDry_416 ? "badge-ok" : "badge-err");
+
+  document.getElementById("crossingMeta").textContent =
+    (sim.visual.trainX > -0.25 && sim.visual.trainX < 1.15 ? "TRAIN IN APPROACH/CROSSING" : "CROSSING CLEAR") +
+    " • GATES " + Math.round((1 - sim.visual.gateAngle)*90) + "°" +
+    " • " + sl[0];
+
+  // Stepper highlight
+  var chips = document.querySelectorAll("#phaseStepper .step-chip");
+  var activeIdx = 0;
+  scen.steps.forEach(function(st, i){ if(sim.t >= st.t - 0.05) activeIdx = i; });
+  chips.forEach(function(ch, i){
+    ch.classList.toggle("active", i === activeIdx);
+    ch.classList.toggle("done", i < activeIdx);
+  });
+
+  // Plain-English Narrator
+  var nBox = document.getElementById("narratorBox");
+  var nTxt = document.getElementById("narratorText");
+  var nSub = document.getElementById("narratorSub");
+  nBox.className = "narrator";
+  if(!n.v24L){
+    nBox.classList.add("state-warn");
+    nTxt.textContent = "Cabinet unpowered (+24L off). All relays are de-energized: 801 IL is open, 416–417 Health is open to the railroad, and signals are dark.";
+    nSub.textContent = "Power-up will start TD4 (5.0s) auto-reset window";
+  } else if(!n.il801){
+    nBox.classList.add("state-err");
+    if(!sim.relays.K20){
+      nTxt.textContent = "SUPERVISOR TRIPPED (K20 dropped): 801 IL opened, 817 PANEL OK opened, 416–417 Health dropped, and DS16 SUP FAULT is lit RED. Controller runs All-Red Fault Flash.";
+      nSub.textContent = sim.settings.jp1In ? "-506 mode (JP1 IN): auto-recovers once fault clears" : "Full mode (JP1 OUT): latched until SC is OK and SW6 SUP RESET is pressed";
+    } else {
+      nTxt.textContent = "PAIR FAULT DETECTED (OFF/OFF or ON/ON): 801 IL opened immediately so the controller aborts to Interconnect Fault Plan, while TD3 (T_DB = "+sim.settings.T_DB.toFixed(1)+"s) debounces before latching K20.";
+      nSub.textContent = "TD3 elapsed: " + sim.timers.TD3.elapsed.toFixed(2) + "s / " + sim.settings.T_DB.toFixed(1) + "s";
+    }
+  } else if(!n.hlthDry_416){
+    nBox.classList.add("state-err");
+    if(n.weldK19){
+      nTxt.textContent = "WELDED HEALTH RELAY (K19): Series contact K21 still opens 416–417 safely, and K19 41-42 EDM stays open so TD2 can NEVER re-pick Health (fail-safe lockout).";
+      nSub.textContent = "DS14 HEALTH remains OFF — annual test catches latent weld";
+    } else if(!n.hc){
+      nTxt.textContent = "HEALTH DROPPED (416–417 OPEN): HC chain opened (SIG BUS, CTRL HLTH, BBS, K20, or TD3), dropping force-guided K19 + K21 within 100 ms.";
+      nSub.textContent = "Railroad bungalow TSH relay drops";
+    } else if(!n.norm || !(!sim.relays.K13 && sim.relays.K16)){
+      nBox.classList.add("state-warn");
+      nTxt.textContent = "HEALTH HELD OPEN (WAIT-NORMAL): HC is healthy again, but K22 or GD-norm is still active from the train. Health stays open until the crossing is back to NORMAL.";
+      nSub.textContent = "Spec §3.9: prevents mid-train Health restoration";
+    } else {
+      nBox.classList.add("state-warn");
+      nTxt.textContent = "HEALTH RE-PICKING (TD2 T_HUP): Crossing is normal and K19/K21 EDM contacts prove both relays are down. TD2 times "+sim.settings.T_HUP.toFixed(1)+"s before re-sealing via CR15 + C1.";
+      nSub.textContent = "TD2 progress: " + sim.timers.TD2.elapsed.toFixed(1) + "s / " + sim.settings.T_HUP.toFixed(1) + "s";
+    }
+  } else if(c.mode === "TCG"){
+    nBox.classList.add("state-warn");
+    nTxt.textContent = "TRACK CLEARANCE GREEN (XR → 803 PMT1): K12 picked / K15 dropped. N/S track approach turns GREEN to flush cars off the tracks before gates close. K26 + K23 close 420–421 PCNF!";
+    nSub.textContent = "416–417 Health stays closed; K23 ACK is held";
+  } else if(c.mode === "DWELL"){
+    nBox.classList.add("state-info");
+    nTxt.textContent = "GATES DOWN & PREEMPT DWELL (GD → 804): Train occupies crossing. N/S track approach is locked RED, NO TURN ACROSS TRACKS is lit, and parallel E/W traffic moves on GREEN.";
+    nSub.textContent = "GD alone does not trigger TD1; K22 keeps 821–822 APP ACTIVE closed";
+  } else if(n.pmt2_802){
+    nBox.classList.add("state-warn");
+    nTxt.textContent = "ADVANCE PREEMPT (TCR → 802 PMT2): K11 picked / K14 dropped. Controller terminates conflicting E/W phase (Yellow → All-Red) to start Track Clearance.";
+    nSub.textContent = "K23 ACK verified; TD1 reset";
+  } else if(n.pmt4_809){
+    nBox.classList.add("state-info");
+    nTxt.textContent = "ADVANCE PEDESTRIAN PREEMPT (APP → 809 PMT4): K17 picked / K18 dropped, K22 dropped (closing 821–822 APP ACTIVE). Controller truncates WALK to Flashing Don't Walk while vehicles keep running.";
+    nSub.textContent = sim.relays.K23 ? "Controller returned 810 ACK → K23 picked → TD1 reset" : "Waiting for controller 810 ACK (TD1 "+sim.timers.TD1.elapsed.toFixed(1)+"/"+sim.settings.T_ACK.toFixed(1)+"s)";
+  } else {
+    nBox.classList.add("state-ok");
+    nTxt.textContent = "NORMAL (NO TRAIN): All 4 RR pairs read PRI OFF / SEC ON (K14, K15, K16, K18 energized). 801 IL is closed, K20 SUP is sealed, K22 CMD NORMAL is up, and 416–417 Health is closed.";
+    nSub.textContent = "Intersection running normal 2-phase vehicle + pedestrian service";
+  }
+}
+
+/* =========================================================================
+   ANIMATED LADDER SCHEMATIC (SVG)
+   ========================================================================= */
+function renderLadder(){
+  var svg = document.getElementById("ladderSvg");
+  var n = sim.nets;
+  var dark = getEffectiveTheme() === "dark";
+  var bg = dark ? "#0f172a" : "#f8fafc";
+  var busCol = dark ? "#475569" : "#94a3b8";
+  var txtCol = dark ? "#e2e8f0" : "#0f172a";
+  var mutCol = dark ? "#94a3b8" : "#475569";
+
+  function lineCol(on, kind){
+    if(!on) return dark ? "#334155" : "#cbd5e1";
+    if(kind === "warn") return "#f59e0b";
+    if(kind === "err") return "#ef4444";
+    if(kind === "info") return "#38bdf8";
+    return "#10b981";
+  }
+
+  function rungContact(x, y, lbl, closed, kind){
+    var col = lineCol(closed, kind);
+    var gap = closed ? '<line x1="'+x+'" y1="'+y+'" x2="'+(x+46)+'" y2="'+y+'" stroke="'+col+'" stroke-width="3"/>'
+                     : '<line x1="'+x+'" y1="'+y+'" x2="'+(x+16)+'" y2="'+y+'" stroke="'+busCol+'" stroke-width="2"/><line x1="'+(x+30)+'" y1="'+y+'" x2="'+(x+46)+'" y2="'+y+'" stroke="'+busCol+'" stroke-width="2"/><line x1="'+(x+16)+'" y1="'+y+'" x2="'+(x+28)+'" y2="'+(y-10)+'" stroke="'+col+'" stroke-width="2.5"/>';
+    return gap +
+      '<line x1="'+(x+16)+'" y1="'+(y-7)+'" x2="'+(x+16)+'" y2="'+(y+7)+'" stroke="'+txtCol+'" stroke-width="2"/>' +
+      '<line x1="'+(x+30)+'" y1="'+(y-7)+'" x2="'+(x+30)+'" y2="'+(y+7)+'" stroke="'+txtCol+'" stroke-width="2"/>' +
+      '<text x="'+(x+23)+'" y="'+(y+20)+'" fill="'+txtCol+'" font-size="11" font-family="ui-monospace,monospace" font-weight="700" text-anchor="middle">'+lbl+'</text>';
+  }
+
+  function coilBox(x, y, lbl, on, kind){
+    var col = lineCol(on, kind);
+    return '<rect x="'+x+'" y="'+(y-15)+'" width="124" height="30" rx="7" fill="'+(on?col+"22":bg)+'" stroke="'+col+'" stroke-width="'+(on?2.5:1.5)+'"/>' +
+      '<text x="'+(x+62)+'" y="'+(y+4)+'" fill="'+txtCol+'" font-size="11.5" font-family="ui-monospace,monospace" font-weight="800" text-anchor="middle">'+lbl+'</text>';
+  }
+
+  var tcrIL = (!sim.relays.K11 && sim.relays.K14) || (sim.relays.K11 && !sim.relays.K14);
+  var xrIL  = (!sim.relays.K12 && sim.relays.K15) || (sim.relays.K12 && !sim.relays.K15);
+  var gdIL  = (!sim.relays.K13 && sim.relays.K16) || (sim.relays.K13 && !sim.relays.K16);
+  var appIL = (!sim.relays.K17 && sim.relays.K18) || (sim.relays.K17 && !sim.relays.K18);
+
+  var out = '';
+  // Left & Right Power Rails
+  out += '<text x="30" y="24" fill="'+mutCol+'" font-size="12" font-weight="800" font-family="ui-monospace,monospace">171-1100-4XX VITAL &amp; SUPERVISORY LADDER CHAINS (LIVE FLOW)</text>';
+  out += '<line x1="60" y1="40" x2="60" y2="480" stroke="'+busCol+'" stroke-width="3"/>';
+  out += '<line x1="1060" y1="40" x2="1060" y2="480" stroke="'+busCol+'" stroke-width="3"/>';
+
+  // Rung 1: 801 IL (LG Domain)
+  var y1 = 70;
+  out += '<text x="14" y="'+(y1+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">LG</text>';
+  out += '<line x1="60" y1="'+y1+'" x2="110" y2="'+y1+'" stroke="'+lineCol(true)+'" stroke-width="2.5"/>';
+  out += rungContact(110, y1, "TCR IL", tcrIL);
+  out += '<line x1="156" y1="'+y1+'" x2="210" y2="'+y1+'" stroke="'+lineCol(tcrIL)+'" stroke-width="2.5"/>';
+  out += rungContact(210, y1, "XR IL", xrIL);
+  out += '<line x1="256" y1="'+y1+'" x2="310" y2="'+y1+'" stroke="'+lineCol(tcrIL&&xrIL)+'" stroke-width="2.5"/>';
+  out += rungContact(310, y1, "GD IL", gdIL);
+  out += '<line x1="356" y1="'+y1+'" x2="410" y2="'+y1+'" stroke="'+lineCol(tcrIL&&xrIL&&gdIL)+'" stroke-width="2.5"/>';
+  out += rungContact(410, y1, "APP IL", appIL);
+  out += '<line x1="456" y1="'+y1+'" x2="520" y2="'+y1+'" stroke="'+lineCol(tcrIL&&xrIL&&gdIL&&appIL)+'" stroke-width="2.5"/>';
+  out += rungContact(520, y1, "K20 13-14", sim.relays.K20);
+  out += '<line x1="566" y1="'+y1+'" x2="880" y2="'+y1+'" stroke="'+lineCol(n.il801)+'" stroke-width="2.5"/>';
+  out += coilBox(880, y1, "801 IL: " + (n.il801?"CLOSED":"OPEN"), n.il801);
+
+  // Rung 2: VAL -> TD3 (1s OFF-delay)
+  var y2 = 138;
+  out += '<text x="10" y="'+(y2+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">+24L</text>';
+  out += '<line x1="60" y1="'+y2+'" x2="110" y2="'+y2+'" stroke="'+lineCol(n.v24L)+'" stroke-width="2.5"/>';
+  out += rungContact(110, y2, "4x VALID", n.val);
+  out += '<line x1="156" y1="'+y2+'" x2="260" y2="'+y2+'" stroke="'+lineCol(n.val)+'" stroke-width="2.5"/>';
+  out += coilBox(260, y2, "TD3 B1 ("+(sim.timers.TD3.out?"OK":"DROP")+")", sim.timers.TD3.out, n.val?"ok":"warn");
+  out += '<line x1="384" y1="'+y2+'" x2="450" y2="'+y2+'" stroke="'+lineCol(sim.timers.TD3.out)+'" stroke-width="2.5"/>';
+  out += rungContact(450, y2, "TD3 15-18", sim.timers.TD3.out);
+  out += '<line x1="496" y1="'+y2+'" x2="560" y2="'+y2+'" stroke="'+lineCol(n.v24L&&sim.timers.TD3.out)+'" stroke-width="2.5"/>';
+  out += rungContact(560, y2, "TD1 15-16", !sim.timers.TD1.out);
+  out += '<line x1="606" y1="'+y2+'" x2="670" y2="'+y2+'" stroke="'+lineCol(n.sc)+'" stroke-width="2.5"/>';
+  out += rungContact(670, y2, "SEAL/SW6/TD4", sim.relays.K20 || n.sw6Held || n.td4ResetClosed || sim.settings.jp1In, "info");
+  out += '<line x1="716" y1="'+y2+'" x2="880" y2="'+y2+'" stroke="'+lineCol(sim.relays.K20)+'" stroke-width="2.5"/>';
+  out += coilBox(880, y2, "K20 SUP ("+(sim.relays.K20?"OK":"TRIP")+")", sim.relays.K20);
+
+  // Rung 3: NORMAL -> K22 -> TD1 ACK Check
+  var y3 = 212;
+  out += '<text x="10" y="'+(y3+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">+24L</text>';
+  out += '<line x1="60" y1="'+y3+'" x2="110" y2="'+y3+'" stroke="'+lineCol(n.v24L)+'" stroke-width="2.5"/>';
+  out += rungContact(110, y3, "TCR·XR·APP", n.norm);
+  out += '<line x1="156" y1="'+y3+'" x2="260" y2="'+y3+'" stroke="'+lineCol(n.norm)+'" stroke-width="2.5"/>';
+  out += coilBox(260, y3, "K22 ("+(sim.relays.K22?"NORM":"PREEMPT")+")", sim.relays.K22);
+  // TD1 branch below
+  out += '<line x1="420" y1="'+y3+'" x2="450" y2="'+y3+'" stroke="'+lineCol(n.v24L)+'" stroke-width="2"/>';
+  out += rungContact(450, y3, "K22 41-42", !sim.relays.K22, "warn");
+  out += '<line x1="496" y1="'+y3+'" x2="560" y2="'+y3+'" stroke="'+lineCol(!sim.relays.K22)+'" stroke-width="2"/>';
+  out += rungContact(560, y3, "K23 41-42", !sim.relays.K23, "warn");
+  out += '<line x1="606" y1="'+y3+'" x2="670" y2="'+y3+'" stroke="'+lineCol(!sim.relays.K22&&!sim.relays.K23)+'" stroke-width="2"/>';
+  out += rungContact(670, y3, "K24·K25", sim.relays.K24 && sim.relays.K25, "warn");
+  out += '<line x1="716" y1="'+y3+'" x2="880" y2="'+y3+'" stroke="'+lineCol(n.td1Arm,"warn")+'" stroke-width="2.5"/>';
+  out += coilBox(880, y3, "TD1 ("+(n.td1Arm?sim.timers.TD1.elapsed.toFixed(1)+"s":"IDLE")+")", n.td1Arm, "warn");
+
+  // Rung 4: HC Chain
+  var y4 = 290;
+  out += '<text x="10" y="'+(y4+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">+24L</text>';
+  out += '<line x1="60" y1="'+y4+'" x2="110" y2="'+y4+'" stroke="'+lineCol(n.v24L)+'" stroke-width="2.5"/>';
+  out += rungContact(110, y4, "K25 BUS", sim.relays.K25);
+  out += '<line x1="156" y1="'+y4+'" x2="220" y2="'+y4+'" stroke="'+lineCol(sim.relays.K25)+'" stroke-width="2.5"/>';
+  out += rungContact(220, y4, "K24 HLTH", sim.relays.K24);
+  out += '<line x1="266" y1="'+y4+'" x2="330" y2="'+y4+'" stroke="'+lineCol(sim.relays.K25&&sim.relays.K24)+'" stroke-width="2.5"/>';
+  out += rungContact(330, y4, "815-816 BBS", n.bbsClosed);
+  out += '<line x1="376" y1="'+y4+'" x2="440" y2="'+y4+'" stroke="'+lineCol(sim.relays.K25&&sim.relays.K24&&n.bbsClosed)+'" stroke-width="2.5"/>';
+  out += rungContact(440, y4, "K20 33-34", sim.relays.K20);
+  out += '<line x1="486" y1="'+y4+'" x2="550" y2="'+y4+'" stroke="'+lineCol(sim.relays.K25&&sim.relays.K24&&n.bbsClosed&&sim.relays.K20)+'" stroke-width="2.5"/>';
+  out += rungContact(550, y4, "TD3 25-28", sim.timers.TD3.out);
+  out += '<line x1="596" y1="'+y4+'" x2="880" y2="'+y4+'" stroke="'+lineCol(n.hc)+'" stroke-width="2.5"/>';
+  out += coilBox(880, y4, "NET HC: " + (n.hc?"TRUE":"FALSE"), n.hc);
+
+  // Rung 5: TD2 + EDM + CR15/C1 -> K19 + K21 -> 416-417
+  var y5 = 370;
+  out += '<text x="12" y="'+(y5+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">HC</text>';
+  out += '<line x1="60" y1="'+y5+'" x2="110" y2="'+y5+'" stroke="'+lineCol(n.hc)+'" stroke-width="2.5"/>';
+  out += rungContact(110, y5, "K22 13-14", sim.relays.K22);
+  out += '<line x1="156" y1="'+y5+'" x2="220" y2="'+y5+'" stroke="'+lineCol(n.hc&&sim.relays.K22)+'" stroke-width="2.5"/>';
+  out += rungContact(220, y5, "GD-NORM", !sim.relays.K13&&sim.relays.K16);
+  out += '<line x1="266" y1="'+y5+'" x2="330" y2="'+y5+'" stroke="'+lineCol(n.hc&&sim.relays.K22&&!sim.relays.K13&&sim.relays.K16)+'" stroke-width="2.5"/>';
+  out += rungContact(330, y5, "K19·K21 EDM", !sim.relays.K19 && !n.weldK19 && !sim.relays.K21);
+  out += '<line x1="376" y1="'+y5+'" x2="450" y2="'+y5+'" stroke="'+lineCol(n.td2Path,"warn")+'" stroke-width="2.5"/>';
+  out += coilBox(450, y5, "CR15+C1→TD2", n.td2Path || sim.timers.TD2.c1Hold > 0.01, "warn");
+  out += '<line x1="574" y1="'+y5+'" x2="640" y2="'+y5+'" stroke="'+lineCol(n.hl)+'" stroke-width="2.5"/>';
+  out += rungContact(640, y5, "SW5 NC", !n.sw5Held);
+  out += '<line x1="686" y1="'+y5+'" x2="740" y2="'+y5+'" stroke="'+lineCol(n.hl)+'" stroke-width="2.5"/>';
+  out += coilBox(740, y5, "K19 + K21", sim.relays.K19 && sim.relays.K21);
+  out += '<line x1="864" y1="'+y5+'" x2="880" y2="'+y5+'" stroke="'+lineCol(n.hlthDry_416)+'" stroke-width="2.5"/>';
+  out += coilBox(880, y5, "416-417: "+(n.hlthDry_416?"CLOSED":"OPEN"), n.hlthDry_416);
+
+  // Rung 6: Outputs Summary
+  var y6 = 446;
+  out += '<text x="10" y="'+(y6+4)+'" fill="'+txtCol+'" font-size="11" font-weight="800" font-family="ui-monospace,monospace">OUT</text>';
+  out += coilBox(110, y6, "809 PMT4 (APP)", n.pmt4_809, "info");
+  out += coilBox(256, y6, "802 PMT2 (TCR)", n.pmt2_802, "warn");
+  out += coilBox(402, y6, "803 PMT1 (XR)", n.pmt1_803, "err");
+  out += coilBox(548, y6, "804 GD (GATE)", n.gd_804, "warn");
+  out += coilBox(694, y6, "821-822 SIGN", n.appActive_821, "warn");
+  out += coilBox(880, y6, "420-421 PCNF", n.pcnf_420, "warn");
+
+  svg.innerHTML = out;
+}
+
+/* =========================================================================
+   OSCILLOSCOPE RENDERER
+   ========================================================================= */
+function renderScope(){
+  var canvas = document.getElementById("scopeCanvas");
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var dark = getEffectiveTheme() === "dark";
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = dark ? "#0b1120" : "#f8fafc";
+  ctx.fillRect(0, 0, W, H);
+
+  var channels = [
+    {k:"APP", lbl:"809 PMT4 (APP)", col:"#a855f7"},
+    {k:"TCR", lbl:"802 PMT2 (TCR)", col:"#f59e0b"},
+    {k:"XR",  lbl:"803 PMT1 (XR)",  col:"#ef4444"},
+    {k:"GD",  lbl:"804 GD (GATE)",  col:"#fb923c"},
+    {k:"ACK", lbl:"810 K23 ACK",    col:"#38bdf8"},
+    {k:"PCNF",lbl:"420-421 PCNF",   col:"#eab308"},
+    {k:"IL801",lbl:"801 IL (CLOSED)",col:"#10b981"},
+    {k:"SUP", lbl:"K20 SUP OK",     col:"#22c55e"},
+    {k:"HLTH",lbl:"416-417 HEALTH", col:"#14b8a6"}
+  ];
+
+  var padL = 148, rowH = (H - 20) / channels.length;
+  ctx.font = "700 11.5px ui-monospace, monospace";
+  var hist = sim.scopeHistory;
+
+  channels.forEach(function(ch, idx){
+    var yBase = 16 + idx * rowH + rowH * 0.78;
+    var yHi = 16 + idx * rowH + rowH * 0.22;
+    ctx.strokeStyle = dark ? "#1e293b" : "#e2e8f0";
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(padL, yBase); ctx.lineTo(W - 14, yBase); ctx.stroke();
+
+    ctx.fillStyle = dark ? "#cbd5e1" : "#334155";
+    ctx.textAlign = "left";
+    ctx.fillText(ch.lbl, 10, yBase - 4);
+
+    if(hist.length > 1){
+      ctx.strokeStyle = ch.col;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      var dx = (W - padL - 20) / 220;
+      for(var i = 0; i < hist.length; i++){
+        var x = padL + i * dx;
+        var v = hist[i][ch.k];
+        var y = v ? yHi : yBase;
+        if(i === 0) ctx.moveTo(x, y);
+        else {
+          var prevY = hist[i-1][ch.k] ? yHi : yBase;
+          if(prevY !== y) ctx.lineTo(x, prevY);
+          ctx.lineTo(x, y);
+        }
+      }
+      ctx.stroke();
+    }
+  });
+}
+
+/* =========================================================================
+   TERMINAL STRIP TABLES & EVENT LOG
+   ========================================================================= */
+function buildTerminalTables(){
+  var html = '' +
+    '<div class="subpanel"><h3>TB4 (401–412) &amp; TB5 (413–424) — Railroad Side</h3><table class="tb-table"><thead><tr><th>Term</th><th>Function</th><th>Color</th><th>Live State</th></tr></thead><tbody id="tbRailBody"></tbody></table></div>' +
+    '<div class="subpanel"><h3>TB1 (801–808), TB2 (809–824) &amp; TB3 (811–813) — Cabinet Side</h3><table class="tb-table"><thead><tr><th>Term</th><th>Function</th><th>Dest</th><th>Live State</th></tr></thead><tbody id="tbCabBody"></tbody></table></div>';
+  document.getElementById("terminalTables").innerHTML = html;
+}
+
+function renderTerminals(){
+  var n = sim.nets;
+  var rRows = [
+    ["401/402","TCR PRI (-/+)","W/BLU · BLU/W", sim.relays.K11],
+    ["403/404","TCR SEC (-/+)","W/ORG · ORG/W", sim.relays.K14],
+    ["405/406","XR PRI / SEC","W/GRN · GRN/W", sim.relays.K12||sim.relays.K15],
+    ["407/408","GD PRI / SEC","W/BRN · BRN/W", sim.relays.K13||sim.relays.K16],
+    ["410/411/412","HEEL+ (PMTPWR)","GRY/W · R/BLU · BLU/R", n.pmtpwr],
+    ["413/414","APP PRI / SEC","R/ORG · ORG/R", sim.relays.K17||sim.relays.K18],
+    ["415","APP HEEL+","R/GRN", n.pmtpwr],
+    ["416–417","HLTH Dry Contact","R/BRN · BRN/R", n.hlthDry_416],
+    ["420–421","PCNF (Opt)","BLK/BLU · BLU/BLK", n.pcnf_420]
+  ];
+  document.getElementById("tbRailBody").innerHTML = rRows.map(function(r){
+    var col = r[3] ? "#10b981" : "#64748b";
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="dot-live" style="background:'+col+'"></span>'+(r[3]?"ACTIVE / CLOSED":"OPEN / OFF")+'</td></tr>';
+  }).join("");
+
+  var cRows = [
+    ["801","IL Interlock","TF:A-12 / C11-10", n.il801],
+    ["802","PMT2 (TCR)","TF:B-16 / C11-12", n.pmt2_802],
+    ["803","PMT1 (XR)","TF:B-15 / C11-11", n.pmt1_803],
+    ["804","GD Gate Down","TF:A-16 / C11-13", n.gd_804],
+    ["807/808","+24V / DCCOM","IPS", n.pmtpwr || n.v24L],
+    ["809","PMT4 (APP)","Preempt 4", n.pmt4_809],
+    ["810","RR Preempt ACK","Spare Out → K23", sim.relays.K23],
+    ["814","CTRL HEALTHY","Spare Out → K24", sim.relays.K24],
+    ["815–816","BBS Low-Batt NC","BBS Relay", n.bbsClosed],
+    ["817","PANEL OK (K20)","Alarm Input", n.panelOk_817],
+    ["818","HEALTH STATUS","Alarm Input", n.hlthStat_818],
+    ["821–822","APP ACTIVE","Ped Blank-Out", n.appActive_821],
+    ["811/813","TCG / SIG BUS 120V","TB3 Load/Bus", n.sigBus_813]
+  ];
+  document.getElementById("tbCabBody").innerHTML = cRows.map(function(r){
+    var col = r[3] ? "#10b981" : "#64748b";
+    return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td><span class="dot-live" style="background:'+col+'"></span>'+(r[3]?"TRUE / CLOSED":"FALSE / OPEN")+'</td></tr>';
+  }).join("");
+}
+
+function renderLogs(){
+  document.getElementById("logBody").innerHTML = sim.logs.slice(0, 60).map(function(l){
+    return '<tr><td style="font-family:var(--mono);white-space:nowrap">'+l.ts+'</td><td style="font-family:var(--mono);font-weight:800">'+l.cat+'</td><td>'+l.msg+'</td><td style="color:var(--muted)">'+l.detail+'</td></tr>';
+  }).join("");
+}
+
+function renderAll(){
+  renderScene();
+  renderCabinetHud();
+  renderPanel();
+  renderInspector();
+  renderStatusAndNarrator();
+  if(sim.activeTab === "tab-ladder") renderLadder();
+  else if(sim.activeTab === "tab-scope") renderScope();
+  else if(sim.activeTab === "tab-faults") renderTerminals();
+  else if(sim.activeTab === "tab-log") renderLogs();
+}
+
+/* =========================================================================
+   CONTROLS & EVENT WIRING
+   ========================================================================= */
+document.getElementById("scenarioSelect").onchange = function(e){
+  sim.scenarioId = e.target.value;
+  buildStepper();
+  resetSimulation(true);
+  sim.playing = true;
+  document.getElementById("btnPlay").textContent = "⏸ Pause";
+  renderAll();
+};
+document.getElementById("btnPlay").onclick = function(){
+  sim.playing = !sim.playing;
+  this.textContent = sim.playing ? "⏸ Pause" : "▶ Play";
+};
+document.getElementById("btnReset").onclick = function(){
+  resetSimulation(true);
+  renderAll();
+};
+document.getElementById("btnStepBack").onclick = function(){
+  var steps = SCENARIOS[sim.scenarioId].steps;
+  var prev = 0;
+  for(var i = steps.length - 1; i >= 0; i--){
+    if(steps[i].t < sim.t - 0.35){ prev = steps[i].t; break; }
+  }
+  sim.playing = false; document.getElementById("btnPlay").textContent = "▶ Play";
+  jumpToTime(prev);
+};
+document.getElementById("btnStepFwd").onclick = function(){
+  var steps = SCENARIOS[sim.scenarioId].steps;
+  var next = SCENARIOS[sim.scenarioId].duration;
+  for(var i = 0; i < steps.length; i++){
+    if(steps[i].t > sim.t + 0.15){ next = steps[i].t; break; }
+  }
+  sim.playing = false; document.getElementById("btnPlay").textContent = "▶ Play";
+  jumpToTime(next);
+};
+document.getElementById("speedSelect").onchange = function(e){ sim.speed = parseFloat(e.target.value); };
+document.getElementById("loopToggle").onchange = function(e){ sim.loop = e.target.checked; };
+document.getElementById("scrubber").oninput = function(e){
+  sim.playing = false; document.getElementById("btnPlay").textContent = "▶ Play";
+  jumpToTime(parseFloat(e.target.value));
+};
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(function(btn){
+  btn.onclick = function(){
+    document.querySelectorAll(".tab-btn").forEach(function(b){ b.classList.remove("active"); });
+    document.querySelectorAll(".tab-pane").forEach(function(p){ p.classList.remove("active"); });
+    btn.classList.add("active");
+    sim.activeTab = btn.getAttribute("data-tab");
+    document.getElementById(sim.activeTab).classList.add("active");
+    renderAll();
+  };
+});
+
+// Faults & Sliders
+["APP","TCR","XR","GD"].forEach(function(p){
+  document.getElementById("ovr"+p).onchange = function(e){
+    sim.overrides[p] = e.target.value;
+    addLog("OVR", p + " pair override → " + e.target.value, "Manual fault/override panel");
+  };
+});
+document.getElementById("chkJP1").onchange = function(e){ sim.settings.jp1In = e.target.checked; };
+document.getElementById("chkCaltrans").onchange = function(e){ sim.settings.caltransOpt = e.target.checked; };
+document.getElementById("chkK26").onchange = function(e){ sim.settings.k26Fitted = e.target.checked; };
+document.getElementById("chkOpen810").onchange = function(e){ sim.overrides.open810 = e.target.checked; };
+document.getElementById("chkBusDead").onchange = function(e){ sim.overrides.busDead = e.target.checked; };
+document.getElementById("chkSoftFlash").onchange = function(e){ sim.overrides.softFlash = e.target.checked; };
+document.getElementById("chkBbsLow").onchange = function(e){ sim.overrides.bbsLow = e.target.checked; };
+document.getElementById("chkWeldK19").onchange = function(e){ sim.overrides.weldK19 = e.target.checked; };
+document.getElementById("chkPullTimer").onchange = function(e){ sim.overrides.pullTimer = e.target.checked; };
+
+function bindRange(id, labelId, key){
+  var el = document.getElementById(id);
+  el.oninput = function(){
+    var v = Math.max(0.1, parseFloat(el.value) || 0.1);
+    sim.settings[key] = v;
+    document.getElementById(labelId).textContent = v.toFixed(1) + " s";
+  };
+}
+bindRange("rngTD3","valTD3","T_DB");
+bindRange("rngTD1","valTD1","T_ACK");
+bindRange("rngTD2","valTD2","T_HUP");
+bindRange("rngTD4","valTD4","T_PU");
+bindRange("rngAckDelay","valAckDelay","ackDelay");
+
+document.getElementById("btnClearFaults").onclick = function(){
+  ["APP","TCR","XR","GD"].forEach(function(p){ sim.overrides[p] = "AUTO"; document.getElementById("ovr"+p).value = "AUTO"; });
+  ["open810","busDead","softFlash","bbsLow","weldK19","pullTimer","f3Blown","f4Blown","f5Blown","f6Blown"].forEach(function(k){ sim.overrides[k] = false; });
+  ["chkOpen810","chkBusDead","chkSoftFlash","chkBbsLow","chkWeldK19","chkPullTimer"].forEach(function(id){ document.getElementById(id).checked = false; });
+  Object.keys(sim.manualSw).forEach(function(k){ sim.manualSw[k] = false; });
+  addLog("SYS", "All manual overrides and faults cleared", "Returned to scenario schedule");
+  renderAll();
+};
+
+document.getElementById("btnClearLog").onclick = function(){ sim.logs = []; renderLogs(); };
+document.getElementById("btnExportCsv").onclick = function(){
+  var csv = "Time,Category,Event,Circuit\n" + sim.logs.map(function(l){
+    return [l.ts, l.cat, '"'+l.msg.replace(/"/g,'""')+'"', '"'+l.detail.replace(/"/g,'""')+'"'].join(",");
+  }).join("\n");
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
+  a.download = "171-1100-5xx-preemption-log.csv";
+  a.click();
+};
+
+window.addEventListener("themechange", function(){ renderAll(); });
+
+/* =========================================================================
+   MAIN ANIMATION LOOP
+   ========================================================================= */
+buildStaticDOM();
+resetSimulation(true);
+document.getElementById("btnPlay").textContent = "⏸ Pause";
+renderAll();
+
+var lastTs = performance.now();
+function tick(now){
+  var rawDt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+  lastTs = now;
+  if(sim.playing){
+    var dt = rawDt * sim.speed;
+    var dur = SCENARIOS[sim.scenarioId].duration;
+    sim.t += dt;
+    if(sim.t >= dur){
+      if(sim.loop){
+        resetSimulation(true);
+      } else {
+        sim.t = dur;
+        sim.playing = false;
+        document.getElementById("btnPlay").textContent = "▶ Play";
+      }
+    } else {
+      stepPhysics(dt, false);
+    }
+    renderAll();
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
