@@ -786,7 +786,8 @@ const sim = {
     ackWaitTimer: 0,
     tcgActive: false,
     ntatSign: false,
-    dwellDone: false
+    dwellDone: false,
+    ilOpenTimer: 0
   },
   visual: {
     gateAngle: 0, // 0=up, 1=down
@@ -851,7 +852,8 @@ function resetSimulation(keepTimeZero){
     ackWaitTimer: 0,
     tcgActive: false,
     ntatSign: false,
-    dwellDone: false
+    dwellDone: false,
+    ilOpenTimer: 0
   };
   sim.visual.gateAngle = 0;
   sim.visual.trainX = -0.35;
@@ -1163,9 +1165,14 @@ function stepController(dt, powerOn, il801, pmt4, pmt2, pmt1, gdOut, frame){
     return;
   }
   if(!il801){
-    c.mode = "FAULT_FLASH"; c.ewColor = "FLASH_RED"; c.nsColor = "FLASH_RED"; c.pedState = "DARK";
-    c.ackActive = false; c.tcgActive = false; c.ntatSign = false;
-    return;
+    c.ilOpenTimer += dt;
+    if(c.ilOpenTimer >= 0.15){
+      c.mode = "FAULT_FLASH"; c.ewColor = "FLASH_RED"; c.nsColor = "FLASH_RED"; c.pedState = "DARK";
+      c.ackActive = false; c.tcgActive = false; c.ntatSign = false;
+      return;
+    }
+  } else {
+    c.ilOpenTimer = 0;
   }
 
   var anyPreempt = pmt4 || pmt2 || pmt1;
