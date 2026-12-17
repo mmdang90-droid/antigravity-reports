@@ -57,10 +57,12 @@ button{cursor:pointer}
 .spec-pill{font-family:var(--mono);font-size:12px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--surface-3);color:var(--tx);border:1px solid var(--bdr)}
 h1{margin:0;font-size:clamp(1.08rem,2vw,1.38rem);font-weight:800;letter-spacing:-.02em}
 .subtitle{margin:0;font-size:12.5px;color:var(--muted)}
-.top-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.ctrl-group{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--bdr);border-radius:10px;padding:4px 8px}
+.top-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:100%;min-width:0}
+.ctrl-group{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--bdr);border-radius:10px;padding:4px 8px;max-width:100%;min-width:0}
+.topbar .ctrl-group{flex:1 1 240px}
 .ctrl-label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
-select.ui-select{background:var(--surface);border:1px solid var(--bdr);border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:700;min-height:34px;max-width:100%}
+select.ui-select{background:var(--surface);border:1px solid var(--bdr);border-radius:8px;padding:5px 8px;font-size:12.5px;font-weight:700;min-height:34px;min-width:0;max-width:100%;text-overflow:ellipsis}
+.topbar select.ui-select{flex:1 1 auto;width:100%}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:6px 12px;border-radius:10px;border:1px solid var(--bdr);background:var(--surface);font-size:12.5px;font-weight:700;transition:.15s background,.15s border-color,.15s transform;white-space:nowrap}
 .btn:hover{border-color:var(--accent);background:var(--surface-2)}
 .btn:active{transform:translateY(1px)}
@@ -156,7 +158,7 @@ canvas#sceneCanvas{display:block;width:100%;height:auto;aspect-ratio:16/10}
 .timer-unit.tripped .t-bar-fill{background:var(--err)}
 .timer-unit.done .t-bar-fill{background:var(--ok)}
 
-.led-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(66px,1fr));gap:5px}
+.led-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:5px}
 .led-cell{display:flex;align-items:center;gap:5px;padding:4px 6px;border-radius:7px;border:1px solid var(--bdr);background:var(--surface);font-family:var(--mono);font-size:11px;min-width:0}
 .led-bulb{width:10px;height:10px;border-radius:999px;background:var(--surface-3);border:1px solid var(--bdr-strong);flex-shrink:0}
 .led-bulb.on-yel{background:#facc15;border-color:#ca8a04;box-shadow:0 0 8px #facc15}
@@ -532,7 +534,7 @@ const RELAY_DEFS = [
   {id:"K23", fn:"CTRL ACK",coil:"+24L→A1, A2→810", kind:"logic", contacts:[["13-14","NO","420-421 PCNF (series K26)"],["23-24","NO","spare"],["33-34","NO","spare"],["41-42","NC","TD1 path"],["51-52","NC","spare"],["61-62","NC","spare"]]},
   {id:"K24", fn:"CTRL HLTH",coil:"+24L→A1, A2→814", kind:"logic", contacts:[["13-14","NO","TD1 arm"],["23-24","NO","HC"],["33-34","NO","spare"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]},
   {id:"K25", fn:"SIG BUS 120V",coil:"813→F5→coil→812", kind:"ac", contacts:[["13-14","NO","HC"],["23-24","NO","TD1 arm"],["33-34","NO","DS13 SIG BUS"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]},
-  {id:"K26", fn:"TCG 120V (opt)",coil:"811→F6→coil→812", kind:"ac", contacts:[["13-14","NO","PCNF"],["23-24","NO","DS12 TCG"],["33-34","NO","spare"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]}
+  {id:"K26", fn:"TCG 120V",coil:"811→F6→coil→812", kind:"ac", contacts:[["13-14","NO","PCNF"],["23-24","NO","DS12 TCG"],["33-34","NO","spare"],["41-42","NC","spare"],["51-52","NC","spare"],["61-62","NC","spare"]]}
 ];
 
 const TIMER_DEFS = [
@@ -1336,23 +1338,29 @@ function renderScene(){
   var ewY = H * 0.67;
   var ewH = 112;
 
-  // Detection Zone overlays along track
+  // Detection Zone overlays along track + clean top-left zone badges
   var zones = [
-    {x:0.00, w:0.20, lbl:"APP ZONE", on:sim.nets.pmt4_809, col:"#a855f7"},
-    {x:0.20, w:0.16, lbl:"TCR ADV", on:sim.nets.pmt2_802, col:"#f59e0b"},
-    {x:0.36, w:0.14, lbl:"XR / ISLAND", on:sim.nets.pmt1_803 || sim.nets.gd_804, col:"#ef4444"}
+    {x:0.00, w:0.20, px:0.018, pw:0.128, lbl:"APP ZONE", on:sim.nets.pmt4_809, col:"#a855f7"},
+    {x:0.20, w:0.16, px:0.152, pw:0.124, lbl:"TCR ADV", on:sim.nets.pmt2_802, col:"#f59e0b"},
+    {x:0.36, w:0.14, px:0.282, pw:0.132, lbl:"XR / ISLAND", on:sim.nets.pmt1_803 || sim.nets.gd_804, col:"#ef4444"}
   ];
   zones.forEach(function(z){
     var zx = z.x * W, zw = z.w * W;
-    ctx.fillStyle = z.on ? (z.col + "33") : (dark ? "rgba(148,163,184,0.08)" : "rgba(71,85,105,0.08)");
-    ctx.fillRect(zx, trackY - 46, zw - 3, 24);
+    ctx.fillStyle = z.on ? (z.col + "2e") : (dark ? "rgba(148,163,184,0.06)" : "rgba(71,85,105,0.06)");
+    ctx.fillRect(zx, trackY - trackH/2 - 12, zw - 2, 10);
+    ctx.strokeStyle = z.on ? z.col : (dark ? "#334155" : "#94a3b8");
+    ctx.lineWidth = z.on ? 1.5 : 1;
+    ctx.strokeRect(zx, trackY - trackH/2 - 12, zw - 2, 10);
+
+    var bx = z.px * W, bw = z.pw * W;
+    ctx.fillStyle = z.on ? (z.col + "33") : (dark ? "#1e293b" : "#ffffff");
     ctx.strokeStyle = z.on ? z.col : (dark ? "#334155" : "#94a3b8");
     ctx.lineWidth = z.on ? 2 : 1;
-    ctx.strokeRect(zx, trackY - 46, zw - 3, 24);
+    roundRect(ctx, bx, 18, bw, 26, 7, true, true);
     ctx.fillStyle = z.on ? z.col : mutedCol;
-    ctx.font = "700 11px " + getComputedStyle(document.body).fontFamily;
+    ctx.font = "800 11px " + getComputedStyle(document.body).fontFamily;
     ctx.textAlign = "center";
-    ctx.fillText(z.lbl, zx + (zw - 3)/2, trackY - 30);
+    ctx.fillText(z.lbl, bx + bw/2, 35);
   });
 
   // Roads (N/S and E/W)
