@@ -474,42 +474,78 @@ footer{margin-top:28px;padding-top:16px;border-top:1px solid var(--bdr);font-siz
     g += `<text x="${padL+plotW/2}" y="${H-4}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700">RISK SCORE (1 = Low → 10 = High)</text>`;
     g += `<text x="13" y="${padT+plotH/2}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="700" transform="rotate(-90 13 ${padT+plotH/2})">GROWTH POTENTIAL</text>`;
 
-    // Place points and run lightweight collision repulsion so ticker labels never collide.
+    // Place points and run lightweight repulsion so circles stay separated.
     const placed = [];
     items.forEach((item) => {
-      const cx = Math.max(padL + 20, Math.min(padL + plotW - 22, xOf(item.risk_score)));
+      const cx = Math.max(padL + 22, Math.min(padL + plotW - 22, xOf(item.risk_score)));
       const cy = Math.max(padT + 20, Math.min(padT + plotH - 20, yOf(item.growth_potential)));
       const r = 6 + (Number(item.conviction || 5) * 0.45);
-      placed.push({ item, cx, cy, r, below: false });
+      placed.push({ item, cx, cy, r });
     });
-    for (let iter = 0; iter < 8; iter++) {
+    for (let iter = 0; iter < 12; iter++) {
       for (let i = 0; i < placed.length; i++) {
         for (let j = i + 1; j < placed.length; j++) {
           const a = placed[i], b = placed[j];
           const dx = b.cx - a.cx, dy = b.cy - a.cy;
           const dist = Math.hypot(dx, dy) || 0.01;
-          const minDist = a.r + b.r + 18;
+          const minDist = a.r + b.r + 22;
           if (dist < minDist) {
             const push = (minDist - dist) / 2;
             const ux = dx === 0 && dy === 0 ? 1 : dx / dist;
-            const uy = dx === 0 && dy === 0 ? 0.3 : dy / dist;
-            a.cx = Math.max(padL + 20, Math.min(padL + plotW - 22, a.cx - ux * push));
+            const uy = dx === 0 && dy === 0 ? 0.35 : dy / dist;
+            a.cx = Math.max(padL + 22, Math.min(padL + plotW - 22, a.cx - ux * push));
             a.cy = Math.max(padT + 20, Math.min(padT + plotH - 20, a.cy - uy * push));
-            b.cx = Math.max(padL + 20, Math.min(padL + plotW - 22, b.cx + ux * push));
+            b.cx = Math.max(padL + 22, Math.min(padL + plotW - 22, b.cx + ux * push));
             b.cy = Math.max(padT + 20, Math.min(padT + plotH - 20, b.cy + uy * push));
           }
         }
       }
     }
-    // Flip label below when another dot sits directly above.
+    // Deterministic 8-candidate label bbox placement: zero overlap vs all circles & placed labels.
+    const overlapArea = (a, b) => {
+      const ix = Math.max(0, Math.min(a.x2, b.x2) - Math.max(a.x1, b.x1));
+      const iy = Math.max(0, Math.min(a.y2, b.y2) - Math.max(a.y1, b.y1));
+      return ix * iy;
+    };
+    const circleBoxes = placed.map(p => ({ x1: p.cx - p.r - 2, y1: p.cy - p.r - 2, x2: p.cx + p.r + 2, y2: p.cy + p.r + 2 }));
+    const labelBoxes = [];
+    const bounds = { x1: padL + 2, y1: padT + 2, x2: padL + plotW - 2, y2: padT + plotH - 2 };
     placed.forEach((p, idx) => {
-      const crowdedAbove = placed.some((q, j) => j !== idx && Math.abs(q.cx - p.cx) < 34 && q.cy < p.cy && (p.cy - q.cy) < 28);
-      p.below = crowdedAbove || (p.cy < padT + 24);
+      const tkr = String(p.item.ticker || "");
+      const lw = tkr.length * 6.5 + 6;
+      const lh = 12;
+      const candidates = [
+        { anchor: "middle", tx: p.cx, ty: p.cy - p.r - 4, box: { x1: p.cx - lw/2, y1: p.cy - p.r - 4 - lh + 2, x2: p.cx + lw/2, y2: p.cy - p.r - 4 + 2 } },
+        { anchor: "middle", tx: p.cx, ty: p.cy + p.r + 11, box: { x1: p.cx - lw/2, y1: p.cy + p.r + 11 - lh + 2, x2: p.cx + lw/2, y2: p.cy + p.r + 11 + 2 } },
+        { anchor: "start",  tx: p.cx + p.r + 5, ty: p.cy + 3, box: { x1: p.cx + p.r + 5, y1: p.cy + 3 - lh + 2, x2: p.cx + p.r + 5 + lw, y2: p.cy + 3 + 2 } },
+        { anchor: "end",    tx: p.cx - p.r - 5, ty: p.cy + 3, box: { x1: p.cx - p.r - 5 - lw, y1: p.cy + 3 - lh + 2, x2: p.cx - p.r - 5, y2: p.cy + 3 + 2 } },
+        { anchor: "start",  tx: p.cx + p.r + 4, ty: p.cy - p.r - 2, box: { x1: p.cx + p.r + 4, y1: p.cy - p.r - 2 - lh + 2, x2: p.cx + p.r + 4 + lw, y2: p.cy - p.r - 2 + 2 } },
+        { anchor: "start",  tx: p.cx + p.r + 4, ty: p.cy + p.r + 10, box: { x1: p.cx + p.r + 4, y1: p.cy + p.r + 10 - lh + 2, x2: p.cx + p.r + 4 + lw, y2: p.cy + p.r + 10 + 2 } },
+        { anchor: "end",    tx: p.cx - p.r - 4, ty: p.cy - p.r - 2, box: { x1: p.cx - p.r - 4 - lw, y1: p.cy - p.r - 2 - lh + 2, x2: p.cx - p.r - 4, y2: p.cy - p.r - 2 + 2 } },
+        { anchor: "end",    tx: p.cx - p.r - 4, ty: p.cy + p.r + 10, box: { x1: p.cx - p.r - 4 - lw, y1: p.cy + p.r + 10 - lh + 2, x2: p.cx - p.r - 4, y2: p.cy + p.r + 10 + 2 } },
+      ];
+      let best = candidates[0];
+      let bestScore = Infinity;
+      for (const cand of candidates) {
+        const b = cand.box;
+        let penalty = 0;
+        if (b.x1 < bounds.x1) penalty += (bounds.x1 - b.x1) * 40;
+        if (b.x2 > bounds.x2) penalty += (b.x2 - bounds.x2) * 40;
+        if (b.y1 < bounds.y1) penalty += (bounds.y1 - b.y1) * 40;
+        if (b.y2 > bounds.y2) penalty += (b.y2 - bounds.y2) * 40;
+        circleBoxes.forEach((cb) => { penalty += overlapArea(b, cb) * 2; });
+        labelBoxes.forEach((lb) => {
+          const padLb = { x1: lb.x1 - 3, y1: lb.y1 - 2, x2: lb.x2 + 3, y2: lb.y2 + 2 };
+          penalty += overlapArea(b, padLb) * 3;
+        });
+        if (penalty === 0) { best = cand; bestScore = 0; break; }
+        if (penalty < bestScore) { bestScore = penalty; best = cand; }
+      }
+      labelBoxes.push(best.box);
       const col = dotColor(p.item);
-      const ly = p.below ? (p.cy + p.r + 11) : (p.cy - p.r - 4);
       g += `<g class="matrix-dot" tabindex="0" role="button" aria-label="Open ${esc(p.item.ticker)} dossier" data-ticker="${esc(p.item.ticker)}">
         <circle cx="${p.cx.toFixed(1)}" cy="${p.cy.toFixed(1)}" r="${p.r.toFixed(1)}" fill="${col}" fill-opacity="0.88" stroke="var(--surface)" stroke-width="1.5"/>
-        <text x="${p.cx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" fill="var(--tx)" font-size="9.5" font-weight="800" font-family="var(--mono)">${esc(p.item.ticker)}</text>
+        <text x="${best.tx.toFixed(1)}" y="${best.ty.toFixed(1)}" text-anchor="${best.anchor}" fill="var(--tx)" font-size="9.5" font-weight="800" font-family="var(--mono)">${esc(tkr)}</text>
       </g>`;
     });
 
