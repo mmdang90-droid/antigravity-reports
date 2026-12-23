@@ -255,7 +255,10 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
   .kpi .val{font-size:.88rem}
   .nt-grid{grid-template-columns:minmax(0,1fr)}
   .nt-card{flex-direction:row;align-items:center;gap:10px}
-  .nt-stage{width:96px;flex:0 0 96px}
+  .nt-stage{width:108px;flex:0 0 108px;aspect-ratio:1/1;padding:4px}
+  .nt-stage .pct-badge{top:4px;left:4px;font-size:.6rem;padding:2px 5px}
+  .nt-stage .fav-btn{top:4px;right:4px;width:24px;height:24px;font-size:.78rem}
+  .nt-kind{bottom:4px;left:4px;font-size:.55rem;padding:1px 4px}
   .nt-title{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){
@@ -326,7 +329,7 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
   <section class="kpis" aria-label="Deal summary metrics">
     <div class="kpi"><div class="lbl">Verified Steals</div><div class="val">81 Active Deals</div><div class="hint">33 Tier 1 • 48 Tier 2 • 4-Gate</div></div>
     <div class="kpi"><div class="lbl">Peak Discount</div><div class="val">Up to 61.1% Off</div><div class="hint">61.1% AMZ 77079 • 55.9% 43258 • 53.5% Target</div></div>
-    <div class="kpi" id="kpiRefresh" style="cursor:pointer" title="Jump to New Today section" role="button" tabindex="0"><div class="lbl">Dec 23 Refresh</div><div class="val">21591 $35.99 • AMZ Restores</div><div class="hint">5 Added • 1 Flip • 7 Purged ↓</div></div>
+    <div class="kpi" id="kpiRefresh" style="cursor:pointer" title="Jump to New Today section" role="button" tabindex="0"><div class="lbl">Dec 23 Refresh</div><div class="val">21591 $35.99 cash • AMZ</div><div class="hint">$34.19 Circle • 5 Added • 7 Purged ↓</div></div>
     <div class="kpi"><div class="lbl">LEGO.com HP GWP</div><div class="val">40695 Borgin &amp; Burkes</div><div class="hint">$130+ Harry Potter • Ends Tomorrow Dec 24</div></div>
   </section>
 
