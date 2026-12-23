@@ -140,6 +140,8 @@ select,input[type=number]{background:var(--surface2);color:var(--tx);border:1px 
 .b-t2{background:var(--blue-soft);color:var(--blue)}
 .b-ch{background:var(--surface2);color:var(--tx);border:1px solid var(--bdr)}
 .b-ret{background:var(--warn-soft);color:var(--warn)}
+.b-new{background:var(--ok-soft);color:var(--ok)}
+.b-rest{background:var(--blue-soft);color:var(--blue)}
 .set-tag{margin-left:auto;font-size:.73rem;font-weight:700;color:var(--muted)}
 .title{font-weight:800;font-size:1rem;margin:0;letter-spacing:-.015em;line-height:1.3;min-height:2.6em}
 .price-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:7px;font-variant-numeric:tabular-nums}
@@ -202,6 +204,34 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
 .dlg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;background:var(--surface2);padding:10px 12px;border-radius:12px;font-size:.82rem;font-variant-numeric:tabular-nums}
 .footer{text-align:center;font-size:.78rem;color:var(--muted);margin-top:22px;padding-top:14px;border-top:1px solid var(--bdr)}
 
+/* New Today Showcase */
+.new-today{background:var(--surface);border:1px solid var(--bdr);border-top:3px solid var(--ok);border-radius:16px;padding:14px 15px;margin-bottom:14px;box-shadow:var(--shadow);min-width:0;max-width:100%}
+.nt-hdr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px;min-width:0}
+.nt-title-wrap{min-width:0;flex:1 1 260px}
+.nt-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.nt-badge{display:inline-block;background:var(--ok);color:#fff;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.04em}
+.nt-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;min-width:0}
+.nt-card{background:var(--surface2);border:1px solid var(--bdr);border-radius:13px;padding:9px;display:flex;flex-direction:column;gap:6px;min-width:0;cursor:pointer;transition:.18s transform,.18s border-color,.18s box-shadow}
+.nt-card:hover{transform:translateY(-2px);border-color:var(--ok);box-shadow:var(--shadow)}
+.nt-stage{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 45%,#ffffff 62%,#eef2f7 100%);box-shadow:inset 0 0 0 1px rgba(15,23,42,.08);border-radius:9px;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:6px}
+.nt-stage img{width:100%;height:auto;max-height:100%;aspect-ratio:4/3;object-fit:contain;display:block}
+.nt-stage .pct-badge{top:6px;left:6px;font-size:.7rem;padding:3px 7px}
+.nt-stage .fav-btn{top:6px;right:6px;width:28px;height:28px;font-size:.9rem}
+.nt-kind{position:absolute;bottom:6px;left:6px;font-size:.64rem;font-weight:800;padding:2px 6px;border-radius:6px;text-transform:uppercase;letter-spacing:.03em;pointer-events:none}
+.nt-kind-new{background:#059669;color:#fff}
+.nt-kind-rest{background:#2563eb;color:#fff}
+.nt-body{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1}
+.nt-title{font-weight:800;font-size:.86rem;line-height:1.25;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.nt-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;font-variant-numeric:tabular-nums}
+.nt-price b{font-size:1.08rem;color:var(--ok)}
+.nt-price s{font-size:.75rem;color:var(--muted)}
+.nt-sub{font-size:.73rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-foot{display:flex;gap:5px;margin-top:auto}
+.new-today.collapsed .nt-grid{display:none}
+.new-today.collapsed .nt-hdr{margin-bottom:0}
+@media(max-width:1120px){.nt-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.nt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* Mobile Responsive Polish */
 @media(max-width:760px){
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -223,10 +253,14 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
 }
 @media(max-width:480px){
   .kpi .val{font-size:.88rem}
+  .nt-grid{grid-template-columns:minmax(0,1fr)}
+  .nt-card{flex-direction:row;align-items:center;gap:10px}
+  .nt-stage{width:96px;flex:0 0 96px}
+  .nt-title{min-height:0}
 }
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
-  .card:hover,.spot:hover{transform:none}
+  .card:hover,.spot:hover,.nt-card:hover{transform:none}
   .card:hover .stage-btn img{transform:none}
 }
 </style>
@@ -292,7 +326,7 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
   <section class="kpis" aria-label="Deal summary metrics">
     <div class="kpi"><div class="lbl">Verified Steals</div><div class="val">81 Active Deals</div><div class="hint">33 Tier 1 • 48 Tier 2 • 4-Gate</div></div>
     <div class="kpi"><div class="lbl">Peak Discount</div><div class="val">Up to 61.1% Off</div><div class="hint">61.1% AMZ 77079 • 55.9% 43258 • 53.5% Target</div></div>
-    <div class="kpi"><div class="lbl">Dec 23 Refresh</div><div class="val">21591 $35.99 • AMZ Restores</div><div class="hint">5 Added • 1 Flip • 7 Purged</div></div>
+    <div class="kpi" id="kpiRefresh" style="cursor:pointer" title="Jump to New Today section" role="button" tabindex="0"><div class="lbl">Dec 23 Refresh</div><div class="val">21591 $35.99 • AMZ Restores</div><div class="hint">5 Added • 1 Flip • 7 Purged ↓</div></div>
     <div class="kpi"><div class="lbl">LEGO.com HP GWP</div><div class="val">40695 Borgin &amp; Burkes</div><div class="hint">$130+ Harry Potter • Ends Tomorrow Dec 24</div></div>
   </section>
 
@@ -307,6 +341,22 @@ dialog::backdrop{background:rgba(2,6,23,.62);backdrop-filter:blur(4px);overflow:
   </nav>
 
   <section class="panel active" id="tab-deals" role="tabpanel" aria-labelledby="tabBtn-deals">
+    <section class="new-today" id="newTodaySec" aria-label="New deals added today">
+      <div class="nt-hdr">
+        <div class="nt-title-wrap">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <span class="nt-badge">✨ New Today</span>
+            <h2 style="margin:0;font-size:1.05rem;font-weight:800;letter-spacing:-.015em">December 23, 2026 Additions &amp; Restores (<span id="ntCnt">5</span>)</h2>
+          </div>
+          <div class="sub" id="ntSub" style="margin-top:2px">1 brand-new Target doorbuster + 4 restored Amazon 1P drops verified live today (3 Tier 1 • 2 Tier 2)</div>
+        </div>
+        <div class="nt-actions">
+          <button type="button" class="btn-alt" id="ntFilterBtn">Filter All to New Today</button>
+          <button type="button" class="btn-alt" id="ntToggleBtn" aria-expanded="true" aria-controls="newTodayOut">Hide</button>
+        </div>
+      </div>
+      <div class="nt-grid" id="newTodayOut"></div>
+    </section>
     <div class="controls">
       <div class="row">
         <div class="search-box">
@@ -606,7 +656,7 @@ const DEALS=[
 {"id": 90, "ch": "Target", "cat": "Target 1P 50% Doorbuster", "name": "Seasonal: Christmas Stocking Hanging Decoration", "num": "40958", "imgs": ["./images/40958.webp"], "msrp": 34.99, "price": 17.49, "sPrice": 16.62, "pcs": 342, "seller": "Target (1P)", "stock": "Online Ship In-Stock (Pickup varies)", "ret": false, "url": "https://www.target.com/p/lego-christmas-stocking-hanging-decoration-40958/-/A-95046299", "why": "Target Redsky verified IN_STOCK for both shipping & pickup Dec 17 at $17.49 — 50.0% off $34.99 ($16.62 / 52.5% off w/ Circle 5%, 4.9¢/pc).", "risk": "Seasonal stock; shipping threshold $35+ unless Circle Card or local pickup.", "pct": 50.0, "sPct": 52.5, "cpp": 5.1, "sCpp": 4.9, "tier": 1},
 {"id": 121, "tier": 1, "ch": "Best Buy", "cat": "Best Buy 50% Store Pickup (New Dec 17)", "name": "Technic: Skid-Steer Loader", "num": "30710", "imgs": ["./images/30710.webp"], "msrp": 4.99, "price": 2.49, "sPrice": 2.49, "pct": 50.1, "sPct": 50.1, "pcs": 52, "cpp": 4.8, "sCpp": 4.8, "seller": "Best Buy (1P)", "stock": "Store Pickup (Regional YMMV)", "ret": false, "url": "https://www.bestbuy.com/product/lego-technic-skid-steer-loader-building-kit-30710/JXPLL2TJGC", "why": "Best Buy clearance corroborated Dec 21 ($2.49 = 50.1% off canonical $4.99 Technic polybag w/ working arm & shovel knob, 4.8c/pc).", "risk": "Store pickup availability varies by ZIP; confirm local Best Buy stock."},
 {"id": 1, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P 50% Drop (Retiring)", "name": "LEGO Art: LOVE Sculpture", "num": "31214", "imgs": ["./images/31214.webp"], "msrp": 79.99, "price": 40.0, "sPrice": 40.0, "pct": 50.0, "sPct": 50.0, "pcs": 791, "cpp": 5.1, "sCpp": 5.1, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Only 2 left)", "ret": true, "url": "https://www.amazon.com/dp/B0DHLHBGSF", "why": "Shifted $39.99 -> $40.00 Dec 23 (50.0% off $79.99 MSRP, 5.1c/pc, verified Ships from & Sold by Amazon.com & #3 on Brickset Amazon US Top 50)!", "risk": "Only 2 left in stock on Amazon 1P; retiring stock may not restock."},
-{"id": 168, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P 49.9% Drop (Restored Dec 23)", "name": "City: Police Motorcycle Chase", "num": "60455", "imgs": ["./images/60455.webp"], "msrp": 9.99, "price": 5.0, "sPrice": 5.0, "pct": 49.9, "sPct": 49.9, "pcs": 65, "cpp": 7.7, "sCpp": 7.7, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Only 14 left)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW5NFHG", "why": "Restored Dec 23! Verified live on Brickset #4, Slickdeals (20578638), & Amazon 1P PDP (Ships from & Sold by Amazon.com) at $5.00 (49.9% off $9.99 MSRP, 7.7c/pc).", "risk": "Only 14 left in stock; sub-$10 Prime or $35+ order add-on."},
+{"id": 168, "tier": 1, "newToday": true, "newKind": "Restored", "ch": "Amazon", "cat": "Amazon 1P 49.9% Drop (Restored Dec 23)", "name": "City: Police Motorcycle Chase", "num": "60455", "imgs": ["./images/60455.webp"], "msrp": 9.99, "price": 5.0, "sPrice": 5.0, "pct": 49.9, "sPct": 49.9, "pcs": 65, "cpp": 7.7, "sCpp": 7.7, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Only 14 left)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW5NFHG", "why": "Restored Dec 23! Verified live on Brickset #4, Slickdeals (20578638), & Amazon 1P PDP (Ships from & Sold by Amazon.com) at $5.00 (49.9% off $9.99 MSRP, 7.7c/pc).", "risk": "Only 14 left in stock; sub-$10 Prime or $35+ order add-on."},
 {"id": 132, "ch": "Amazon", "cat": "Amazon 1P 47.8% Doorbuster", "name": "Botanicals: Cosmos Flowers", "num": "11514", "imgs": ["./images/11514.webp"], "msrp": 14.99, "price": 7.82, "sPrice": 7.82, "pcs": 171, "seller": "Amazon.com (1P) / Walmart ($7.82)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0G2T44SK9", "why": "Amazon 1P (B0G2T44SK9) holds #5 on Brickset Dec 22 at $7.82 (47.8% off $14.99 MSRP, 4.6c/pc across 171 pcs), matched by Walmart 1P IN_STOCK at $7.82 (prior $4.50 Walmart Cash promo expired Dec 22 per Slickdeals 20563194).", "risk": "Sub-$10 add-on for Amazon $35+ free shipping (or Prime).", "pct": 47.8, "sPct": 47.8, "cpp": 4.6, "sCpp": 4.6, "tier": 1, "url2": "https://www.walmart.com/ip/LEGO-Botanicals-Cosmos-Flowers-Building-Toys-Kids-Girls-Boys-Ages-9-Artificial-Flower-Decor-Desk-Bedroom-Dorm-Gift-Birthdays-11514/18682061092", "lbl2": "Walmart $7.82"},
 {"id": 32, "tier": 1, "ch": "Reddit", "cat": "Pillar 3: r/Legomarket PayPal G&S", "name": "DREAMZzz Stable of Dream Creatures (Sealed)", "num": "71459", "imgs": ["./images/71459.webp"], "msrp": 79.99, "price": 41.95, "sPrice": 41.95, "pct": 47.6, "sPct": 47.6, "pcs": 681, "cpp": 6.2, "sCpp": 6.2, "seller": "r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)", "stock": "Active [US-NJ] (+ ship)", "ret": false, "url": "https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/", "why": "47.6% off MSRP including PayPal G&S fees ($40 base + $1.95 G&S) w/ timestamp photos.", "risk": "Bundle w/ 75684 or 77013 to share Pirate Ship cost; verify unsold & PayPal G&S only."},
 {"id": 13, "tier": 1, "ch": "Target", "cat": "Target 1P 46.8% Drop (Flipped Primary)", "name": "Star Wars SMART Play: Yoda's Hut", "num": "75422", "imgs": ["./images/75422.webp"], "msrp": 69.99, "price": 39.19, "sPrice": 37.23, "pct": 44.0, "sPct": 46.8, "pcs": 440, "cpp": 8.9, "sCpp": 8.5, "seller": "Target (1P)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-star-wars-smart-play-yoda-s-hut-and-jedi-training-75422/-/A-94756880", "why": "Flipped primary to Target Dec 21 after Amazon B0FMYWPSL7 hit No featured offers! Target Redsky dropped $41.99 -> $39.19 cash (44.0% off $69.99 MSRP) / $37.23 Circle 5% (46.8% off, 8.5c/pc).", "risk": "SMART Brick sold separately; free shipping at $35+ met."},
@@ -618,7 +668,7 @@ const DEALS=[
 {"id": 98, "ch": "Target", "cat": "Target 1P 43% Drop (Promoted T1)", "name": "Wicked: Glinda & Elphaba Bookends", "num": "75691", "imgs": ["./images/75691.webp"], "msrp": 129.99, "price": 77.99, "sPrice": 74.09, "pcs": 1327, "seller": "Target (1P)", "stock": "Online In-Stock (Free shipping)", "ret": false, "url": "https://www.target.com/p/lego-wicked-glinda-38-elphaba-bookends-for-shelves-fantasy-gift-75691/-/A-94152804", "why": "Promoted Tier 2 -> Tier 1 Dec 21! Target Redsky dropped $90.99 -> $77.99 cash (40.0% off $129.99 MSRP) / $74.09 Circle 5% (43.0% off, 5.6c/pc across 1,327 pcs), verified IN_STOCK shipping Dec 21.", "risk": "Regional pickup OOS; ships free ($35+ met).", "pct": 40.0, "sPct": 43.0, "cpp": 5.9, "sCpp": 5.6, "tier": 1},
 {"id": 149, "tier": 1, "ch": "Target", "cat": "Target 1P 43% Doorbuster (New Dec 21)", "name": "Icons: Wreath-Making Kit & Holiday Garland", "num": "10340", "imgs": ["./images/10340.webp"], "msrp": 99.99, "price": 59.99, "sPrice": 56.99, "pcs": 1194, "seller": "Target (1P)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-icons-wreath-making-kit-and-holiday-garland-10340/-/A-90573721", "why": "New Dec 21 Target Redsky 40.0% doorbuster! $59.99 cash ($56.99 / 43.0% off w/ Target Circle 5%, 4.8c/pc across 1,194 botanical pcs).", "risk": "Holiday seasonal demand; free shipping at $35+ met.", "pct": 40.0, "sPct": 43.0, "cpp": 5.0, "sCpp": 4.8},
 {"id": 158, "tier": 1, "ch": "Target", "cat": "Target 1P 43.0% Circle Doorbuster (New Dec 22)", "name": "LEGO Ideas: Gremlins – Gizmo", "num": "21361", "imgs": ["./images/21361.webp"], "msrp": 109.99, "price": 65.99, "sPrice": 62.69, "pcs": 1125, "seller": "Target (1P Exclusive)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-ideas-gremlins-gizmo-building-set-21361/-/A-94152684", "why": "New Dec 22 Target Redsky Doorbuster! $65.99 cash (40.0% off $109.99 MSRP) / $62.69 Circle 5% (43.0% off, 5.6c/pc across 1,125 pcs); corroborated active on Slickdeals Frontpage.", "risk": "Target exclusive; ships free ($35+ met).", "pct": 40.0, "sPct": 43.0, "cpp": 5.9, "sCpp": 5.6},
-{"id": 169, "tier": 1, "ch": "Target", "cat": "Target 1P 43.0% Circle Doorbuster (New Dec 23)", "name": "Minecraft: The Twisted Warden Battle", "num": "21591", "imgs": ["./images/21591.webp"], "msrp": 59.99, "price": 35.99, "sPrice": 34.19, "pct": 40.0, "sPct": 43.0, "pcs": 438, "cpp": 8.2, "sCpp": 7.8, "seller": "Target (1P)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-minecraft-the-twisted-warden-battle-21591/-/A-95046273", "why": "New Dec 23 Target Redsky Doorbuster! $35.99 cash (40.0% off $59.99 MSRP) / $34.19 Circle 5% (43.0% off, 7.8c/pc across 438 pcs w/ 4 minifigures), verified IN_STOCK for both shipping & store pickup.", "risk": "Dynamic Target holiday pricing; ships free ($35+ met)."},
+{"id": 169, "tier": 1, "newToday": true, "newKind": "New", "ch": "Target", "cat": "Target 1P 43.0% Circle Doorbuster (New Dec 23)", "name": "Minecraft: The Twisted Warden Battle", "num": "21591", "imgs": ["./images/21591.webp"], "msrp": 59.99, "price": 35.99, "sPrice": 34.19, "pct": 40.0, "sPct": 43.0, "pcs": 438, "cpp": 8.2, "sCpp": 7.8, "seller": "Target (1P)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-minecraft-the-twisted-warden-battle-21591/-/A-95046273", "why": "New Dec 23 Target Redsky Doorbuster! $35.99 cash (40.0% off $59.99 MSRP) / $34.19 Circle 5% (43.0% off, 7.8c/pc across 438 pcs w/ 4 minifigures), verified IN_STOCK for both shipping & store pickup.", "risk": "Dynamic Target holiday pricing; ships free ($35+ met)."},
 {"id": 17, "tier": 1, "ch": "Target", "cat": "Target 1P Live Markdown (Flipped Primary)", "name": "Star Wars: Grogu (Mandalorian Apprentice)", "num": "75446", "imgs": ["./images/75446.webp"], "msrp": 129.99, "price": 80.99, "sPrice": 76.94, "pct": 37.7, "sPct": 40.8, "pcs": 1200, "cpp": 6.7, "sCpp": 6.4, "seller": "Target (1P) / Amazon ($80.99)", "stock": "Online & Pickup In-Stock", "ret": false, "url": "https://www.target.com/p/lego-star-wars-grogu-mandalorian-apprentice-building-toy-75446/-/A-94756893", "why": "Target Redsky verified IN_STOCK shipping & pickup Dec 21 at $80.99 ($76.94 / 40.8% off w/ Circle 5%, 6.4c/pc); RESTORED Amazon 1P (B0FMYVKFVT) backup at $80.99 on Brickset Dec 21!", "risk": "Dynamic Target promo pricing; confirm shipping or local store pickup stock.", "url2": "https://www.amazon.com/dp/B0FMYVKFVT", "lbl2": "Amazon $80.99"},
 {"id": 6, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch", "name": "Marvel: Fantastic Four H.E.R.B.I.E.", "num": "76339", "imgs": ["./images/76339.webp"], "msrp": 74.99, "price": 44.99, "sPrice": 44.99, "pct": 40.0, "sPct": 40.0, "pcs": 747, "cpp": 6.0, "sCpp": 6.0, "seller": "Amazon.com (1P) / Target ($44.99)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0G2T3J4M3", "why": "40.0% off 747-pc Fantastic Four: First Steps buildable H.E.R.B.I.E. (6.0¢/pc) verified live Dec 17 on Brickset Amazon 1P & Target Redsky ($42.74 w/ Circle 5%).", "risk": "Limited-time Amazon price drop.", "url2": "https://www.target.com/p/lego-marvel-the-fantastic-four-h-e-r-b-i-e-76339/-/A-95046367", "lbl2": "Target $44.99"},
 {"id": 23, "tier": 1, "ch": "LEGO.com", "cat": "LEGO.com 40% Sale (Flipped Primary • Retiring)", "name": "Icons Williams Racing FW14B", "num": "10353", "imgs": ["./images/10353.webp"], "msrp": 79.99, "price": 47.99, "sPrice": 47.99, "pct": 40.0, "sPct": 40.0, "pcs": 799, "cpp": 6.0, "sCpp": 6.0, "seller": "LEGO.com (Official)", "stock": "Available now (+ 5% Insiders)", "ret": true, "url": "https://www.lego.com/en-us/product/williams-racing-fw14b-nigel-mansell-10353", "why": "Flipped primary to LEGO.com Dec 22 after Amazon $44.79 dropped off Brickset Top 50! Verified Available now + Add to Bag on LEGO.com at $47.99 (40.0% off $79.99 MSRP, 6.0c/pc) + 5% Insiders points.", "risk": "Retiring soon; ships free at $35+."},
@@ -626,7 +676,7 @@ const DEALS=[
 {"id": 48, "tier": 1, "ch": "LEGO.com", "cat": "LEGO.com 40% Off Sale", "name": "BrickHeadz Fortnite: Drift & Raven", "num": "40884", "imgs": ["./images/40884.webp"], "msrp": 24.99, "price": 14.99, "sPrice": 14.99, "pct": 40.0, "sPct": 40.0, "pcs": 280, "cpp": 5.4, "sCpp": 5.4, "seller": "LEGO.com (Official)", "stock": "Online In-Stock (Add to Bag)", "ret": true, "url": "https://www.lego.com/en-us/product/drift-raven-figures-40884", "why": "40.0% off Fortnite BrickHeadz duo (5.4¢/pc) verified live Dec 17 on LEGO.com (Available now, canAddToBag=True) + 5% Insiders points.", "risk": "$35+ for free LEGO.com shipping."},
 {"id": 49, "tier": 1, "ch": "LEGO.com", "cat": "LEGO.com 40% Off Sale", "name": "LEGO Editions: 2026 U.S. Soccer Jersey", "num": "43033", "imgs": ["./images/43033.webp"], "msrp": 24.99, "price": 14.99, "sPrice": 14.99, "pct": 40.0, "sPct": 40.0, "pcs": 167, "cpp": 9.0, "sCpp": 9.0, "seller": "LEGO.com (Official)", "stock": "Online In-Stock (Add to Bag)", "ret": true, "url": "https://www.lego.com/en-us/product/2026-us-soccer-national-team-jersey-43033", "why": "40.0% off official 2026 U.S. Soccer display jersey verified live Dec 17 on LEGO.com (Available now, canAddToBag=True) + 5% Insiders points.", "risk": "$35+ for free LEGO.com shipping."},
 {"id": 58, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P Price Drop (Promoted T1)", "name": "Star Wars SMART Play: Luke's Landspeeder", "num": "75420", "imgs": ["./images/75420.webp"], "msrp": 39.99, "price": 23.99, "sPrice": 23.99, "pct": 40.0, "sPct": 40.0, "pcs": 215, "cpp": 11.2, "sCpp": 11.2, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0FMYWMB4X", "why": "Holding $23.99 (40.0% off, 11.2¢/pc) verified live Dec 17 on Brickset Amazon 1P (Ships from & Sold by Amazon.com).", "risk": "SMART Brick sold separately."},
-{"id": 170, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P 40.0% Drop (Restored Dec 23)", "name": "Marvel: Miles Morales Mech vs. Spider-Man 2099", "num": "76337", "imgs": ["./images/76337.webp"], "msrp": 14.99, "price": 8.99, "sPrice": 8.99, "pct": 40.0, "sPct": 40.0, "pcs": 135, "cpp": 6.7, "sCpp": 6.7, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0FMS81CZK", "why": "Restored Dec 23! Verified live on Brickset #12 & Amazon 1P PDP (Ships from & Sold by Amazon.com In Stock) at $8.99 (40.0% off $14.99 MSRP, 6.7c/pc across 135 pcs).", "risk": "Sub-$10 add-on item for Amazon $35+ free shipping (or Prime)."},
+{"id": 170, "tier": 1, "newToday": true, "newKind": "Restored", "ch": "Amazon", "cat": "Amazon 1P 40.0% Drop (Restored Dec 23)", "name": "Marvel: Miles Morales Mech vs. Spider-Man 2099", "num": "76337", "imgs": ["./images/76337.webp"], "msrp": 14.99, "price": 8.99, "sPrice": 8.99, "pct": 40.0, "sPct": 40.0, "pcs": 135, "cpp": 6.7, "sCpp": 6.7, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0FMS81CZK", "why": "Restored Dec 23! Verified live on Brickset #12 & Amazon 1P PDP (Ships from & Sold by Amazon.com In Stock) at $8.99 (40.0% off $14.99 MSRP, 6.7c/pc across 135 pcs).", "risk": "Sub-$10 add-on item for Amazon $35+ free shipping (or Prime)."},
 {"id": 57, "tier": 1, "ch": "Walmart", "cat": "Walmart 1P / Amazon 1P 37.5% Off", "name": "Disney Moana 2: Kakamora", "num": "43293", "imgs": ["./images/43293.webp"], "msrp": 39.99, "price": 25.0, "sPrice": 25.0, "pct": 37.5, "sPct": 37.5, "pcs": 407, "cpp": 6.1, "sCpp": 6.1, "seller": "Walmart.com (1P) / Amazon.com ($25.00)", "stock": "Online In-Stock", "ret": false, "url": "https://www.walmart.com/ip/LEGO-Disney-Moana-Kakamora-Building-Toy-Girls-Boys-Ages-9-Girls-Bedroom-Desk-Shelf-D-cor-Display-Disney-Gift-Birthdays-43293/18703607777", "why": "Verified live Dec 22! Walmart 1P IN_STOCK at $25.00 (37.5% off $39.99 MSRP, 6.1c/pc) & matched by Amazon 1P at $25.00. Prior Walmart Cash promo expired Dec 22 (Slickdeals 20559525 expired & __NEXT_DATA__ rewards=null).", "risk": "Ships free at $35+ (or Prime at Amazon $25.00).", "url2": "https://www.amazon.com/dp/B0G2T2742B", "lbl2": "Amazon $25.00"},
 {"id": 33, "tier": 1, "ch": "Reddit", "cat": "Pillar 3: r/Legomarket PayPal G&S", "name": "Wicked: Welcome to Emerald City (Sealed)", "num": "75684", "imgs": ["./images/75684.webp"], "msrp": 99.99, "price": 62.68, "sPrice": 62.68, "pct": 37.3, "sPct": 37.3, "pcs": 945, "cpp": 6.6, "sCpp": 6.6, "seller": "r/Legomarket — u/jl2259 ([US-NJ], PayPal G&S)", "stock": "Active [US-NJ] (+ ship)", "ret": false, "url": "https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/", "why": "37.3% off MSRP incl. PayPal G&S fees ($60 base + $2.68 G&S) at 6.6¢/pc.", "risk": "Factor ~$10–$12 shipping unless bundled; verify updated timestamp photo; verify unsold status, timestamp photo & PayPal G&S only."},
 {"id": 159, "tier": 1, "ch": "Amazon", "cat": "Amazon 1P 37.0% Doorbuster (Restored Dec 22)", "name": "Star Wars: Grogu with Hover Pram", "num": "75403", "imgs": ["./images/75403.webp"], "msrp": 99.99, "price": 62.99, "sPrice": 62.99, "pcs": 1048, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0DHLH39JV", "why": "Restored Dec 22 on Brickset Amazon US Top 15 (#15 at $62.99 = 37.0% off $99.99 MSRP, 6.0c/pc across 1,048 pcs) & corroborated on Brickfact ($61.83-$62.99).", "risk": "Confirm Ships from & Sold by Amazon.com in buybox before checkout.", "pct": 37.0, "sPct": 37.0, "cpp": 6.0, "sCpp": 6.0},
@@ -668,7 +718,7 @@ const DEALS=[
 {"id": 123, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch (New Dec 17)", "name": "Star Wars: Battle Droid with STAP", "num": "75428", "imgs": ["./images/75428.webp"], "msrp": 139.99, "price": 99.98, "sPrice": 99.98, "pct": 28.6, "sPct": 28.6, "pcs": 1088, "cpp": 9.2, "sCpp": 9.2, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW6VY43", "why": "New Dec 17 Brickset Amazon 1P! $40.01 off (28.6%) 1,088-pc Episode I buildable Battle Droid & STAP speeder display model (Ships from and sold by Amazon.com).", "risk": "Dynamic Amazon 1P pricing."},
 {"id": 108, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch (New Dec 16)", "name": "Disney: Cruella De Vil's Car", "num": "43277", "imgs": ["./images/43277.webp"], "msrp": 49.99, "price": 35.98, "sPrice": 35.98, "pct": 28.0, "sPct": 28.0, "pcs": 378, "cpp": 9.5, "sCpp": 9.5, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW7WXDF", "why": "New Dec 16 Brickset Amazon 1P! 28.0% off 378-pc 101 Dalmatians classic roadster w/ Cruella minifigure & puppy (9.5¢/pc).", "risk": "Dynamic Amazon 1P pricing."},
 {"id": 109, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch (New Dec 16)", "name": "Super Mario: Adventures with Interactive LEGO Peach", "num": "71441", "imgs": ["./images/71441.webp"], "msrp": 49.99, "price": 35.98, "sPrice": 35.98, "pct": 28.0, "sPct": 28.0, "pcs": 208, "cpp": 17.3, "sCpp": 17.3, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0CV2CNDYZ", "why": "New Dec 16 Brickset Amazon 1P & Slickdeals Dec 16! 28.0% off ($14 off) interactive electronic LEGO Peach starter course w/ Lakitu, Yellow Toad, & Lava Bubble.", "risk": "Includes electronic Peach figure (higher ¢/pc due to electronics)."},
-{"id": 171, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P 27.3% Off (Restored Dec 23)", "name": "Minecraft: The Pickaxe Mine", "num": "21277", "imgs": ["./images/21277.webp"], "msrp": 54.99, "price": 39.98, "sPrice": 39.98, "pct": 27.3, "sPct": 27.3, "pcs": 530, "cpp": 7.5, "sCpp": 7.5, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Ships Dec 30-Jan 5)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW31G62", "why": "Restored Dec 23! After flipping 3P Dec 21, live Amazon PDP & Brickset confirm Ships from & Sold by Amazon.com is back at $39.98 (27.3% off $54.99 MSRP, 7.5c/pc across 530 pcs).", "risk": "Post-Christmas delivery window (Dec 30 - Jan 5); verify Amazon.com in buybox."},
+{"id": 171, "tier": 2, "newToday": true, "newKind": "Restored", "ch": "Amazon", "cat": "Amazon 1P 27.3% Off (Restored Dec 23)", "name": "Minecraft: The Pickaxe Mine", "num": "21277", "imgs": ["./images/21277.webp"], "msrp": 54.99, "price": 39.98, "sPrice": 39.98, "pct": 27.3, "sPct": 27.3, "pcs": 530, "cpp": 7.5, "sCpp": 7.5, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Ships Dec 30-Jan 5)", "ret": false, "url": "https://www.amazon.com/dp/B0DRW31G62", "why": "Restored Dec 23! After flipping 3P Dec 21, live Amazon PDP & Brickset confirm Ships from & Sold by Amazon.com is back at $39.98 (27.3% off $54.99 MSRP, 7.5c/pc across 530 pcs).", "risk": "Post-Christmas delivery window (Dec 30 - Jan 5); verify Amazon.com in buybox."},
 {"id": 78, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch", "name": "Creator 3-in-1: Flowers in Watering Can", "num": "31149", "imgs": ["./images/31149.webp"], "msrp": 29.99, "price": 22.49, "sPrice": 22.49, "pct": 25.0, "sPct": 25.0, "pcs": 420, "cpp": 5.4, "sCpp": 5.4, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0CGY55BW7", "why": "25.0% off 420-pc Creator botanical display at 5.4¢/pc verified live Dec 17 on Brickset Amazon 1P.", "risk": "Clears exact 25.0% Gate 2 bar."},
 {"id": 79, "tier": 2, "ch": "B&N", "cat": "Barnes & Noble 25% Off (Flipped Primary)", "name": "Friends: Pony Ranch & Stable", "num": "42654", "imgs": ["./images/42654.webp"], "msrp": 69.99, "price": 52.49, "sPrice": 52.49, "pct": 25.0, "sPct": 25.0, "pcs": 727, "cpp": 7.2, "sCpp": 7.2, "seller": "Barnes & Noble (1P)", "stock": "Online In-Stock", "ret": false, "url": "https://www.barnesandnoble.com/w/lego-friends-pony-ranch-stable-42654-lego-systems-inc/1147873067?ean=0673419404518", "why": "Flipped primary to Barnes & Noble 1P Dec 20! Verified schema.org/InStock online at $52.49 (25.0% off $69.99 MSRP, 7.2c/pc) thru Dec 26 after Amazon B0DRW5B52V dropped buybox.", "risk": "Clears exact 25.0% Gate 2 bar."},
 {"id": 80, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch", "name": "Disney: Snow White's Jewellery Box", "num": "43276", "imgs": ["./images/43276.webp"], "msrp": 44.99, "price": 33.74, "sPrice": 33.74, "pct": 25.0, "sPct": 25.0, "pcs": 358, "cpp": 9.4, "sCpp": 9.4, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0CPQQ4RHX", "why": "25.0% off 358-pc Disney jewelry box w/ Snow White & Evil Queen mini-dolls verified live Dec 17 on Brickset Amazon 1P.", "risk": "Clears exact 25.0% Gate 2 bar."},
@@ -680,7 +730,7 @@ const DEALS=[
 {"id": 126, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P Bargain Watch (Demoted T2)", "name": "DUPLO: Discovery Forest with Wild Animals", "num": "10480", "imgs": ["./images/10480.webp"], "msrp": 79.99, "price": 59.99, "sPrice": 59.99, "pct": 25.0, "sPct": 25.0, "pcs": 131, "cpp": 45.8, "sCpp": 45.8, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Prime)", "ret": false, "url": "https://www.amazon.com/dp/B0G2T2MZSW", "why": "Demoted Tier 1 -> Tier 2 Dec 21 after Amazon 1P (B0G2T2MZSW) rose $47.99 -> $59.99 (25.0% off $79.99 MSRP, verified live on Brickset Dec 21).", "risk": "DUPLO big-mold c/pc exception; clears exact 25.0% Gate 2 bar."},
 {"id": 145, "ch": "B&N", "cat": "Barnes & Noble 25% Off (Retired, New Dec 20)", "name": "Classic: Creative Pets", "num": "11034", "imgs": ["./images/11034.webp"], "msrp": 34.99, "price": 26.24, "sPrice": 26.24, "pcs": 450, "seller": "Barnes & Noble (1P)", "stock": "Online In-Stock", "ret": true, "url": "https://www.barnesandnoble.com/w/lego-classic-creative-pets-11034-lego-systems-inc/1144106841?ean=0673419388160", "why": "Verified schema.org/InStock online Dec 20 via B&N 25% Off Select LEGO (thru Dec 26) at $26.24 (25.0% off $34.99 MSRP, 5.8c/pc across 450 pcs; retired Dec 2025).", "risk": "Order $75+ (pair w/ another B&N LEGO set) for Free Metal Minifigure Bookends.", "pct": 25.0, "sPct": 25.0, "cpp": 5.8, "sCpp": 5.8, "tier": 2},
 {"id": 146, "ch": "B&N", "cat": "Barnes & Noble 25% Off (Retired, New Dec 20)", "name": "DREAMZzz: Mateo and the Z-Blob Action Race Car", "num": "71491", "imgs": ["./images/71491.webp"], "msrp": 49.99, "price": 37.49, "sPrice": 37.49, "pcs": 485, "seller": "Barnes & Noble (1P)", "stock": "Online In-Stock", "ret": true, "url": "https://www.barnesandnoble.com/w/lego-dreamzzzz-mateo-and-the-z-blob-action-race-car-71491-lego-systems-inc/1146709995?ean=0673419403337", "why": "Verified schema.org/InStock online Dec 20 via B&N 25% Off Select LEGO (thru Dec 26) at $37.49 (25.0% off $49.99 MSRP, 7.7c/pc across 485 pcs; retired Nov 2025).", "risk": "Order $75+ (pair w/ another B&N LEGO set) for Free Metal Minifigure Bookends.", "pct": 25.0, "sPct": 25.0, "cpp": 7.7, "sCpp": 7.7, "tier": 2},
-{"id": 172, "tier": 2, "ch": "Amazon", "cat": "Amazon 1P 25.0% Off (Restored Dec 23)", "name": "Gabby's Dollhouse: Kitty Fairy's Garden House", "num": "11212", "imgs": ["./images/11212.webp"], "msrp": 14.99, "price": 11.24, "sPrice": 11.24, "pct": 25.0, "sPct": 25.0, "pcs": 103, "cpp": 10.9, "sCpp": 10.9, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Only 13 left)", "ret": false, "url": "https://www.amazon.com/dp/B0G2T3VBKF", "why": "Restored Dec 23! Verified live on Brickset #50 & Amazon 1P PDP (Ships from & Sold by Amazon.com) at $11.24 (25.0% off $14.99 MSRP, 103 pcs).", "risk": "Only 13 left in stock; clears exact 25.0% Gate 2 bar."}
+{"id": 172, "tier": 2, "newToday": true, "newKind": "Restored", "ch": "Amazon", "cat": "Amazon 1P 25.0% Off (Restored Dec 23)", "name": "Gabby's Dollhouse: Kitty Fairy's Garden House", "num": "11212", "imgs": ["./images/11212.webp"], "msrp": 14.99, "price": 11.24, "sPrice": 11.24, "pct": 25.0, "sPct": 25.0, "pcs": 103, "cpp": 10.9, "sCpp": 10.9, "seller": "Amazon.com (1P)", "stock": "Online In-Stock (Only 13 left)", "ret": false, "url": "https://www.amazon.com/dp/B0G2T3VBKF", "why": "Restored Dec 23! Verified live on Brickset #50 & Amazon 1P PDP (Ships from & Sold by Amazon.com) at $11.24 (25.0% off $14.99 MSRP, 103 pcs).", "risk": "Only 13 left in stock; clears exact 25.0% Gate 2 bar."}
 ];
 
 let ch="All",view="card",onlySaved=false;
@@ -690,9 +740,10 @@ try{
   savedIds=new Set(JSON.parse(localStorage.getItem("legoSavedDeals")||"[]").filter(id=>validIds.has(id)));
   localStorage.setItem("legoSavedDeals",JSON.stringify([...savedIds]));
 }catch(e){}
-const channels=["All","Amazon","Target","Walmart","LEGO.com","Best Buy","B&N","Costco","Reddit"];
+const channels=["All","New Today","Amazon","Target","Walmart","LEGO.com","Best Buy","B&N","Costco","Reddit"];
 function matchesChannel(d,c){
   if(c==="All") return true;
+  if(c==="New Today") return !!d.newToday;
   if(d.ch===c) return true;
   if(c==="Amazon"&&d.url2&&d.url2.includes("amazon.com")) return true;
   if(c==="Target"&&d.url2&&d.url2.includes("target.com")) return true;
@@ -805,7 +856,43 @@ function resetAllFilters(){
   render();
 }
 
+function renderNewToday(){
+  const st=document.getElementById("stackChk").checked;
+  const ntList=DEALS.filter(d=>d.newToday).sort((a,b)=>(st?b.sPct:b.pct)-(st?a.sPct:a.pct));
+  document.getElementById("ntCnt").textContent=ntList.length;
+  const fb=document.getElementById("ntFilterBtn");
+  fb.textContent=(!onlySaved&&ch==="New Today")?"Showing New Only (Reset)":"Filter All to New Today";
+  document.getElementById("newTodayOut").innerHTML=ntList.map(d=>{
+    const m=formatDealMetrics(d,st);
+    const fav=savedIds.has(d.id);
+    const isNew=d.newKind==="New";
+    return `<article class="nt-card" data-open="${d.id}">
+      <div class="nt-stage">
+        <img src="${d.imgs[0]}" alt="LEGO ${d.num} ${d.name}" width="640" height="480" decoding="async">
+        <span class="pct-badge">${m.badgeTxt}</span>
+        <span class="nt-kind ${isNew?"nt-kind-new":"nt-kind-rest"}">${isNew?"New":"Restored"}</span>
+        <button type="button" class="fav-btn ${fav?"saved":""}" data-fav="${d.id}" aria-label="${fav?"Remove from saved":"Save deal"}">${fav?"♥":"♡"}</button>
+      </div>
+      <div class="nt-body">
+        <div class="eyebrow">
+          <span class="b ${d.tier===1?"b-t1":"b-t2"}">T${d.tier}</span>
+          <span class="b b-ch">${d.ch}</span>
+          <span class="set-tag mono">#${d.num}</span>
+        </div>
+        <h3 class="nt-title">${d.name}</h3>
+        <div class="nt-price"><b>$${m.p.toFixed(2)}</b> <s>${m.msrpLbl}</s> <span class="sub">${m.cp.toFixed(1)}¢/pc</span></div>
+        <div class="nt-sub">${d.stock}</div>
+        <div class="nt-foot">
+          <a class="btn-go" style="padding:6px 8px;font-size:.77rem" href="${d.url}" target="_blank" rel="noopener noreferrer">Deal ↗</a>
+          <button type="button" class="btn-alt" style="padding:6px 8px;font-size:.76rem" data-open="${d.id}">Info</button>
+        </div>
+      </div>
+    </article>`;
+  }).join("");
+}
+
 function render(){
+  renderNewToday();
   const qEl=document.getElementById("q");
   const q=qEl.value.trim().toLowerCase();
   document.getElementById("qClr").classList.toggle("show",q.length>0);
@@ -849,6 +936,7 @@ function render(){
         <div class="eyebrow">
           <span class="b ${d.tier===1?"b-t1":"b-t2"}">Tier ${d.tier}</span>
           <span class="b b-ch">${d.ch}</span>
+          ${d.newToday?`<span class="b ${d.newKind==="New"?"b-new":"b-rest"}">${d.newKind==="New"?"New Today":"Restored"}</span>`:''}
           ${d.ret?'<span class="b b-ret">Retiring</span>':''}
           <span class="set-tag mono">#${d.num}</span>
         </div>
@@ -874,7 +962,7 @@ function render(){
     out.innerHTML=`<table><thead><tr><th>Photo</th><th>Set</th><th>MSRP</th><th>${st?"Stacked":"Cash"}</th><th>% Off</th><th>¢/pc</th><th>Channel &amp; Stock</th><th>Action</th></tr></thead><tbody>`+
       list.map(d=>{
         const m=formatDealMetrics(d,st);
-        return `<tr><td><img class="t-thumb" src="${d.imgs[0]}" alt="${d.num}" width="56" height="42" loading="lazy" decoding="async"></td><td><b>${d.name}</b> (<code class="mono">${d.num}</code>)<br><span class="sub">Tier ${d.tier} • ${d.pcs.toLocaleString()} pcs</span></td><td>${m.msrpLbl}</td><td><b>$${m.p.toFixed(2)}</b></td><td style="color:var(--acc);font-weight:800">${m.tblPctTxt}</td><td>${m.cp.toFixed(1)}¢</td><td>${d.seller}<br><span class="sub">${d.stock}</span></td><td><div style="display:flex;gap:5px"><a class="btn-go" style="padding:6px 10px" href="${d.url}" target="_blank" rel="noopener noreferrer">Go ↗</a><button type="button" class="btn-alt" style="padding:6px 9px" data-open="${d.id}">Info</button></div></td></tr>`;
+        return `<tr><td><img class="t-thumb" src="${d.imgs[0]}" alt="${d.num}" width="56" height="42" loading="lazy" decoding="async"></td><td><b>${d.name}</b> (<code class="mono">${d.num}</code>)${d.newToday?` <span class="b ${d.newKind==="New"?"b-new":"b-rest"}">${d.newKind==="New"?"New":"Restored"}</span>`:''}<br><span class="sub">Tier ${d.tier} • ${d.pcs.toLocaleString()} pcs</span></td><td>${m.msrpLbl}</td><td><b>$${m.p.toFixed(2)}</b></td><td style="color:var(--acc);font-weight:800">${m.tblPctTxt}</td><td>${m.cp.toFixed(1)}¢</td><td>${d.seller}<br><span class="sub">${d.stock}</span></td><td><div style="display:flex;gap:5px"><a class="btn-go" style="padding:6px 10px" href="${d.url}" target="_blank" rel="noopener noreferrer">Go ↗</a><button type="button" class="btn-alt" style="padding:6px 9px" data-open="${d.id}">Info</button></div></td></tr>`;
       }).join("")+"</tbody></table>";
   }
 }
@@ -884,6 +972,47 @@ document.querySelector(".spotlight").addEventListener("click",(e)=>{
   const sp=e.target.closest("[data-spot]");
   if(sp) openDetail(+sp.dataset.spot);
 });
+
+document.getElementById("newTodayOut").addEventListener("click",(e)=>{
+  if(e.target.closest("a")) return;
+  const favBtn=e.target.closest("[data-fav]");
+  if(favBtn){
+    const id=+favBtn.dataset.fav;
+    if(savedIds.has(id)) savedIds.delete(id); else savedIds.add(id);
+    updateSavedCount();
+    render();
+    return;
+  }
+  const openEl=e.target.closest("[data-open]")||e.target.closest(".nt-card");
+  if(openEl) openDetail(+openEl.dataset.open);
+});
+document.getElementById("ntFilterBtn").onclick=()=>{
+  onlySaved=false;
+  ch=(ch==="New Today")?"All":"New Today";
+  syncNavState();
+  render();
+};
+document.getElementById("ntToggleBtn").onclick=()=>{
+  const sec=document.getElementById("newTodaySec");
+  const collapsed=sec.classList.toggle("collapsed");
+  const btn=document.getElementById("ntToggleBtn");
+  btn.setAttribute("aria-expanded",String(!collapsed));
+  btn.textContent=collapsed?"Show New Today":"Hide";
+};
+const kpiRefresh=document.getElementById("kpiRefresh");
+const jumpToNewToday=()=>{
+  activateTab(document.getElementById("tabBtn-deals"),{scroll:false});
+  const sec=document.getElementById("newTodaySec");
+  if(sec.classList.contains("collapsed")){
+    sec.classList.remove("collapsed");
+    const btn=document.getElementById("ntToggleBtn");
+    btn.setAttribute("aria-expanded","true");
+    btn.textContent="Hide";
+  }
+  sec.scrollIntoView({behavior:"smooth",block:"start"});
+};
+kpiRefresh.onclick=jumpToNewToday;
+kpiRefresh.addEventListener("keydown",(e)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jumpToNewToday();}});
 
 document.getElementById("dealsOut").addEventListener("click",(e)=>{
   const favBtn=e.target.closest("[data-fav]");

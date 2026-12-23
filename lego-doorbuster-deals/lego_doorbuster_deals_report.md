@@ -23,6 +23,18 @@
 
 ---
 
+## New Today — December 23, 2026 (5 Deals: 1 New • 4 Restored)
+
+| ID | Set | Status | Tier | Name | Channel | MSRP | Cash | Stacked | Stack % | Pcs | ¢/pc | Link |
+|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|---|
+| 168 | `60455` | Restored | T1 | City: Police Motorcycle Chase | Amazon.com (1P) | $9.99 | $5.00 | $5.00 | 49.9% | 65 | 7.7¢ | [Amazon](https://www.amazon.com/dp/B0DRW5NFHG) |
+| 169 | `21591` | **New** | T1 | Minecraft: The Twisted Warden Battle | Target (1P) | $59.99 | $35.99 | $34.19 | 43.0% | 438 | 7.8¢ | [Target](https://www.target.com/p/lego-minecraft-the-twisted-warden-battle-21591/-/A-95046273) |
+| 170 | `76337` | Restored | T1 | Marvel: Miles Morales Mech vs. Spider-Man 2099 | Amazon.com (1P) | $14.99 | $8.99 | $8.99 | 40.0% | 135 | 6.7¢ | [Amazon](https://www.amazon.com/dp/B0FMS81CZK) |
+| 171 | `21277` | Restored | T2 | Minecraft: The Pickaxe Mine | Amazon.com (1P) | $54.99 | $39.98 | $39.98 | 27.3% | 530 | 7.5¢ | [Amazon](https://www.amazon.com/dp/B0DRW31G62) |
+| 172 | `11212` | Restored | T2 | Gabby's Dollhouse: Kitty Fairy's Garden House | Amazon.com (1P) | $14.99 | $11.24 | $11.24 | 25.0% | 103 | 10.9¢ | [Amazon](https://www.amazon.com/dp/B0G2T3VBKF) |
+
+---
+
 ## Tier 1 Doorbusters (>=35.0% Cash Off or >=40.0% Verified Stack — 33 Deals)
 
 | ID | Set | Name | Channel | MSRP | Cash | Stacked | Cash % | Stack % | Pcs | ¢/pc (Stack) | Link |
