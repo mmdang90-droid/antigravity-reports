@@ -1,5 +1,151 @@
 # Post-Website Design & Link QA Audit — LEGO Doorbuster Deals (Dec 23, 2026)
 
+## Pass 3 — Mobile Overlap Fix & KPI Copy Re-Verification (`357c531`, Dec 23, 2026)
+
+**Audit Date:** December 23, 2026  
+**Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
+**Commit Audited:** `357c531` (`fix(lego): prevent mobile New Today badge overlap and clarify KPI cash/Circle`)  
+**Target Live URL:** `https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` (`HTTP 200 OK`, `168,738` bytes, verified `flex:0 0 108px` and `$34.19 Circle` live on Poll #4)
+
+**Final Verdict:**
+- **`DESIGN_QA_APPROVED: YES`**
+- **`LINK_CHECKER_APPROVED: YES`**
+
+---
+
+### 1. Visual Re-Verification Scorecard (Fresh Headless Chrome CDP Screenshots)
+
+| View | Screenshot | Viewport / Config | Overflow | Console / Page Errors | Score |
+|---|---|---|---|---|---|
+| **Desktop Light (Top + KPI + NT)** | `qa_p3_desktop_light_top.png` | `1440×900`, `?theme=light` | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.8 / 10** |
+| **Desktop Dark (Top + KPI + NT)** | `qa_p3_desktop_dark_top.png` | `1440×900`, `?theme=dark` (`rgb(9, 13, 22)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Mobile Light (Top + KPI)** | `qa_p3_mobile_390_light_top.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.4 / 10** |
+| **Mobile Light (NT Grid)** | `qa_p3_mobile_390_light_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+| **Mobile Dark (NT Grid)** | `qa_p3_mobile_390_dark_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+
+### 2. Mobile `390px` `.nt-stage` Before → After Metrics (All 5/5 Cards)
+
+| Metric | Pass 2 (`67c59e5`) | Pass 3 (`357c531`) | Status |
+|---|---|---|---|
+| **`.nt-stage` Dimensions** | `96×72 px` (`4/3`) | **`108×108 px` (`1/1`)** | Fixed |
+| **`.pct-badge` Size** | `58×23 px` | **`48×18 px`** | Fixed |
+| **`.fav-btn` Size** | `28×28 px` | **`24×24 px`** | Fixed |
+| **`.nt-kind` Size** | `69×19 px` (`RESTORED`) / `37×19 px` (`NEW`) | **`57×15 px` / `30×15 px`** | Fixed |
+| **Gap `.pct-badge` ↔ `.fav-btn`** | **`-1.8 px` (Overlap)** | **`+28.4 px` clear gap** | **PASS (5/5)** |
+| **`pctOverlapsFav` / `pctOverlapsKind` / `favOverlapsKind`** | `true` / `false` / `false` | **`false` / `false` / `false`** | **PASS (5/5)** |
+| **Overlay Coverage % of Stage** | `41%` (`#21591`) – `49%` (`RESTORED`) | **`16%` (`#21591`) – `20%` (`RESTORED`)** | **PASS (5/5)** |
+| **Images Loaded (`complete && naturalWidth > 0`)** | `5/5` | **`5/5`** | **PASS** |
+| **Horizontal Overflow / Console / Page Errors** | `0px` / `0` / `0` | **`0px` / `0` / `0`** | **PASS** |
+
+- **KPI Copy Clarification (`#kpiRefresh`):** Renders cleanly as `DEC 23 REFRESH` / **`21591 $35.99 cash • AMZ`** / **`$34.19 Circle • 5 Added • 7 Purged ↓`** on both Desktop Light/Dark and Mobile `390px` (zero clipping or overflow).
+- **Links & `.webp` Delta Integrity:** Exact `diff` against Pass 2 HTML confirms `webpCount: 86` (`webpsMatch: true`), `urlCount: 118` (`urlsMatch: true`), and `proxies: 0` — zero URL or asset changes, so Pass 2's full HTTP & `search_web` verification (`90/90` `.webp` `200 OK`, `5/5` New Today URLs `200 OK`, `102` direct `200 OK` + `14` bot-gated corroborated live, `125/125` rendered external `<a>` tags secured, `0` 404s) remains 100% valid.
+- **Minor Non-Blocking Carry-Over Notes:** Pre-existing mobile podium `#2` title truncates as `Moana 2: Kakamora Barge (4...` at `390px`; tablet `768px` wraps the 5th tab (`Audit Log (67)`) to a second row cleanly.
+
+```text
+DESIGN_QA_APPROVED: YES
+LINK_CHECKER_APPROVED: YES
+```
+
+---
+
+## Pass 2 History — "New Today" Showcase Verification (`67c59e5`, Dec 23, 2026)
+
+**Audit Date:** December 23, 2026  
+**Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
+**Commit Audited:** `67c59e5` (`feat(lego): add New Today showcase section and filter pill`)  
+**Target Live URLs:**
+- **Dashboard:** `https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` (`HTTP 200 OK`, `168,486` bytes, contains `id="newTodaySec"`)
+- **Hub:** `https://mmdang90-droid.github.io/antigravity-reports/` (`HTTP 200 OK`, `12,619` bytes, contains `"New Today showcase"`)
+
+**Pass 2 Verdict:**
+- **`DESIGN_QA_APPROVED: NO`** *(1 High-severity mobile `390px` badge overlap defect inside `.nt-stage`)*
+- **`LINK_CHECKER_APPROVED: YES`**
+
+---
+
+### 1. Visual Design & UX Scorecard (Headless Chrome CDP Screenshots)
+
+Captured via `chrome.exe` (`--headless=new`) + Node.js `v26.14.0` native WebSocket CDP (`Emulation.setDeviceMetricsOverride` for mobile):
+
+| View | Screenshot | Viewport / Config | Overflow | Console / Page Errors | Score |
+|---|---|---|---|---|---|
+| **Desktop Light (Top + NT)** | `qa_desktop_light_top.png` | `1440×900`, `?theme=light` | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Desktop Light (NT + Filter)** | `qa_desktop_light_nt.png` | `1440×900`, scrolled to `#newTodaySec` | Pass | `0` | **9.7 / 10** |
+| **Desktop Dark (Top + NT)** | `qa_desktop_dark_top.png` | `1440×900`, `?theme=dark` (`rgb(9, 13, 22)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.6 / 10** |
+| **Desktop Dark (NT + Filter)** | `qa_desktop_dark_nt.png` | `1440×900`, scrolled to `#newTodaySec` | Pass | `0` | **9.6 / 10** |
+| **New Today Modal (`#21591`)** | `qa_nt_modal.png` | `1440×900`, `<dialog id="dealDlg">` | Centered + blur | `0` | **9.7 / 10** |
+| **Tablet (3-Col NT Grid)** | `qa_tablet_768_nt.png` | `768×1024`, `.nt-grid` 3×`221.7px` | Pass | `0` | **9.4 / 10** |
+| **Mobile Light (Top)** | `qa_mobile_390_light_top.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **8.8 / 10** |
+| **Mobile Light (NT Grid)** | `qa_mobile_390_light_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **6.9 / 10** *(Defect)* |
+| **Mobile Dark (NT Grid)** | `qa_mobile_390_dark_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **6.9 / 10** *(Defect)* |
+| **Hub Index (Top + LEGO)** | `qa_hub_1440.png` / `qa_hub_1440_lego.png` | `1440×900`, `?theme=light` | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.6 / 10** |
+
+#### Visual Findings & Defects
+- **Pass — Desktop 5-Column `.nt-grid` (`1440px`):** `5 × 242.4px` cards render cleanly, balanced, and uncramped in both Light and Dark modes (`#newTodaySec` height `432px`, `0` overflowing cards). Emerald top accent border, `NEW TODAY` pill, `RESTORED`/`NEW` chips, and CTA buttons (`Deal ↗` / `Info`) align cleanly.
+- **Pass — Dark Mode Contrast:** `#newTodaySec` (`rgb(17, 24, 39)`), `.nt-card` (`rgb(26, 34, 52)`), and text (`rgb(241, 245, 249)`) remain crisp and high-contrast while studio packshot tiles stay light for dark-brick legibility.
+- **Pass — Hub Update:** Full LEGO card (`qa_hub_1440_lego.png`) renders all 4 `.webp` thumbnails (`77079`, `43258`, `40743`, `21591`) and `"Photo-first interactive storefront with a New Today showcase covering 81 verified 1P retail..."` cleanly.
+- **[HIGH DEFECT — FAIL] Mobile `390px` Overlay Collision & Photo Crowding in `.nt-stage`:**
+  - At `@media(max-width:480px)`, `.nt-stage` shrinks to **`96×72px`** (`aspect-ratio: 4/3`) while retaining full-size desktop overlays:
+    - `.pct-badge` (`58×23px`, `left: 6px`) right edge = `64px`
+    - `.fav-btn` (`28×28px`, `right: 6px`) left edge = `62px`
+    - **Measured overlap:** **`gapPctFav: -1.8px` (`pctOverlapsFav: true`) on all `5/5` New Today cards.**
+    - `.nt-kind` (`69×19px` `RESTORED`, `37×19px` `NEW`) + top overlays cover **`49%` of the thumbnail area** on `#60455`, `#76337`, `#21277`, `#11212` and **`41%`** on `#21591`.
+  - **Recommended CSS Fix:** Inside `@media(max-width:480px)`, enlarge `.nt-stage` to a `108×108px` (`aspect-ratio: 1/1`) tile and downsize the floating overlays (or move `.nt-kind` / `.fav-btn` out of the photo stage into the text column):
+    ```css
+    @media(max-width:480px){
+      .nt-stage{width:108px;flex:0 0 108px;aspect-ratio:1/1;padding:4px}
+      .nt-stage .pct-badge{top:4px;left:4px;font-size:.6rem;padding:2px 5px}
+      .nt-stage .fav-btn{top:4px;right:4px;width:24px;height:24px;font-size:.78rem}
+      .nt-kind{bottom:4px;left:4px;font-size:.55rem;padding:1px 4px}
+    }
+    ```
+    *Note:* That yields a `~29px` clear gap between `.pct-badge` and `.fav-btn` and reduces overlay coverage from `49%` to `~20%` (even cleaner if `.nt-kind` moves into the `T1 AMAZON` metadata row on mobile).
+- **Low-Severity Polish Notes (Non-Blocking):**
+  1. `#kpiRefresh` displays `21591 $35.99 • AMZ Restores` (cash price) directly above the New Today card defaulting to `$34.19` (`Stacked Prices` checked). Accurate, but slightly clearer if labeled `$35.99 cash ($34.19 Circle)`.
+  2. Pre-existing mobile podium `#2` title (`Moana 2: Kakamora Barge (4...`) truncates the set number at `390px`.
+  3. At `768px` tablet width, the 5th tab (`Audit Log (67)`) wraps alone onto a second row (cosmetic only; `0px` overflow).
+
+---
+
+### 2. Runtime, Data Counts & Interactive Controls (Pass 2)
+
+- **Health:** `0` console errors, `0` page errors, `0` network failures, `107/107` Dashboard `<img>` and `4/4` Hub `<img>` loaded (`complete === true && naturalWidth > 0`).
+- **Exact Counts:** `81` active deals (`33` Tier 1, `48` Tier 2), `5` New Today deals (`#60455`, `#21591`, `#76337`, `#21277`, `#11212`), `10` channel pills including `New Today (5)`.
+- **Interactive New Today Controls:**
+  - `#ntFilterBtn`: Filters main grid to `Showing 5 of 81 verified deals` (`60455`, `21591`, `76337`, `21277`, `11212`), toggles button text to `Showing New Only (Reset)`, clicking again restores `81`.
+  - `#ntToggleBtn`: Collapses `.nt-grid` (`display: none`, height `0`, label `Show New Today`) and expands back (`display: grid`, height `342px`, label `Hide`).
+  - `New Today (5)` channel pill: Filters `#dealsOut` to `Showing 5 of 81 verified deals`.
+  - `#stackChk`: Toggles `#21591` inside `#newTodaySec` live between **`$34.19` (`-43.0%`, `7.8¢/pc`)** and **`$35.99` (`-40.0%`, `8.2¢/pc`)**.
+  - `<dialog id="dealDlg">`: Clicking `#21591` New Today card opens modal (`open: true`, title `Minecraft: The Twisted Warden Battle`, `$34.19` stacked / `$35.99` base cash, `438 pcs`), closes cleanly (`open: false`).
+  - `#kpiRefresh`: Scrolls directly to `#newTodaySec` (`scrollY: 426`, `ntTop: 0`).
+  - Watchlist heart on New Today card: Increments `#savedCnt` to `1`.
+  - Existing controls: `#tierF` (`input` event → `33` T1, `48` T2, `81` All), `#q`/`#qClr` (`21591` → `1`, `Star Wars` → `8`, clear → `81`), `#sortF` (`price` → `#30710 $2.49`), `#viewTbl`/`#viewCard` (`81` rows / `81` cards).
+
+---
+
+### 3. Live `.webp` Assets & Link Integrity Audit (Pass 2)
+
+- **Hosted `.webp` Assets:** **`90 / 90` `HTTP 200 OK`** (`86/86` Dashboard `images/*.webp` + `4/4` Hub previews: `77079`, `43258`, `40743`, `21591`).
+- **Hub Internal Links:** **`3 / 3` `HTTP 200 OK`** (`stock-research-team/`, `railroad-preemption-visualizer/`, `lego-doorbuster-deals/`).
+- **Proxy Check:** **`0`** occurrences of `vertexaisearch` or `grounding-api-redirect` on Dashboard or Hub.
+- **Anchor Security (`target="_blank" rel="noopener noreferrer"`):** **`29 / 29`** source external `<a>` tags/templates and **`125 / 125`** live rendered external `<a>` elements pass (`0` missing attributes).
+- **All 5 New Today Deal URLs:** **`5 / 5` `HTTP 200 OK`** (`#60455` `B0DRW5NFHG`, `#21591` `target.com/.../A-95046273`, `#76337` `B0FMS81CZK`, `#21277` `B0DRW31G62`, `#11212` `B0G2T3VBKF`).
+- **Concrete External URL Audit (`116` unique URLs extracted across live Dashboard + Hub):**
+  - **`102`** direct **`HTTP 200 OK`** (Amazon, Target, Walmart, B&N, OfferUp, Reddit, trackers, Google Fonts, LEGO offers/sales + `43033`, `10450`).
+  - **`11`** LEGO.com product URLs (`HTTP 403` WAF/bot-gated) — corroborated live via `search_web`.
+  - **`1`** Costco.com bundle (`4201029986`, `HTTP 429` Akamai rate-limit) — corroborated live via `search_web`.
+  - **`2`** Best Buy product URLs (`30710/JXPLL2TJGC`, `72154/JXPLL2WX5W`, `curl ERR:28` timeout/rate-limit) — corroborated live via `search_web` (`site:bestbuy.com`).
+  - **`0`** dead/404 links.
+
+```text
+DESIGN_QA_APPROVED: NO
+LINK_CHECKER_APPROVED: YES
+```
+
+---
+
+## Pass 1 History — Initial Dec 23, 2026 Publish (Baseline)
+
 **Audit Date:** December 23, 2026  
 **Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
 **Target Live URLs:**
