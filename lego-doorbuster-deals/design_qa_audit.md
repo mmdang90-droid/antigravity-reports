@@ -1,6 +1,82 @@
-# Post-Website Design & Link QA Audit — LEGO Doorbuster Deals (Dec 23, 2026)
+# Post-Website Design & Link QA Audit — LEGO Doorbuster Deals
 
-## Pass 3 — Mobile Overlap Fix & KPI Copy Re-Verification (`357c531`, Dec 23, 2026)
+## Dec 24, 2026 Pass 1 — Full Visual, Interactive, Asset & Link Audit (`72474db`)
+
+**Audit Date:** December 24, 2026  
+**Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
+**Commit Audited:** `72474db` (`December 24, 2026`, `101 Active Deals`, `24` New Today, `106` `.webp` assets)  
+**Target Live URLs:**
+- **Dashboard:** `https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` (`HTTP 200 OK`, `188,277` bytes, verified `December 24, 2026` + `101 Active Deals` live on Poll #1)
+- **Hub:** `https://mmdang90-droid.github.io/antigravity-reports/` (`HTTP 200 OK`, `12,501` bytes, verified `Dec 24, 2026 • 5-Agent Verified • 101 Deals` live)
+
+**Final Verdict:**
+- **`DESIGN_QA_APPROVED: YES`**
+- **`LINK_CHECKER_APPROVED: YES`**
+
+---
+
+### 1. Visual Design & UX Scorecard (Headless Chrome CDP Screenshots)
+
+Captured against live GitHub Pages using `chrome.exe` (`--headless=new`) + Node `v26.14.0` WebSocket CDP (`Emulation.setDeviceMetricsOverride` for Mobile `390px`):
+
+| View | Screenshot | Viewport / Config | Overflow | Console / Page / Net Errors | Score |
+|---|---|---|---|---|---|
+| **Desktop Light (Top + KPI + NT)** | `qa_dec24_desktop_light_top.png` | `1440×900`, `?theme=light` (`rgb(242, 245, 250)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.8 / 10** |
+| **Desktop Light (NT Grid — 24 Cards)** | `qa_dec24_desktop_light_nt.png` | `1440×900`, `#newTodaySec` (5-col grid) | `0px` (Pass) | `0` | **9.8 / 10** |
+| **Desktop Dark (Top + KPI + NT)** | `qa_dec24_desktop_dark_top.png` | `1440×900`, `?theme=dark` (`rgb(9, 13, 22)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Desktop Dark (NT Grid)** | `qa_dec24_desktop_dark_nt.png` | `1440×900`, `#newTodaySec` (`rgb(17, 24, 39)` / `.nt-card rgb(26, 34, 52)`) | `0px` (Pass) | `0` | **9.7 / 10** |
+| **Mobile Light (Top + KPI + NT)** | `qa_dec24_mobile_390_light_top.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.5 / 10** |
+| **Mobile Light (NT Grid — 24/24)** | `qa_dec24_mobile_390_light_nt.png` | `390×1500`, `DPR=2`, `mobile: true` (`108×108px` stage) | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+| **Mobile Dark (NT Grid — 24/24)** | `qa_dec24_mobile_390_dark_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+| **Hub Index (Top + LEGO Card)** | `qa_dec24_hub_1440.png` / `qa_dec24_hub_lego.png` | `1440×900`, `?theme=light` (`4/4` `.webp` loaded) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Modal Quick View (`#42204`)** | `qa_dec24_modal.png` | `1440×900`, `<dialog id="dealDlg">` open | Centered + blur | `0` | **9.8 / 10** |
+| **NT Filter + Interactive Tabs** | `qa_dec24_nt_filter.png`, `qa_dec24_tab_calc.png`, `qa_dec24_tab_promos.png`, `qa_dec24_tab_p2p.png`, `qa_dec24_tab_rejected.png` | `1440×900`, all 5 tabs + filters | `0px` (Pass) | `0` | **9.7 / 10** |
+
+#### Visual & Ergonomic Findings
+- **Typography & Hierarchy:** `Plus Jakarta Sans` + `JetBrains Mono` render cleanly across the header, Top-3 podium (`77079` `$6.99`, `43258` `$44.09`, `40743` `$19.59`), 4 KPI cards (`101 Active Deals`, `Up to 61.1% Off`, `10353 $39.99 • 42204 $32.54`, `40695 Borgin & Burkes`), and the expanded 24-card `December 24, 2026 Additions & Restores (24)` showcase.
+- **Photo & Card Framing:** `150 / 150` rendered `<img>` elements on the Dashboard (after full-page scroll) and `4 / 4` thumbnails on the Hub (`77079`, `43258`, `40743`, `10353`) loaded with `complete === true && naturalWidth > 0`. Neutral studio tiles keep dark LEGO elements legible in both Light and Dark themes.
+- **Dark Mode Contrast:** Base canvas `rgb(9, 13, 22)` and card surfaces `rgb(26, 34, 52)` maintain crisp contrast against `rgb(241, 245, 249)` text, emerald discount pricing, and crimson percentage pills.
+- **Mobile `390px` `.nt-stage` Ergonomics (All 24/24 Cards Verified):** Every New Today card renders at `108×108 px` (`aspect-ratio: 1/1`) with `minGapPctFav = +28.4 px`, **`0` overlaps** (`pctOverlapsFav = false`, `pctOverlapsKind = false`, `favOverlapsKind = false` across `24/24` cards), `24/24` images loaded, and `0px` horizontal overflow (`scrollWidth 390 <= 390`).
+- **Minor Non-Blocking Carry-Over Note:** Pre-existing mobile podium `#2` title still truncates slightly (`Moana 2: Kakamora Barge (4...`) at `390px`.
+
+---
+
+### 2. Interactive Controls & Runtime Verification
+
+- **Health:** `0` console errors, `0` uncaught exceptions, `0` failed network requests across Desktop Light/Dark, Mobile Light/Dark, and Hub.
+- **Exact Counts & Channel Pills:** `101` active deals (`38` Tier 1, `63` Tier 2), `24` New Today (`3` Tier 1, `21` Tier 2), `10` channel pills (`All (101)`, `New Today (24)`, `Amazon (44)`, `Target (22)`, `Walmart (5)`, `LEGO.com (32)`, `Best Buy (3)`, `B&N (8)`, `Costco (1)`, `Reddit (3)`).
+- **Controls Verified Live:**
+  - `<dialog id="dealDlg">`: Clicking `#42204` opens modal (`open: true`, `Technic: Fast & Furious Toyota Supra MK4`, `$32.54` / `45.8% off • 4.0¢/pc` / `810 pcs`), closes cleanly.
+  - `#ntFilterBtn`: Filters main grid to `24` New Today cards and toggles label to `Showing New Only (Reset)`; clicking again restores `101`.
+  - `#ntToggleBtn`: Collapses `.nt-grid` (`display: none`, label `Show New Today`) and restores cleanly.
+  - `#q` / `#qClr` & `#viewTbl` / `#viewCard`: Search `"Munchlax"` filters to `1`; `#qClr` restores `101`; `#viewTbl` renders `101` rows.
+  - `#tab-calc` (`40695 HP GWP & Stacker`): Default 4-set selection (`76470` + `76474` + `76458` + `76475`) computes `$226.96 / $130.00` → **`40695 Borgin and Burkes GWP UNLOCKED FREE! • Unlocked FREE SHIPPING ($35+)`**, `-$11.35` Insiders (`$215.61` net, `29.3% off $304.95 val`). Dec 24 recommended 2-set pair (`76470` `$55.99` + `76474` `$79.99`) verified at **`$135.98`** unlocking `40695`.
+  - `#tab-promos`, `#tab-p2p`, `#tab-rejected`: Render cleanly (`Active Retail Promo Matrix (December 24, 2026)` with `11` links, OfferUp 7-metro links + checklist, and `Audit Log (71)` with `71` rows).
+
+---
+
+### 3. Live `.webp` Assets & Link Integrity Audit
+
+- **Hosted `.webp` Assets:** **`106 / 106` (100%) `HTTP 200 OK`** (`106/106` Dashboard `images/*.webp` matching `106/106` local repo files with `0` missing and `0` unused + `4/4` Hub thumbnails: `77079`, `43258`, `40743`, `10353`).
+- **Proxy & Affiliate Hygiene:** **`0`** occurrences of `vertexaisearch` or `grounding-api-redirect`; **`0`** affiliate query parameters (`tag=`, `aff`, `irclickid`, etc.).
+- **Anchor Security (`target="_blank" rel="noopener noreferrer"`):** **`29 / 29`** source external `<a>` tags/templates and **`164 / 164`** live rendered external `<a>` elements pass (`0` missing attributes).
+- **Concrete External & Internal URL Audit (`139` unique URLs extracted across live Dashboard + Hub):**
+  - **`104` direct `HTTP 200 OK`:** Amazon (`44/44`), Target (`22/22`), Barnes & Noble (`9/9`), OfferUp (`7/7`), Walmart (`5/5`), GitHub Pages Hub internal links (`3/3`), Brickset (`2/2`), Google Fonts (`2/2`), LEGO.com Offers & Sales (`2/2`), Reddit (`2/2`), 9to5Toys (`1/1`), Brickfact (`1/1`), DealNews (`1/1`), Jay's Brick Blog (`1/1`), Slickdeals (`1/1`), The Brick Fan (`1/1`).
+  - **`32` LEGO.com product URLs (`HTTP 403` Akamai WAF/bot-gated):** All newly added and existing canonical `lego.com/en-us/product/...` URLs corroborated live via `search_web` (`site:lego.com/en-us/product`).
+  - **`2` Best Buy product URLs (`72154/JXPLL2WX5W`, `30710/JXPLL2TJGC`, bot TLS block/`ERR`):** Corroborated live via `search_web` (`site:bestbuy.com`).
+  - **`1` Costco.com bundle (`4201029986`, `HTTP 429` Akamai rate-limit):** Corroborated live via `search_web` (`site:costco.com`).
+  - **`0` dead/404 links.**
+
+```text
+DESIGN_QA_APPROVED: YES
+LINK_CHECKER_APPROVED: YES
+```
+
+---
+
+## Dec 23, 2026 History
+
+### Pass 3 — Mobile Overlap Fix & KPI Copy Re-Verification (`357c531`, Dec 23, 2026)
 
 **Audit Date:** December 23, 2026  
 **Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
