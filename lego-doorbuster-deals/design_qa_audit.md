@@ -1,5 +1,81 @@
 # Post-Website Design & Link QA Audit — LEGO Doorbuster Deals
 
+## Dec 25, 2026 Pass 1 — Full Visual, Interactive, Asset & Link Audit (`0233a38`)
+
+**Audit Date:** December 25, 2026  
+**Auditor Role:** Post-Website Design & Link QA Director (Principal Product Designer + Staff Web QA Engineer)  
+**Commit Audited:** `0233a38` (`December 25, 2026`, `97 Active Deals`, `4` New Today, `98` `.webp` assets, `#tab-calc` pivoted to End-of-Year Sale + Pre-Launch `50028` Year of the Goat GWP)  
+**Target Live URLs:**
+- **Dashboard:** `https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` (`HTTP 200 OK`, `192,627` bytes, verified `December 25, 2026` + `97 Active Deals` + `50028` GWP shift live)
+- **Hub:** `https://mmdang90-droid.github.io/antigravity-reports/` (`HTTP 200 OK`, `12,497` bytes, verified `Dec 25, 2026 • 5-Agent Verified • 97 Deals` live)
+
+**Final Verdict:**
+- **`DESIGN_QA_APPROVED: YES`**
+- **`LINK_CHECKER_APPROVED: YES`**
+
+---
+
+### 1. Visual Design & UX Scorecard (Headless Chrome CDP Screenshots)
+
+Captured against live GitHub Pages using `chrome.exe` (`--headless=new`) + Node `v26.14.0` WebSocket CDP (`Emulation.setDeviceMetricsOverride` for Mobile `390px`):
+
+| View | Screenshot | Viewport / Config | Overflow | Console / Page / Net Errors | Score |
+|---|---|---|---|---|---|
+| **Desktop Light (Top + KPI + NT)** | `qa_dec25_desktop_light_top.png` | `1440×900`, `?theme=light` (`rgb(242, 245, 250)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.8 / 10** |
+| **Desktop Light (NT Grid — 4 Cards)** | `qa_dec25_desktop_light_nt.png` | `1440×900`, `#newTodaySec` (4 cards + 11 pills) | `0px` (Pass) | `0` | **9.8 / 10** |
+| **Desktop Dark (Top + KPI + NT)** | `qa_dec25_desktop_dark_top.png` | `1440×900`, `?theme=dark` (`rgb(9, 13, 22)`) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Desktop Dark (NT Grid)** | `qa_dec25_desktop_dark_nt.png` | `1440×900`, `#newTodaySec` (`rgb(17, 24, 39)` / `.nt-card rgb(26, 34, 52)`) | `0px` (Pass) | `0` | **9.7 / 10** |
+| **Mobile Light (Top + KPI + NT)** | `qa_dec25_mobile_390_light_top.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.5 / 10** |
+| **Mobile Light (NT Grid — 4/4)** | `qa_dec25_mobile_390_light_nt.png` | `390×1500`, `DPR=2`, `mobile: true` (`108×108px` stage) | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+| **Mobile Dark (NT Grid — 4/4)** | `qa_dec25_mobile_390_dark_nt.png` | `390×1500`, `DPR=2`, `mobile: true` | `scrollWidth 390 <= 390` (Pass) | `0` | **9.6 / 10** |
+| **Hub Index (Top + LEGO Card)** | `qa_dec25_hub_1440.png` / `qa_dec25_hub_lego.png` | `1440×900`, `?theme=light` (`4/4` `.webp` loaded) | `scrollWidth 1425 <= 1440` (Pass) | `0` | **9.7 / 10** |
+| **Modal Quick View (`#43262`)** | `qa_dec25_modal.png` | `1440×900`, `<dialog id="dealDlg">` open | Centered + blur | `0` | **9.8 / 10** |
+| **NT Filter + Interactive Tabs** | `qa_dec25_nt_filter.png`, `qa_dec25_tab_calc.png`, `qa_dec25_tab_promos.png`, `qa_dec25_tab_p2p.png`, `qa_dec25_tab_rejected.png` | `1440×900`, all 5 tabs + filters | `0px` (Pass) | `0` | **9.7 / 10** |
+
+#### Visual & Ergonomic Findings
+- **Typography & Hierarchy:** `Plus Jakarta Sans` + `JetBrains Mono` render cleanly across the header, Top-3 podium (`40743` `$19.59` Target Circle 53.5%, `30710` `$2.49` Best Buy 50.1%, `10353` `$39.99` LEGO.com 50.0%), 4 KPI cards (`97 Active Deals`, `Up to 53.5% Off`, `43262 $44.99 • 42686 $39.98`, `40695 Ended • 50028 Dec 26`), and the 4-card `December 25, 2026 Additions & Restores (4)` showcase.
+- **Photo & Card Framing:** `126 / 126` rendered `<img>` elements on the Dashboard (verified across Desktop Light/Dark & Mobile Light/Dark after full-page scroll) and `4 / 4` thumbnails on the Hub (`40743`, `30710`, `10353`, `31214`) loaded with `complete === true && naturalWidth > 0`. Neutral studio tiles preserve dark LEGO contours in both Light and Dark themes.
+- **Dark Mode Contrast:** Base canvas `rgb(9, 13, 22)` and card surfaces `rgb(26, 34, 52)` maintain high contrast against `rgb(241, 245, 249)` text, emerald discount pricing, and crimson percentage badges.
+- **Mobile `390px` `.nt-stage` Ergonomics (All 4/4 Cards Verified):** Every New Today card (`43262`, `42686`, `76997`, `10480`) renders at `108×108 px` (`aspect-ratio: 1/1`) with `gapPctFav = +28.4 px`, **`0` overlaps** (`pctOverlapsFav = false`, `pctOverlapsKind = false`, `favOverlapsKind = false` across `4/4` cards), `4/4` images loaded, and `0px` horizontal overflow (`scrollWidth 390 <= 390`).
+- **Minor Non-Blocking Carry-Over Note:** Pre-existing mobile podium `#2` title truncates slightly (`Technic Skid-Steer Loader (3...`) at `390px`.
+
+---
+
+### 2. Interactive Controls & Runtime Verification
+
+- **Health:** `0` console errors, `0` uncaught exceptions, `0` failed same-origin network requests across Desktop Light/Dark, Mobile Light/Dark, and Hub.
+- **Exact Counts & Channel Pills:** `97` active deals (`37` Tier 1, `60` Tier 2), `4` New Today (`1` Tier 1, `3` Tier 2), `11` channel pills (`All (97)`, `New Today (4)`, `Amazon (39)`, `Target (20)`, `Walmart (10)`, `LEGO.com (33)`, `Best Buy (2)`, `B&N (8)`, `SCHEELS (2)`, `Costco (1)`, `Reddit (3)`).
+- **Controls Verified Live:**
+  - `<dialog id="dealDlg">`: Clicking `#43262` opens modal (`open: true`, `Disney: Maleficent's & Cruella De Vil's Dresses`, `$44.99` / `35.7% off • 8.6¢/pc`, `524 pcs`, `SCHEELS (1P)`), and closes cleanly via `#dlgCloseBtn`.
+  - `#ntFilterBtn`: Filters main grid to `4` New Today cards and toggles label to `Showing New Only (Reset)`; clicking again restores `97`.
+  - `#ntToggleBtn`: Collapses `#newTodayOut` (`display: none`, label `Show New Today`) and restores cleanly (`display: grid`, `Hide`).
+  - `#q` / `#qClr` & `#viewTbl` / `#viewCard`: Search `"Munchlax"` filters to `1`; `#qClr` restores `97`; `#viewTbl` renders `97` rows and `#viewCard` restores `97` cards.
+  - `#tab-calc` (`EOY Sale & 50028 GWP`): Default selection (`80118` `$62.99` + `42679` `$13.99`) computes `$76.98 / $70.00` → **`50028 Year of the Goat ($70+ met — Checkout Dec 26!) • Unlocked FREE Shipping ($35+ LIVE Dec 25)`**, `-$3.85` Insiders (`$73.13` net, `33.5% off`), `43.7% off ($129.97 val)` stacked; live checkbox clicks dynamically update to `$118.97` (adding `31171`) and `$0.00` (unchecking all). Multi-Channel Quick-Estimator calculates `$39.99` → `$37.99` (`45.7% effective off MSRP`).
+  - `#tab-promos`, `#tab-p2p`, `#tab-rejected`: Render cleanly (`Active Retail Promo Matrix (December 25, 2026)` with `7` retailer rows & `11` links, OfferUp 7-metro links + brickset + 6-item checklist, and `Audit Log (76)` with `76` rows).
+
+---
+
+### 3. Live `.webp` Assets & Link Integrity Audit
+
+- **Hosted `.webp` Assets:** **`98 / 98` (100%) `HTTP 200 OK`** (`98/98` Dashboard `images/*.webp` matching `98/98` local repo files with `0` missing and `0` unused + `4/4` Hub thumbnails: `40743`, `30710`, `10353`, `31214`).
+- **Proxy & Affiliate Hygiene:** **`0`** occurrences of `vertexaisearch` or `grounding-api-redirect`; **`0`** affiliate query parameters (`tag=`, `aff`, `irclickid`, etc.).
+- **Anchor Security (`target="_blank" rel="noopener noreferrer"`):** **`23 / 23`** source external `<a>` tags and **`146 / 146`** live rendered external `<a>` elements pass (`0` missing attributes).
+- **Concrete External & Internal URL Audit (`141` unique clickable/resource URLs extracted across live Dashboard + Hub, excluding `2` `<link rel="preconnect">` origins):**
+  - **`101` direct `HTTP 200 OK`:** Amazon (`39/39`), Target (`20/20`), Walmart (`10/10`), Barnes & Noble (`9/9`), OfferUp (`7/7`), GitHub Pages Hub/Dashboard internal links (`3/3`), Brickset (`2/2`), Google Fonts CSS2 (`2/2`), LEGO.com Offers & Sales (`2/2`), Reddit (`2/2`), 9to5Toys (`1/1`), DealNews (`1/1`), Jay's Brick Blog (`1/1`), Slickdeals (`1/1`), The Brick Fan (`1/1`).
+  - **`33` LEGO.com product URLs (`HTTP 403` Akamai WAF/bot-gated):** Corroborated live via `search_web` (`site:lego.com/en-us/product`).
+  - **`3` SCHEELS product URLs (`43262/67341940400`, `77076/67341940745`, `42204/42884-6526815`, `HTTP 403` Cloudflare bot-gated):** Corroborated live via `search_web` (`site:scheels.com`).
+  - **`2` Best Buy product URLs (`72154/JXPLL2WX5W`, `30710/JXPLL2TJGC`, `ERR_HTTP2_STREAM_ERROR` Akamai bot block):** Corroborated live via `search_web` (`site:bestbuy.com`).
+  - **`1` Costco.com bundle (`4201029986`, `HTTP 429` Akamai rate-limit):** Corroborated live via `search_web` (`site:costco.com`).
+  - **`1` Brickfact deals feed (`brickfact.com/lego-deals`, `HTTP 403` Cloudflare bot-gated):** Corroborated live via `search_web` (`site:brickfact.com/lego-deals`).
+  - **`0` dead/404 links.**
+
+```text
+DESIGN_QA_APPROVED: YES
+LINK_CHECKER_APPROVED: YES
+```
+
+---
+
 ## Dec 24, 2026 Pass 1 — Full Visual, Interactive, Asset & Link Audit (`72474db`)
 
 **Audit Date:** December 24, 2026  
