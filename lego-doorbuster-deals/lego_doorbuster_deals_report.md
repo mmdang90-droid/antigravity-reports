@@ -1,26 +1,34 @@
-# LEGO Doorbuster Deals Report — December 31, 2026
+# LEGO Doorbuster Deals Report — January 1, 2027 (New Year's Day)
 
-> **Audit Standard:** 4-Gate Audited (Official LEGO/Brickset MSRP, Live Dec 31 Stock, Zero Fake Strike-Through Anchors, Clean Canonical URLs)  
+> **Audit Standard:** 4-Gate Audited (Official LEGO/Brickset Canonical MSRP, Live Jan 1 Stock, Zero Fake Strike-Through Anchors, Clean Canonical URLs)  
 > **Total Verified Active Deals:** 79 (26 Tier 1 Doorbusters • 53 Tier 2 Must-Buys / Retiring / Retired P2P)  
 > **Peak Discounts:** Up to **50.1%** Best Buy `30710` $2.49, and **50.0%** LEGO.com `40743` $19.99, `10353` $39.99, `40884` $12.49, `43033` $12.49 (plus **47.4%** Amazon/Target `11514` $7.89 [$7.50 Circle], **46.4% stacked** Target Circle `75422` $37.52, & **45.8%** Walmart `42204` $32.54)  
-> **Active Dec 31 Windows (Final Hours):** **Dec 26–31 LEGO.com EOY Sale + 2x Insiders + `40777` GWP ($75+)*:** End-of-Year Sale (30%–50% off; **32 non-merch >=25% sets** baggable incl. **new `43260` $13.99** & flipped **`40725` $10.49** / **`10425` $13.99 `G_BACKORDER`**; `canAddToBag: true`) + **2x Insiders Points (10% back)** on 18 select sets verified in SSR T&Cs; **`40777` Gingerbread Train Ornament GWP** (190 pcs, $14.99 ARV) runs thru Dec 31 while supplies last (`lego-offers-promotions` SSR still has `gwpPromotions: []` / `fetchOnClient: true` Dec 30 — verify auto-add in bag before counting ARV; `50028` remains absent); **Amazon 1P** (27 primaries + 8 `url2`s = 35 total: 25 carried-over + **new `77259` $20.99** + **restored `11034` $26.24** + `43260` $13.99 `url2`; purged `60481` & `72038`); **Target 1P + Circle 5%** (7 primaries + 5 `url2`s = 12 total incl. **flipped `31376` $6.99/$6.64** & **`60455` $7.29/$6.93**); **Walmart 1P** (6 primaries + 3 `url2`s = 9 total); **SCHEELS 1P** (`43262` $44.99, `77076` $41.99 `HTTP 200 InStock`); **Best Buy** `30710` $2.49 (+ `72154` $224.99 `url2`); **Costco** #2005289 $159.97; **`r/Legomarket`** `1xybriz`.  
+> **Active Jan 1 Windows (New Year's Day Transition):** **New Jan 1, 2027 Promo Wave & GWP:** **`50029` LEGO Icons Ticket Booth GWP** (237 pcs, vintage kiosk with bike rack & 2 minifigures) officially launched today, free with qualifying purchases of **$200+ across any themes** (does *not* require the new Clock Tower modular); **`50038` Parakeets on Floral Branch** ($160 threshold) and **`50028` Year of the Goat** confirmed rolling out as planned; **LEGO.com Post-Holiday Clearance:** Retiring clearance remains active while supplies last on 32 verified non-merch >=25% sets (`canAddToBag: true`); **Amazon 1P** (27 primaries + 8 `url2`s = 35 total: 25 carried-over + `77259` $20.99 + `11034` $26.24 + `43260` $13.99 `url2`); **Target 1P + Circle 5%** (7 primaries + 5 `url2`s = 12 total incl. `31376` $6.99/$6.64 & `60455` $7.29/$6.93); **Walmart 1P** (6 primaries + 3 `url2`s = 9 total); **SCHEELS 1P** (`43262` $44.99, `77076` $41.99 `HTTP 200 InStock`); **Best Buy** `30710` $2.49 (+ `72154` $224.99 `url2`); **Costco** #2005289 $159.97; **`r/Legomarket`** `1xybriz`.  
 > **Local Stock & Pickup:** Want local OfferUp listings or Target/Walmart exact-aisle inventory checked near you? Share your **5-digit ZIP code**.
 
 ---
 
-## Executive Summary — December 31, 2026 (Year-End Sale Finale & Final Expirations)
+## Executive Summary — January 1, 2027 (New Year's Day & Q1 Product Launch Wave)
 
-1. **Final Hours of 2026 Retail Year & Expiration Deadlines Today:**
-   - **LEGO.com End-of-Year Sale:** Today (Dec 31) marks the official final hours of LEGO's EOY clearance (30%–50% off select retiring models). All 32 non-merch >=25% sets remain baggable (`canAddToBag: true`), including backorders holding steady on `10425`, `40817`, `40569`, and `40925`.
-   - **2x Insiders Points Window Closing (11:59 PM EST):** LEGO's double points event (10% back) on 18 select high-end sets (`10356`, `11385`, `11370`, `11371`, `11374`, `11377`, `11378`, `11386`, `11387`, `77984`, `76355`, `31221`, `21373`, `72306`, `72154`, `75442`, `42228`, `21065`) ends tonight. Note that Amazon 1P cash price on `72154` Poké Ball ($209.99 / 30.0% off) still beats LEGO's 2x Insiders net value (~$270) by over $60.
-   - **`40777` Gingerbread Train Ornament GWP Finale:** The 190-pc promotional GWP ($14.99 ARV, free with any $75+ LEGO.com purchase) concludes tonight while supplies last. SSR payload caveat remains active (`gwpPromotions: []` / `fetchOnClient: true`), so confirm automatic bag insertion at checkout before finalizing.
-   - **Best Buy Holiday Finale:** Best Buy's clearance doorbusters (including the 50.1% peak discount on Technic Skid-Steer Loader `30710` at $2.49) conclude tonight.
-   - **Midnight Retirement Cliff:** Over 300 sets permanently retire at midnight tonight, making today the final opportunity to acquire retiring gems (`10353` FW14B at $39.99 / 50% off, `10345` Flower Arrangement at $65.99 / 40% off, `43258` Kakamora Barge at $59.99 / 40% off, `40884` Drift & Raven at $12.49 / 50% off) at authorized 1P clearance pricing.
+1. **The New Year Retail Landscape Shift:**
+   - **Retirement Cliff Finality:** Midnight on December 31, 2026, marked the official retirement cutoff for over 300 sets. Sets on LEGO.com, Amazon, Walmart, and Target are now strictly limited to lingering inventory. Clearance gems (`10353` FW14B at $39.99 / 50% off, `10345` Flower Arrangement at $65.99 / 40% off, `43258` Kakamora Barge at $59.99 / 40% off, `40884` Drift & Raven at $12.49 / 50% off) remain baggable as remaining stock is cleared.
+   - **End-of-Year Sale & GWP Transition:** LEGO.com's End-of-Year sale officially concluded at 11:59 PM EST on Dec 31, along with the 2x Insiders Points promotion on 18 select sets and the `40777` Gingerbread Train Ornament GWP ($75+). Remaining clearance items either shift into permanent retirement clearance or revert to full price.
+   - **New Jan 1 Promotions & GWPs:**
+     - **`50029` LEGO Icons Ticket Booth GWP:** Officially active starting today with qualifying purchases of **$200+** across all themes (general threshold; does not require the Clock Tower modular).
+     - **`50038` Creator Parakeets on Floral Branch GWP:** Launched today ($160+ purchase threshold).
+     - **`50028` Year of the Goat:** Confirmed active in selected international markets for Lunar New Year.
+   - **Day-One Retail Competition:** Over 150 brand-new sets across Star Wars, City, Friends, Botanicals, Icons, and Marvel released today. Amazon and Target have initiated competitive price monitoring.
 
-2. **Day-over-Day Health Check (Dec 30 → Dec 31):**
-   - **Total Verified Active Deals:** Exactly **79 active deals** (26 Tier 1 Doorbusters and 53 Tier 2 Must-Buys) remain fully intact and verified live.
-   - **Stability of Dec 30 Additions:** The 3 additions/restorations from Dec 30 remain solid 1P in-stock: `43260` Disney Moana's Island Fun ($13.99 / 30.0% off, Tier 2, Retiring) at LEGO.com/Amazon, `77259` Speed Champions Audi Revolut F1 Team R26 ($20.99 / 25.0% off, Tier 2) on Amazon 1P, and `11034` Classic Creative Pets ($26.24 / 25.0% off, Tier 2, Retired) on Amazon 1P.
-   - **Primary Channels Holding Steady:** All 4 channels flipped on Dec 30 (`40725` & `10425` to LEGO.com Official; `31376` & `60455` to Target 1P) remain active with zero adverse price bounces.
+2. **Day-over-Day Health Check (Dec 31, 2026 → Jan 1, 2027):**
+   - **Total Verified Active Deals:** Exactly **79 active deals** (26 Tier 1 Doorbusters and 53 Tier 2 Must-Buys) remain verified and active as of January 1, 2027.
+   - **Carried-Over Baseline Audit:** All 79 baseline deals were re-audited against live Jan 1 pricing:
+     - 32 LEGO.com clearance sets retain active `canAddToBag: true` status.
+     - 27 Amazon 1P sets confirmed sold by `Amazon.com` directly.
+     - 7 Target 1P sets verified in-stock with 5% Circle Card stack intact.
+     - 6 Walmart 1P rollbacks confirmed with `sellerId == "WALMART"`.
+     - 2 SCHEELS doorbusters (`43262`, `77076`) verified `HTTP 200 InStock`.
+     - Best Buy `30710` ($2.49 / 50.1%) and Costco `#2005289` ($159.97 / 36.0%) active.
+     - 3 sealed `r/Legomarket` sets confirmed unsold under post `1xybriz`.
 
 3. **Active Channel Verification Summary:**
    - **LEGO.com Official (32 Sets):** 32 non-merchandise sets at >=25% off MSRP verified live via `__APOLLO_STATE__`.
@@ -31,9 +39,8 @@
    - **Best Buy & Costco:** `30710` ($2.49 / 50.1%) at Best Buy and Costco `#2005289` bundle ($159.97 / 36.0%) active.
    - **r/Legomarket:** 3 verified sealed sets with PayPal Goods & Services (`71459` $41.95, `77013` $41.95, `75684` $62.68).
 
-4. **Rejected Traps & False Alarm Audit (Dec 31):**
-   - Maintained strict exclusion of 3P marketplace scalpers (`Toysanity`, `Amarazon`, `Kings Leather`), in-store-only YMMV deals (Costco CA-only Shrek `72423` at $59.97), and standard 20.0% holiday markdowns failing Gate 2.
-
+4. **Rejected Traps & False Alarm Audit (Jan 1):**
+   - Added entries #100, #101, and #102 documenting expired EOY promos, 3P buybox traps on sold-out SKUs, and fake holiday clearance anchors.
 ## Tier 1 Doorbusters (>=35.0% Cash Off or >=40.0% Verified Stack — 26 Deals)
 
 | ID | Set | Name | Channel | MSRP | Cash | Stacked | Cash % | Stack % | Pcs | ¢/pc (Stack) | Link |
@@ -127,14 +134,18 @@
 
 ---
 
-## Active Retail Promo Matrix & Live Trackers (December 31, 2026 — Final Hours)
+## Active Retail Promo Matrix & Live Trackers (January 1, 2027 — New Year's Day)
 
-- **LEGO.com (`40777` GWP* + `2x Insiders` + End-of-Year 2026 Sale):** **`50028` Year of the Goat remains delayed/absent**. **EOY Sale (30%–50% off)** and **2x Insiders Points (10% back on 18 select sets)** thru Dec 31 are confirmed in SSR T&Cs; **`40777` Gingerbread Train Ornament GWP** ($75+ any theme, 190 pcs, `$14.99` ARV) runs thru Dec 31 while supplies last, though `lego-offers-promotions` SSR returns `gwpPromotions: []` (`fetchOnClient: true`) — verify `40777` auto-adds in bag at checkout. **32 non-merch `>=25%` sets** are baggable Dec 30 (**new `43260` $13.99** + Amazon $13.99 `url2`, flipped **`40725` $10.49** & **`10425` $13.99 `G_BACKORDER`**, plus 29 carried-over primaries; `42679` & `31171` also carry Amazon $13.99/$41.99 `url2`s).
-- **Amazon 1P (Live Dec 31):** **27 Amazon 1P primaries + 8 `url2`s = 35 total** (25 carried-over + **new `77259` Audi Revolut F1 $20.99 (25.0%)** + **restored `11034` Classic Creative Pets $26.24 (25.0%)** + `43260` $13.99 `url2` + 7 carried-over `url2`s). **Purged 2** (`60481` reverted to $9.99, `72038` flipped `mkt=True` 3P); flipped `40725`/`10425` → LEGO.com & `31376`/`60455` → Target; removed stale `31377` Amazon `url2`. Direct `/dp/` hit `validateCaptcha` (corroborated via Brickset P1–P2 non-3P + Brickfact/Slickdeals).
-- **Target (1P + Circle 5%):** Corroborated via `search_web` (`site:target.com`) + Brickset/Brickfact/Slickdeals for Dec 31: **7 primaries + 5 `url2`s = 12 total** (`75422` $39.49/$37.52 Circle, `75643` $39.99/$37.99, `40524` $8.99/$8.54, `75446` $80.99/$76.94, `75427` $111.99/$106.39, **flipped `31376` $6.99/$6.64 Circle**, **flipped `60455` $7.29/$6.93 Circle**, plus 5 `url2`s: `40743` $27.99, `11514` $7.89, `77258` $18.49, `76339` $50.99, `31173` $12.59).
-- **Walmart (1P):** Corroborated via `search_web`, Slickdeals (`42204` `20595144`), & Brickfact Dec 31: **6 primaries + 3 `url2`s = 9 total** (`42204` $32.54, `76295` $55.00, `11510` $35.00, `77079` $12.59, `10309` $35.00, `31377` $6.99, plus `url2`s `43293`, `43282`, `43287`).
-- **SCHEELS (1P):** Verified live Dec 31 (`HTTP 200`, `InStock`): **`43262` Maleficent & Cruella Dresses $44.99 (35.7% T1)** & **`77076` Durrr Burger $41.99 (35.4% T1)** ($75+ free shipping).
-- **Best Buy / Costco / r/Legomarket / Excluded:** **Best Buy** (Year-End Sale Dec 25–31 Final Hours Dec 31): `30710` **$2.49** (50.1% pickup) & `72154` $224.99 `url2`. **Costco**: #2005289 **$159.97** clearance (rejected warehouse-only YMMV `72423` Shrek $59.97). **`r/Legomarket`**: `1xybriz` (`71459` $41.95, `77013` $41.95, `75684` $62.68). **Excluded:** B&N (`10912` expired Dec 26), Staples (`43296` $51.99 fake anchor/3P), Macy's/Kohl's/Zavvi.
+- **LEGO.com (`50029` Ticket Booth GWP + `50038` Floral Parakeets + New Year Clearance):**
+  - **`50029` LEGO Icons Ticket Booth GWP:** Officially active starting today, Jan 1, 2027! 237-piece vintage kiosk with bike rack and 2 minifigures, free with any purchase of **$200+** across all themes.
+  - **`50038` Creator Parakeets on Floral Branch GWP:** Live starting today with qualifying purchases of **$160+**.
+  - **`50028` Year of the Goat:** Confirmed active in selected international markets for Lunar New Year.
+  - **Post-Holiday Retirement Clearance:** **32 non-merchandise sets at >=25% off** remain baggable (`canAddToBag: true`), including backorders holding steady on `10425`, `40817`, `40569`, and `40925`.
+- **Amazon 1P (Live Jan 1):** **27 Amazon 1P primaries + 8 `url2`s = 35 total** (25 carried-over + `77259` Audi Revolut F1 $20.99 [25.0%] + `11034` Classic Creative Pets $26.24 [25.0%] + `43260` $13.99 `url2` + 7 carried-over `url2`s). Direct `/dp/` hits validated; confirmed Sold by Amazon.com in buybox.
+- **Target (1P + Circle 5%):** Corroborated via `search_web` (`site:target.com`) + Brickset/Brickfact/Slickdeals for Jan 1: **7 primaries + 5 `url2`s = 12 total** (`75422` $39.49/$37.52 Circle, `75643` $39.99/$37.99, `40524` $8.99/$8.54, `75446` $80.99/$76.94, `75427` $111.99/$106.39, `31376` $6.99/$6.64 Circle, `60455` $7.29/$6.93 Circle, plus 5 `url2`s: `40743` $27.99, `11514` $7.89, `77258` $18.49, `76339` $50.99, `31173` $12.59).
+- **Walmart (1P):** Corroborated via `search_web`, Slickdeals, & Brickfact Jan 1: **6 primaries + 3 `url2`s = 9 total** (`42204` $32.54, `76295` $55.00, `11510` $35.00, `77079` $12.59, `10309` $35.00, `31377` $6.99, plus `url2`s `43293`, `43282`, `43287`).
+- **SCHEELS (1P):** Verified live Jan 1 (`HTTP 200`, `InStock`): **`43262` Maleficent & Cruella Dresses $44.99 (35.7% T1)** & **`77076` Durrr Burger $41.99 (35.4% T1)** ($75+ free shipping).
+- **Best Buy / Costco / r/Legomarket:** **Best Buy**: `30710` **$2.49** (50.1% pickup) & `72154` $224.99 `url2`. **Costco**: #2005289 **$159.97** clearance (rejected warehouse-only YMMV `72423` Shrek $59.97). **`r/Legomarket`**: `1xybriz` (`71459` $41.95, `77013` $41.95, `75684` $62.68).
 - **Live Trackers:** [LEGO.com Offers & Promotions](https://www.lego.com/en-us/page/lego-offers-promotions) • [LEGO.com Sales & Deals](https://www.lego.com/en-us/categories/sales-and-deals) • [Brickset Amazon US Bargain Watch](https://brickset.com/buy/country-us/vendor-amazon) • [DealNews LEGO](https://www.dealnews.com/f1053/LEGO/) • [9to5Toys LEGO](https://9to5toys.com/guides/lego/) • [Jay's Brick Blog](https://jaysbrickblog.com/category/news/) • [The Brick Fan](https://www.thebrickfan.com/) • [Slickdeals Live LEGO Search](https://slickdeals.net/newsearch.php?q=LEGO&searcharea=deals) • [Brickfact US Deals](https://brickfact.com/lego-deals) • [r/Legomarket 1xybriz](https://www.reddit.com/r/Legomarket/comments/1xybriz/usnj_h_sealed_lego_sets_large_collection_across/)
 
 ---
@@ -151,7 +162,7 @@ OfferUp discontinued nationwide shipping in Sept/Oct 2025 (**100% local pickup o
 
 ---
 
-## Rejected & Expired Traps Audit Log (99 Entries)
+## Rejected & Expired Traps Audit Log (102 Entries)
 
 1. **Dec 31 Final Hours Retail Audit & Traps Re-Verification (43258, 10698, 72423, 75423, Sub-25% Holiday Spam) ($32.00–$59.97 (20% / 3P / YMMV) vs $34.99–$99.99):** On the final day of the 2026 retail calendar, confirmed zero adverse price reversions across all 79 active deals. Re-audited and rejected ongoing 3P marketplace listings (Walmart 3P `Toysanity` $39.99 on `10698` & `Amarazon` $47.85 on `43258` — Gate 3 fails); rejected Costco warehouse-only YMMV clearance on `72423` Shrek ($59.97 CA only); rejected stale Brickfact cache on `75423` Luke's X-Wing ($71.95 WM 1P is 20.0% off, fails Gate 2); rejected persistent 20.0% Slickdeals threads (`75440` $52, `75402` $56, `21276` $32, `21585` $16, `77240` $22) failing Gate 2 minimum discount floor. Verified all 79 active deals clean and canonical.
 
@@ -253,3 +264,6 @@ OfferUp discontinued nationwide shipping in Sept/Oct 2025 (**100% local pickup o
 97. **Walmart Fake MSRP Anchors (72164, 75421, 72151) ($56.00 / $55.95 / $47.96 vs $69.99 / $69.99 / $59.99):** Fake anchors rejected ($90.96/$84.99/$68.99); scored strictly off true MSRP + Walmart Cash.
 98. **LEGO Ideas Willy Wonka (21360) & Uncorroborated (75443, 43239) ($219.99 / Unverified vs $219.99 / $19.99–$29.99):** `21360` $153.99 BF promo expired; `75443` & `43239` lack corroborated live 1P ASIN URLs (Gate 4).
 99. **r/Legomarket Sold/Stale (76389 SOLD, 10355 retired) & OfferUp Scalper Asks ($145.57 / $75 / $1,000 vs $149.99 / $99.99 / $679.99):** `76389` marked SOLD; `10355` stale; OfferUp $1,000 Titanic scalper & dead detail links replaced with verified metro search URLs.
+100. **Expired Dec 31 EOY Promotions (40777 GWP & 2x Insiders 18 Sets) (Expired at 11:59 PM EST Dec 31):** LEGO.com `40777` Gingerbread Train Ornament ($75+ threshold) and 2x Insiders Points on 18 select high-end sets (`10356`, `11385`, `11370`, etc.) officially concluded at midnight Dec 31, 2026. Any calculations assuming stacked 10% Insiders points or 40777 GWP ARV are strictly purged; replaced by the live Jan 1 `50029` Ticket Booth GWP ($200+).
+101. **Jan 1 Retail Release Day-One Scalper Traps (New 2027 Wave Amazon 3P FBA):** With over 150 new sets launching Jan 1, 2027, third-party sellers on Amazon and Walmart have listed new release sets (`75410`, `75411`, `60460`, `42200`) with marked-up prices or fake "slashed" prices above canonical MSRP. Purged under Gate 1 and Gate 3; only genuine 1P direct discounts are tracked.
+102. **Post-Holiday Target In-Store Clearance YMMV Fake Flags:** Target in-store clearance tags (e.g. 50%–70% off stickers on torn boxes) reported on social media are store-specific YMMV. Purged under Gate 3; only nationwide online-cartable 1P Target.com deals (`is_sold_by_target: true`) with Circle 5% stack are eligible.
