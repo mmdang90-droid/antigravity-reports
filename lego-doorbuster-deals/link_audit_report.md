@@ -1,55 +1,59 @@
-# Link & Asset Audit Report — LEGO Doorbuster Deals (Dec 20, 2026)
+# Link & Asset Audit Report — LEGO Doorbuster Deals (January 2, 2027)
 
-- **Audited Live Deployment:** Commit `3a20282` (`https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` & `https://mmdang90-droid.github.io/antigravity-reports/`)
+- **Audited Live Deployment:** Commit `9bda918` (`https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` & `https://mmdang90-droid.github.io/antigravity-reports/`)
 - **Audited Files:**
-  - `lego-doorbuster-deals/index.html`
-  - `lego-doorbuster-deals/lego_doorbuster_deals_report.md`
-  - `index.html` (Hub)
-  - `lego-doorbuster-deals/images/*.webp` (97 hosted WebP assets)
+  - Live Dashboard `https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/` (`index.html`, 60 deals)
+  - Live Hub `https://mmdang90-droid.github.io/antigravity-reports/` (`index.html`)
+  - Local Report `lego-doorbuster-deals/lego_doorbuster_deals_report.md`
+  - Hosted WebP Assets `lego-doorbuster-deals/images/*.webp` (`61` files)
 - **Auditor:** `web-design-qa-director`
-- **Date:** December 20, 2026
+- **Date:** January 2, 2027
 
-## 1. Hosted `.webp` Asset Audit
-- **Total Hosted `.webp` Files Checked:** `97` (`https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/images/<set>.webp`)
-- **HTTP `200 OK`:** **`97 / 97`**
+## 1. Hosted `.webp` Asset Audit (`61 / 61` HTTP 200 OK)
+- **Total Hosted `.webp` Files Checked on Live GitHub Pages:** `61` (`https://mmdang90-droid.github.io/antigravity-reports/lego-doorbuster-deals/images/<file>.webp`)
+- **HTTP `200 OK`:** **`61 / 61`**
 - **Failed / Non-200:** **`0`**
+- **In-Browser Hydration Check (Headless Chrome CDP):** **`88 / 88`** rendered `<img>` elements on the Dashboard and **`4 / 4`** on the Hub loaded with `complete === true` and `naturalWidth > 0`.
 
-## 2. Redirect Proxy & Anchor Attribute Audit
-- **`vertexaisearch` / `grounding-api-redirect` URLs:** **`0`** across `lego-doorbuster-deals/index.html`, `lego-doorbuster-deals/lego_doorbuster_deals_report.md`, and `index.html`.
+## 2. Proxy Redirect, Tracking & Anchor Security Audit
+- **`vertexaisearch` / `grounding-api-redirect` URLs:** **`0`** across live Dashboard `index.html`, live Hub `index.html`, and `lego_doorbuster_deals_report.md`.
+- **Injected Affiliate / Tracking Params (`utm_`, `tag=`, `ref=`):** **`0`** across Dashboard `index.html` and Hub `index.html`.
 - **External `<a>` `target="_blank" rel="noopener noreferrer"` Check:**
-  - Static external `<a>` tags missing attributes in `lego-doorbuster-deals/index.html`: **`0`**
-  - JS-rendered `<a>` template tags missing attributes in `lego-doorbuster-deals/index.html`: **`0`**
-  - Static external `<a>` tags missing attributes in Hub `index.html`: **`0`**
+  - Dashboard static external `<a>` tags (`22 / 22`): **`0` missing attributes**
+  - Dashboard JS-rendered `<a>` templates (`6 / 6` dynamic templates): **`0` missing attributes**
+  - Hub static links (`3 / 3` relative internal cards): **`0` issues**
 
-## 3. External & Internal URL Audit (`134` Unique Live URLs)
-*(Excludes 2 `<link rel="preconnect">` origins and 1 inline `data:image/svg+xml` favicon.)*
+## 3. External & Internal URL Audit (`99` Unique Non-Asset URLs / `160` Total Live URLs)
+*(Excludes 2 bare `<link rel="preconnect">` origin hints `https://fonts.googleapis.com` & `https://fonts.gstatic.com`, and 1 inline `data:image/svg+xml` favicon.)*
 
-| Domain | Total | Direct HTTP `200` | Bot-Gated (`403`/`429`/TLS) | Verified Live via Cross-Check (`search_web` / Chrome) | Broken / Mismatched |
+| Domain | Total | Direct HTTP `200` | Bot-Gated (`403`/`429`/Timeout) | Verified Live via Cross-Check (`search_web` / Live API) | Broken / 404 |
 |---|---:|---:|---:|---:|---:|
-| `amazon.com` | 45 | 45 | 0 | 45 / 45 | 0 |
-| `target.com` | 20 | **20** | 0 | **20 / 20** (`77984` fixed → `A-94976840`) | 0 |
-| `lego.com` | 15 | 2 | 13 (`403`) | **15 / 15** (`10459` fixed → `blueys-`) | 0 |
-| `walmart.com` | 12 | 12 | 0 | 12 / 12 | 0 |
-| `barnesandnoble.com` | 10 | 10 | 0 | 10 / 10 | 0 |
-| `bestbuy.com` | 9 | 0 | 9 (Akamai TLS block) | **9 / 9** (`11508` fixed → `JXPLL2W737/sku/6648047`) | 0 |
+| `mmdang90-droid.github.io` (`.webp` assets) | 61 | 61 | 0 | 61 / 61 | 0 |
+| `mmdang90-droid.github.io` (Hub report links) | 3 | 3 | 0 | 3 / 3 | 0 |
+| `www.amazon.com` | 35 | 35 | 0 | 35 / 35 | 0 |
+| `www.lego.com` | 18 | 17 | 1 (`403` on `40743`) | 18 / 18 (`search_web` corroborated `christmas-table-decoration-40743`) | 0 |
+| `www.target.com` | 11 | 11 | 0 | 11 / 11 | 0 |
+| `www.walmart.com` | 9 | 9 | 0 | 9 / 9 | 0 |
 | `offerup.com` | 7 | 7 | 0 | 7 / 7 | 0 |
+| `www.scheels.com` | 2 | 2 | 0 | 2 / 2 | 0 |
+| `www.reddit.com` | 2 | 2 | 0 | 2 / 2 | 0 |
 | `brickset.com` | 2 | 2 | 0 | 2 / 2 | 0 |
-| `fonts.googleapis.com` | 2 | 2 | 0 | 2 / 2 | 0 |
-| `mmdang90-droid.github.io` | 2 | 2 | 0 | 2 / 2 | 0 |
-| `reddit.com` | 2 | 2 | 0 | 2 / 2 | 0 |
+| `fonts.googleapis.com` (CSS2) | 2 | 2 | 0 | 2 / 2 | 0 |
 | `9to5toys.com` | 1 | 1 | 0 | 1 / 1 | 0 |
 | `brickfact.com` | 1 | 1 | 0 | 1 / 1 | 0 |
-| `costco.com` | 1 | 0 | 1 (`429`) | 1 / 1 (`4201029986`) | 0 |
-| `dealnews.com` | 1 | 1 | 0 | 1 / 1 | 0 |
+| `www.dealnews.com` | 1 | 1 | 0 | 1 / 1 | 0 |
 | `jaysbrickblog.com` | 1 | 1 | 0 | 1 / 1 | 0 |
-| `scheels.com` | 1 | 0 *(200 earlier)* | 1 (`403`) | 1 / 1 (`67341936162.html`) | 0 |
 | `slickdeals.net` | 1 | 1 | 0 | 1 / 1 | 0 |
-| `thebrickfan.com` | 1 | 1 | 0 | 1 / 1 | 0 |
-| **Total** | **134** | **110** | **24** | **134 / 134 Verified Live** | **0** |
+| `www.thebrickfan.com` | 1 | 1 | 0 | 1 / 1 | 0 |
+| `www.bestbuy.com` (`30710`) | 1 | 0 | 1 (Akamai timeout) | 1 / 1 (`search_web` corroborated `30710` / `JXPLL2TJGC`) | 0 |
+| `www.costco.com` (`#2005289`) | 1 | 0 | 1 (`429`) | 1 / 1 (`search_web` corroborated `4201029986` Costco bundle) | 0 |
+| **Total** | **160** | **157** | **3** | **160 / 160 Verified Live** | **0** |
 
-## 4. Verification of Commit `3a20282` Repairs
-1. **Target `77984` (`id: 138`):** Updated to `https://www.target.com/p/lego-jurassic-world-jurassic-park-jeep-wrangler-77984/-/A-94976840` → verified **`HTTP 200 OK`** (`0` remaining 404s across all 20 Target URLs).
-2. **Best Buy `11508` (`id: 140`):** Updated to `https://www.bestbuy.com/product/lego-botanicals-daisies-building-toy-for-kids-11508/JXPLL2W737/sku/6648047` → verified canonical `bestbuy.com` index URL.
-3. **LEGO.com `10459` (`id: 31`):** Updated to `https://www.lego.com/en-us/product/blueys-family-house-with-memory-game-10459` → verified canonical `lego.com` index slug.
+## 4. Bot-Gated URL Cross-Check Summary (`search_web`)
+1. **Best Buy `30710` (`https://www.bestbuy.com/product/lego-technic-skid-steer-loader-building-kit-30710/JXPLL2TJGC`):** Timed out under bare Python `urllib` (Akamai edge protection); corroborated via `search_web` as the canonical Best Buy listing for LEGO Technic Skid-Steer Loader (`30710`, $2.49 clearance vs $4.99 MSRP).
+2. **Costco `75646 + 75643` Bundle (`https://www.costco.com/p/-/lego-garps-marine-battle-ship-and-tony-tony-chopper-bundle/4201029986`):** Returned `HTTP 429` under bare Python `urllib`; corroborated via `search_web` as the canonical Costco Item `#2005289` One Piece bundle (`4201029986`).
+3. **LEGO.com `40743` (`https://www.lego.com/en-us/product/christmas-table-decoration-40743`):** Returned `HTTP 403` under bare Python `urllib` (Akamai WAF); corroborated via `search_web` as the canonical LEGO.com US product page for Christmas Table Decoration (`40743`).
 
-LINK_CHECKER_APPROVED: YES
+---
+
+`LINK_CHECKER_APPROVED: YES`
